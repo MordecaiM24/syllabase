@@ -12,6 +12,9 @@ import { Course, Professor } from "@/types/courses";
 import { BookOpen, SquareArrowOutUpRight, ThumbsUp, Users } from "lucide-react";
 import { Suspense } from "react";
 import CourseNode from "./CourseNode";
+import { getCourse, getProfessors } from "@/lib/course-data";
+
+export const dynamic = "force-dynamic";
 
 export default async function Page({
   params,
@@ -150,32 +153,12 @@ function getRatingVariant(
 }
 
 async function getCourseInfo(code: string): Promise<Course> {
-  const res = await fetch(`${process.env.API_URL}/course/${code}`, {
-    cache: "force-cache",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-
-  if (!res.ok) {
-    throw new Error(`Failed to fetch course ${code}`);
-  }
-
-  return res.json();
+  const course = await getCourse(code);
+  if (!course) throw new Error(`Failed to fetch course ${code}`);
+  return course as Course;
 }
 
 async function getProfessorInfo(code: string): Promise<Professor[]> {
-  const res = await fetch(`${process.env.API_URL}/course/${code}/professors`, {
-    cache: "force-cache",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-
-  if (!res.ok) {
-    throw new Error(`Failed to fetch professors for ${code}`);
-  }
-
-  const sortedProfs = await res.json();
+  const sortedProfs = (await getProfessors(code)) as Professor[];
   return sortedProfs.sort((a: Professor, b: Professor) => b.rating - a.rating);
 }
