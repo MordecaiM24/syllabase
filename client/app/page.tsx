@@ -2,6 +2,9 @@
 import { Suspense } from "react";
 import CourseSearchClient from "./components/ClientSearch";
 import { DEPARTMENTS as departments } from "./data/departments";
+import { getBasicCourses } from "@/lib/course-data";
+
+export const dynamic = "force-dynamic";
 
 // We'll load basic course info first (enough for search/filter)
 interface CourseBasicInfo {
@@ -12,18 +15,7 @@ interface CourseBasicInfo {
 }
 
 async function getCoursesBasicInfo(): Promise<CourseBasicInfo[]> {
-  const res = await fetch(`${process.env.API_URL}/courses/basic`, {
-    cache: "force-cache",
-    headers: {
-      "Content-Type": "application/json",
-    },
-  });
-
-  if (!res.ok) {
-    throw new Error("Failed to fetch courses");
-  }
-
-  const courses = await res.json();
+  const courses = (await getBasicCourses()) as CourseBasicInfo[];
   return courses.sort((a: CourseBasicInfo, b: CourseBasicInfo) =>
     a.code.localeCompare(b.code, undefined, { sensitivity: "base" }),
   );
