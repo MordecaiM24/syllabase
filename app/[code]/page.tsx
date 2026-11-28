@@ -157,6 +157,12 @@ export default async function CoursePage({ params }: Props) {
         </Section>
       )}
 
+      {grades && (
+        <Section title="Grades">
+          <GradeDistribution grades={grades} minStudents={getGradeThreshold()} />
+        </Section>
+      )}
+
       <Section
         title="Sections"
         hint={sections.length ? `Seat counts as of ${formatDate(meta.sources.schedule)}.` : undefined}
@@ -176,12 +182,6 @@ export default async function CoursePage({ params }: Props) {
           <p className="text-muted">Not scheduled in {terms.map((t) => t.name.replace(/ Term$/, "")).join(" or ")}.</p>
         )}
       </Section>
-
-      {grades && (
-        <Section title="Grades">
-          <GradeDistribution grades={grades} minStudents={getGradeThreshold()} />
-        </Section>
-      )}
 
       {instructors.length > 0 && (
         <Section title="Instructors" hint="Taught this course in the last four fall/spring terms.">
