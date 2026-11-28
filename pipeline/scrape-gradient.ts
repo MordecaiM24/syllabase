@@ -1,7 +1,7 @@
 /**
  * Grade distributions from gradient.ncsu.edu (NCSU SSO), using the user's own logged-in
- * session captured in a Chrome net-export log. Access is authorized; publication is not
- * yet, so this output stays local (see README → Gradient).
+ * session captured in a Chrome net-export log. Access and publication are authorized.
+ * Raw per-section output stays local (gitignored); only aggregates ship (pipeline/grades.ts).
  *
  * Gradient rate-limits (~60 req/min), so requests are serialized at ~1/s and 429s honor Retry-After.
  * Only courses present in data/courses.json are fetched. One distributions request per
