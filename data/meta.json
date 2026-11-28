@@ -1,10 +1,10 @@
 {
- "builtAt": "2026-11-28T16:47:33.122Z",
+ "builtAt": "2026-11-28T18:00:18.026Z",
  "sources": {
   "catalog": "2026-11-28T15:17:27.559Z",
   "schedule": "2026-11-28T15:23:52.878Z",
   "rmp": "2026-11-28T15:23:00.153Z",
-  "gradient": "2026-11-28T16:47:25.126Z"
+  "gradient": "2026-11-28T18:00:08.931Z"
  },
  "terms": [
   {
@@ -1124,7 +1124,7 @@
   "sections": 15437,
   "instructors": 3149,
   "rmpMatched": 1484,
-  "gradedCourses": 2447,
+  "gradedCourses": 5193,
   "requisites": {
    "rule": 3282,
    "llm": 2094,
