@@ -15,7 +15,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { fetchText, InvalidResponse, pool } from "./lib/http.ts";
+import { CacheMiss, fetchText, InvalidResponse, pool } from "./lib/http.ts";
 import { sessionHeaders } from "./lib/netlog-auth.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -42,7 +42,10 @@ const headers = { ...sessionHeaders(values.netlog!, "gradient.ncsu.edu"), refere
 const SEMESTERS = ["1", "6", "8"]; // Spring, Summer I, Fall: the only terms Gradient offers
 const YEARS = Array.from({ length: new Date().getFullYear() - 2008 }, (_, i) => String(2009 + i));
 const isJson = (t: string) => /^\s*[[{]/.test(t);
-const get = async <T>(p: string): Promise<T> => JSON.parse(await fetchText(API + p, { headers, validate: isJson, minGapMs: 1100 }));
+/** Set once the session dies: from then on, only cached responses are used. */
+let expired = false;
+const get = async <T>(p: string): Promise<T> =>
+  JSON.parse(await fetchText(API + p, { headers, validate: isJson, minGapMs: 1100, cacheOnly: expired }));
 
 type Individual = {
   courseId: string; // "CSC-316-051-2266"
@@ -66,9 +69,10 @@ async function main() {
   const courses: Record<string, GradientCourse> = {};
   let done = 0;
   let sections = 0;
-  try {
-    await pool(todo, Number(values.concurrency), async ({ subject, course }) => {
-      const id = `${subject}${course}`;
+  let missing = 0;
+  await pool(todo, Number(values.concurrency), async ({ subject, course }) => {
+    const id = `${subject}${course}`;
+    try {
       const q = `subject=${encodeURIComponent(subject)}&course=${encodeURIComponent(course)}`;
       // The distributions endpoint returns every instructor when none are specified, so we skip
       // course-options (halves the request count under Gradient's rate limit).
@@ -84,18 +88,23 @@ async function main() {
         courses[id] = { sections: rows };
         sections += rows.length;
       }
-      if (++done % 100 === 0) process.stdout.write(`\r  ${done}/${todo.length} courses, ${sections} sections`);
-    });
-  } catch (e) {
-    if (e instanceof InvalidResponse) {
-      console.error(`\nSession looks expired (got a non-JSON response). Re-capture the net-export log and rerun; finished requests are cached.`);
-      process.exit(2);
+    } catch (e) {
+      if (e instanceof InvalidResponse) {
+        if (!expired) console.error(`\nSession expired at ${id}; finishing from cache only.`);
+        expired = true;
+        missing++;
+      } else if (e instanceof CacheMiss) missing++;
+      else throw e;
     }
-    throw e;
-  }
+    if (++done % 100 === 0) process.stdout.write(`\r  ${done}/${todo.length} courses, ${sections} sections`);
+  });
   process.stdout.write("\n");
   await writeFile(OUT, JSON.stringify({ scrapedAt: new Date().toISOString(), grades: GRADES, courses }));
   console.log(`wrote ${Object.keys(courses).length} courses, ${sections} sections → ${path.relative(process.cwd(), OUT)}`);
+  if (missing) {
+    console.error(`${missing} courses not fetched (session expired). Re-capture the net-export log and rerun; cached courses are instant.`);
+    process.exit(2);
+  }
 }
 
 await main();

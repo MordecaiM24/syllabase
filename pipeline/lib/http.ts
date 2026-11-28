@@ -26,11 +26,15 @@ export type FetchOpts = {
   validate?: (text: string) => boolean;
   /** Minimum ms between requests (default 250). */
   minGapMs?: number;
+  /** Never hit the network; throw CacheMiss if not cached. */
+  cacheOnly?: boolean;
 };
+
+export class CacheMiss extends Error {}
 
 /** Polite fetch with on-disk cache keyed by method+url+body. */
 export async function fetchText(url: string, opts: FetchOpts = {}): Promise<string> {
-  const { method = "GET", body, headers = {}, cache = true, validate, minGapMs } = opts;
+  const { method = "GET", body, headers = {}, cache = true, validate, minGapMs, cacheOnly } = opts;
   const key = createHash("sha256").update(`${method} ${url}\n${body ?? ""}`).digest("hex");
   const file = path.join(CACHE_DIR, key.slice(0, 2), key);
   if (cache) {
@@ -38,6 +42,7 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
       return await readFile(file, "utf8");
     } catch {}
   }
+  if (cacheOnly) throw new CacheMiss(url);
 
   let lastErr: unknown;
   for (let attempt = 0; attempt < 4; attempt++) {
