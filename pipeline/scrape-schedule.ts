@@ -15,6 +15,7 @@ import { parseArgs } from "node:util";
 import { Section } from "../lib/schema.ts";
 import { fetchText, pool } from "./lib/http.ts";
 import { clean, courseId } from "./lib/text.ts";
+import { isRequisiteParagraph } from "./requisites/rule-parser.ts";
 
 const BASE = "https://webappprd.acs.ncsu.edu/php/coursecat";
 const OUT = path.resolve(import.meta.dirname, "../data/raw/schedule.json");
@@ -31,7 +32,7 @@ const DAY: Record<string, string> = {
 };
 
 type Term = { strm: string; name: string };
-export type CourseText = { title: string; description: string; units: string; requisites: string | null };
+export type CourseText = { title: string; description: string; units: string; requisites: string | null; alsoListed: string[] };
 
 async function terms(): Promise<{ all: Term[]; current: string }> {
   const $ = cheerio.load(await fetchText(`${BASE}/index.php`, { cache: false }));
@@ -69,11 +70,17 @@ function parseSearch(html: string, strm: string) {
     const id = courseId(($s.attr("id") ?? "").replace("-", ""));
     if (!/^[A-Z]+\d{3}/.test(id)) return;
     const title = clean($s.find("h1 small").first().text());
-    const paras = $s.children("p").map((_, p) => clean($(p).text())).get();
-    const req = paras.find((p) => /^(Prerequisite|Corequisite|Restriction|P:|R:|C:)/i.test(p)) ?? null;
+    // "Also listed as" comes as an unclosed <p> that swallows the section table; keep just its codes.
+    const all = $s.children("p").map((_, p) => clean($(p).clone().children("table").remove().end().text())).get();
+    const listed = all.find((p) => /^Also listed as:/i.test(p)) ?? "";
+    const alsoListed = [...listed.matchAll(/\b([A-Z]{1,5}) (\d{3}[A-Z]?)\b/g)].map((m) => m[1] + m[2]).filter((c) => c !== id);
+    const paras = all.filter((p) => p && !/^Also listed as:/i.test(p));
+    // Layout is [description, requisites?]. A lone paragraph is the description unless it's labeled.
+    const labeled = /^(pre-?\s?req|co-?\s?req|restrict|requisite|requirement|[PRC]:)/i;
+    const req = paras.slice(1).find(isRequisiteParagraph) ?? paras.find((p) => labeled.test(p)) ?? null;
     const units = clean($s.find("h1 .units").first().text()).replace(/^Units:\s*/i, "");
     const description = paras.find((p) => p !== req) ?? "";
-    courseText[id] = { title, description, units, requisites: req };
+    courseText[id] = { title, description, units, requisites: req, alsoListed };
 
     $s.find("table.section-table > tbody > tr, table.section-table > tr").each((_, tr) => {
       const td = $(tr).children("td");

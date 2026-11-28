@@ -39,7 +39,7 @@ const { values } = parseArgs({
 });
 
 const headers = { ...sessionHeaders(values.netlog!, "gradient.ncsu.edu"), referer: "https://gradient.ncsu.edu/" };
-const SEMESTERS = ["1", "6", "8"]; // Spring, Summer I, Fall: the only terms Gradient offers
+const SEMESTERS = ["1", "6", "8"]; // Spring, Summer I, Fall. Gradient also has Summer II (7), not fetched.
 const YEARS = Array.from({ length: new Date().getFullYear() - 2008 }, (_, i) => String(2009 + i));
 const isJson = (t: string) => /^\s*[[{]/.test(t);
 /** Set once the session dies: from then on, only cached responses are used. */

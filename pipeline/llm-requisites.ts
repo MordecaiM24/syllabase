@@ -16,7 +16,7 @@ import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import type { Requisites } from "../lib/schema.ts";
+import type { Req, Requisites } from "../lib/schema.ts";
 import { pool } from "./lib/http.ts";
 import { canonical, LLM_SCHEMA, type LlmResult, toRequisites } from "./requisites/llm-schema.ts";
 import { validate } from "./requisites/validate.ts";
@@ -56,6 +56,32 @@ async function loadStore(file: string): Promise<Store> {
   for (const [id, e] of Object.entries(store)) if (e.result) e.issues = validate(e.text, e.result, id);
   return store;
 }
+
+const sameText = (store: Store) => {
+  const m = new Map<string, Entry>();
+  for (const e of Object.values(store)) if (e.result && !m.has(e.text)) m.set(e.text, e);
+  return m;
+};
+
+/** Copy finished parses onto other courses with the same text, so each text is parsed once. */
+function spread(items: Item[], store: Store) {
+  const known = sameText(store);
+  for (const i of items) {
+    const hit = known.get(i.text);
+    if (hit?.result && (store[i.id]?.text !== i.text || !store[i.id]?.result)) store[i.id] = { ...hit };
+  }
+}
+const coursesOnly = (r: Requisites) => {
+  const f = (x: Req | null): string => {
+    if (!x) return "";
+    if (x.kind === "course") return x.course + (x.minGrade ?? "") + (x.concurrent ? "~" : "");
+    if (x.kind !== "all" && x.kind !== "any") return "";
+    const kids = x.of.map(f).filter(Boolean).sort();
+    return kids.length < 2 ? (kids[0] ?? "") : `${x.kind}(${kids})`;
+  };
+  return [r.prerequisite, r.corequisite, r.restriction].map(f).join("|");
+};
+const distinct = (items: Item[]) => [...new Map(items.map((i) => [i.text, i])).values()];
 
 async function inputs(): Promise<{ items: Item[]; subjects: Set<string> }> {
   const rule = await loadJson<{ deferred: Item[] }>(path.join(RAW, "requisites.rule.json"), { deferred: [] });
@@ -175,13 +201,16 @@ async function pass(model: string, effort = values.effort ?? "low") {
   const { items, subjects } = await inputs();
   const file = passFile(model);
   const store = await loadStore(file);
-  const todo = items.filter((i) => {
+  spread(items, store);
+  const todo = distinct(items.filter((i) => {
     const e = store[i.id];
     return !e || e.text !== i.text || (values.retry && e.error);
-  });
+  }));
   const base = await readFile(PROMPT, "utf8");
   const build = (batch: Item[]) => base + batch.map((i) => `- id: ${i.id}\n  text: ${JSON.stringify(i.text)}`).join("\n");
   await runBatches(`pass ${model}`, todo, store, file, build, model, effort, subjects);
+  spread(items, store);
+  await writeFile(file, JSON.stringify(store, null, 1));
   summarize(model, items, store);
 }
 
@@ -206,11 +235,12 @@ async function adjudicate() {
   const strong = await loadStore(passFile(STRONG));
   const file = path.join(DIR, "adjudicated.json");
   const store = await loadStore(file);
-  const todo = items.filter((i) => {
+  spread(items, store);
+  const todo = distinct(items.filter((i) => {
     if (!needsAdjudication(fast[i.id], strong[i.id])) return false;
     const e = store[i.id];
     return !e || e.text !== i.text || (values.retry && e.error);
-  });
+  }));
   const base = await readFile(PROMPT, "utf8");
   const strip = (r?: Requisites) =>
     r ? { prerequisite: r.prerequisite, corequisite: r.corequisite, restriction: r.restriction, excludes: r.excludes } : null;
@@ -233,6 +263,8 @@ async function adjudicate() {
       )
       .join("\n");
   await runBatches("adjudicate", todo, store, file, build, STRONG, values.effort ?? "high", subjects);
+  spread(items, store);
+  await writeFile(file, JSON.stringify(store, null, 1));
   summarize("adjudicated", todo, store);
 }
 
@@ -267,6 +299,22 @@ async function finalize() {
     } else delete r.flagged;
     out[i.id] = r;
   }
+  // One text, one parse. Where earlier runs read the same text differently, the reading isn't
+  // certain: use the most common one everywhere and say so.
+  const byText = new Map<string, string[]>();
+  for (const i of items) if (out[i.id]) (byText.get(i.text) ?? byText.set(i.text, []).get(i.text)!).push(i.id);
+  let split = 0;
+  for (const ids of byText.values()) {
+    const votes = new Map<string, string[]>();
+    for (const id of ids) (votes.get(canonical(out[id])) ?? votes.set(canonical(out[id]), []).get(canonical(out[id]))!).push(id);
+    const [win] = [...votes.values()].sort((a, b) => b.length - a.length);
+    // Only course structure matters; how free text was labeled doesn't change the requirement.
+    const conflict = new Set(ids.map((id) => coursesOnly(out[id]))).size > 1;
+    const flagged = conflict ? "The same wording was read in more than one way." : out[win[0]].flagged;
+    if (conflict) split++;
+    for (const id of ids) out[id] = { ...out[win[0]], ...(flagged ? { flagged } : {}) };
+  }
+  console.log(`${split} texts had conflicting parses; unified and flagged`);
   await writeFile(path.join(RAW, "requisites.llm.json"), JSON.stringify(out, null, 1));
   console.log(`finalize: ${JSON.stringify(stats)} → data/raw/requisites.llm.json`);
 }

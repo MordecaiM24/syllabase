@@ -153,8 +153,9 @@ export function GradeDistribution({ grades, minStudents }: { grades: CourseGrade
         </div>
       )}
       <p className="text-xs text-faint">
-        From Gradient. Letter grades only (no +/−), so averages are approximate. Groups under {minStudents} students
-        are hidden{grades.hiddenInstructors ? ` (${grades.hiddenInstructors} instructor${grades.hiddenInstructors === 1 ? "" : "s"})` : ""}.
+        From Gradient. Letter grades only (no +/−), so averages are approximate. Summer II isn’t included. Instructors
+        with under {minStudents} students aren’t listed
+        {grades.hiddenInstructors ? ` (${grades.hiddenInstructors} here)` : ""}, but their students count toward the totals.
       </p>
     </div>
   );

@@ -35,7 +35,7 @@ export default function AboutPage() {
         </li>
         {meta.sources.gradient && (
           <li>
-            Grade distributions: Gradient, aggregated by course and instructor; groups under 10 students hidden (
+            Grade distributions: Gradient, spring, summer I and fall, by course and instructor (
             {formatDate(meta.sources.gradient)})
           </li>
         )}
@@ -44,11 +44,10 @@ export default function AboutPage() {
 
       <h2 className="pt-2 text-lg font-medium">How requirements are parsed</h2>
       <p className="text-muted">
-        Simple requirements (“CSC 216 and MA 225”) go through a strict rule-based parser. Everything else (grades,
-        “one of the following”, comma-separated lists, majors, standing) is read by two different language models
-        independently. When they agree the result is kept; when they disagree, a stronger pass decides. Results are
-        checked so no course code is invented or dropped. Anything still uncertain is flagged on the course page, and
-        the original catalog text is always shown.
+        Simple requirements (“CSC 216 and MA 225”) go through a strict rule-based parser. The rest are read by two
+        language models given the same instructions; when they disagree, one re-reads the text with both answers in
+        view. Automated checks look for invented or dropped course codes, but not every parse has been checked by a
+        person. Where the wording itself is unclear, the course page says so, and the original text is always shown.
       </p>
       <dl className="grid grid-cols-2 gap-x-6 gap-y-2 rounded-lg border border-border bg-surface p-4 text-sm sm:grid-cols-3">
         <Stat k="Courses" v={c.courses.toLocaleString()} />

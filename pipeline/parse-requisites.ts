@@ -13,7 +13,9 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { Requisites } from "../lib/schema.ts";
 import type { RawCourse, RawSubject } from "./scrape-catalog.ts";
-import { isRequisiteParagraph, ruleParse } from "./requisites/rule-parser.ts";
+import type { CourseText } from "./scrape-schedule.ts";
+import { ruleParse } from "./requisites/rule-parser.ts";
+import { requisiteSources } from "./requisites/source.ts";
 
 const IN = path.resolve(import.meta.dirname, "../data/raw/catalog.json");
 const SCHEDULE = path.resolve(import.meta.dirname, "../data/raw/schedule.json");
@@ -36,36 +38,19 @@ async function main() {
   const deferred: { id: string; text: string }[] = [];
   const none: string[] = [];
 
-  for (const course of catalog.courses) {
-    const paras = course.extras.map((e) => e.text).filter(isRequisiteParagraph);
-    if (!paras.length) {
-      none.push(course.id);
-      continue;
-    }
-    const text = paras.join(" ; ");
-    const r = ruleParse(text, { courseId: course.id, subjects, courses });
-    if (r) parsed[course.id] = Requisites.parse(r);
-    else deferred.push({ id: course.id, text });
-  }
-
-  // Courses that only exist in the class schedule (newer than the published catalog).
-  const known = new Set(catalog.courses.flatMap((c) => c.codes));
-  const schedule: { courseText: Record<string, { requisites: string | null }> } = existsSync(SCHEDULE)
+  const schedule: { courseText: Record<string, CourseText> } = existsSync(SCHEDULE)
     ? JSON.parse(await readFile(SCHEDULE, "utf8"))
     : { courseText: {} };
-  for (const [id, t] of Object.entries(schedule.courseText)) {
-    if (known.has(id)) continue;
-    subjects.add(id.replace(/\d.*$/, ""));
-  }
-  for (const [id, t] of Object.entries(schedule.courseText)) {
-    if (known.has(id) || !/^[A-Z]+\d{3}[A-Z]?$/.test(id)) continue;
-    if (!t.requisites) {
+  for (const id of Object.keys(schedule.courseText)) if (/^[A-Z]+\d{3}/.test(id)) subjects.add(id.replace(/\d.*$/, ""));
+
+  for (const [id, { text }] of requisiteSources(catalog.courses, schedule.courseText)) {
+    if (!text) {
       none.push(id);
       continue;
     }
-    const r = ruleParse(t.requisites, { courseId: id, subjects, courses });
+    const r = ruleParse(text, { courseId: id, subjects, courses });
     if (r) parsed[id] = Requisites.parse(r);
-    else deferred.push({ id, text: t.requisites });
+    else deferred.push({ id, text });
   }
 
   await writeFile(OUT, JSON.stringify({ parsed, deferred, none }, null, 2) + "\n");

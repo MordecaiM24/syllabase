@@ -1,8 +1,8 @@
 {
- "builtAt": "2026-11-28T18:38:13.815Z",
+ "builtAt": "2026-11-28T22:24:04.107Z",
  "sources": {
   "catalog": "2026-11-28T15:17:27.559Z",
-  "schedule": "2026-11-28T15:23:52.878Z",
+  "schedule": "2026-11-28T22:21:29.332Z",
   "rmp": "2026-11-28T15:23:00.153Z",
   "gradient": "2026-11-28T18:38:07.775Z"
  },
@@ -1123,15 +1123,15 @@
   "scheduleOnly": 1410,
   "sections": 15437,
   "instructors": 3149,
-  "rmpMatched": 1484,
+  "rmpMatched": 1333,
   "gradedCourses": 5899,
   "requisites": {
-   "rule": 3282,
-   "llm": 2094,
-   "manual": 4,
+   "rule": 3312,
+   "llm": 2122,
+   "manual": 12,
    "none": 0,
-   "noText": 2239,
-   "flagged": 214
+   "noText": 2173,
+   "flagged": 240
   }
  }
 }

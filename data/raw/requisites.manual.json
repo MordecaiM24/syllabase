@@ -198,5 +198,235 @@
   "restriction": null,
   "excludes": [],
   "notes": []
+ },
+ "ST514": {
+  "text": "P: ST 511, ST 513, ST 517, or equivalent",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "ST511"
+    },
+    {
+     "kind": "course",
+     "course": "ST513"
+    },
+    {
+     "kind": "course",
+     "course": "ST517"
+    },
+    {
+     "kind": "other",
+     "text": "equivalent"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": []
+ },
+ "ST557": {
+  "text": "P: ST 511, ST 513, ST 517, or equivalent",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "ST511"
+    },
+    {
+     "kind": "course",
+     "course": "ST513"
+    },
+    {
+     "kind": "course",
+     "course": "ST517"
+    },
+    {
+     "kind": "other",
+     "text": "equivalent"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": []
+ },
+ "ST558": {
+  "text": "Prerequisites: [ST 511, ST 513, ST 517, or equivalent] and [ST 555 or moderate computer programming experience]",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "any",
+     "of": [
+      {
+       "kind": "course",
+       "course": "ST511"
+      },
+      {
+       "kind": "course",
+       "course": "ST513"
+      },
+      {
+       "kind": "course",
+       "course": "ST517"
+      },
+      {
+       "kind": "other",
+       "text": "equivalent"
+      }
+     ]
+    },
+    {
+     "kind": "any",
+     "of": [
+      {
+       "kind": "course",
+       "course": "ST555"
+      },
+      {
+       "kind": "other",
+       "text": "moderate computer programming experience"
+      }
+     ]
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": []
+ },
+ "ADN202": {
+  "text": "Prerequisite: D 104, D 105, or permission of department, ADN majors only",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "course",
+       "course": "D104"
+      },
+      {
+       "kind": "course",
+       "course": "D105"
+      }
+     ]
+    },
+    {
+     "kind": "permission",
+     "text": "permission of department"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "ADN majors only"
+  },
+  "excludes": [],
+  "notes": []
+ },
+ "FS416": {
+  "text": "Restriction: FS, Bioprocessing, PSC, ANS, and NT students. Others may enroll with permission from the instructor. Section 601 is restricted to true distance education students (not regular term students).",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "program",
+     "text": "FS, Bioprocessing, PSC, ANS, and NT students"
+    },
+    {
+     "kind": "permission",
+     "text": "permission from the instructor"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [
+   "Section 601 is restricted to true distance education students."
+  ]
+ },
+ "FS516": {
+  "text": "Restriction: FS, Bioprocessing, PSC and ANS students. Others may take the course with permission from the instructor. Section 601 is restricted to true distance education students [not regular term students].",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "program",
+     "text": "FS, Bioprocessing, PSC, ANS, and NT students"
+    },
+    {
+     "kind": "permission",
+     "text": "permission from the instructor"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [
+   "Section 601 is restricted to true distance education students."
+  ]
+ },
+ "BSC580": {
+  "text": "Restricted to 17BEDCTG students [028168] and graduate students in CED [028726].",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "program",
+     "text": "17BEDCTG students"
+    },
+    {
+     "kind": "program",
+     "text": "graduate students in CED"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": []
+ },
+ "MB589": {
+  "text": "Requisite: MMB Program with successful completion of three semesters of MB 585 and in good academic standing",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "MB585"
+    },
+    {
+     "kind": "other",
+     "text": "three semesters of MB 585"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "program",
+     "text": "MMB Program"
+    },
+    {
+     "kind": "other",
+     "text": "good academic standing"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": []
  }
 }

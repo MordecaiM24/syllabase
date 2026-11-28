@@ -1,6 +1,7 @@
 /**
  * Aggregate Gradient's per-section grade rows into per-course and per-instructor summaries.
- * Per-section data never leaves the pipeline; small groups are suppressed (MIN_STUDENTS).
+ * Instructors under MIN_STUDENTS aren't listed. That is not anonymization: totals still include them,
+ * and an instructor with one section is that section.
  */
 import { CourseGrades, type GradeCounts, type GradeSummary } from "../lib/schema.ts";
 import type { GradientCourse } from "./scrape-gradient.ts";

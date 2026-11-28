@@ -86,14 +86,8 @@ export default async function CoursePage({ params }: Props) {
             </Pill>
           ))}
         </div>
-        {course.crossListed.length > 0 && (
-          <p className="flex flex-wrap items-baseline gap-2 text-sm text-muted">
-            Also listed as{" "}
-            {course.crossListed.map((c) => (
-              <CourseChip key={c} id={c} title={titles[c]} />
-            ))}
-          </p>
-        )}
+        <Listed label="Also listed as" ids={course.crossListed.filter((c) => sameNumber(c, course.id))} titles={titles} />
+        <Listed label="Taught alongside" ids={course.crossListed.filter((c) => !sameNumber(c, course.id))} titles={titles} />
         {course.description && <p className="max-w-prose leading-relaxed text-pretty">{course.description}</p>}
       </header>
 
@@ -103,8 +97,10 @@ export default async function CoursePage({ params }: Props) {
             {r.flagged && (
               <p className="flex gap-2 rounded-md bg-warn-soft px-3 py-2 text-sm text-warn">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0" />
-                This requirement was hard to parse automatically. Trust the catalog text below over the structured
-                version.
+                <span>
+                  Trust the catalog text below over this structured version.
+                  {!/validation|not parsed/.test(r.flagged) && ` ${r.flagged}`}
+                </span>
               </p>
             )}
             <ReqRow label="Prerequisites" req={r.prerequisite} titles={titles} />
@@ -199,6 +195,20 @@ export default async function CoursePage({ params }: Props) {
         </a>
       </p>
     </article>
+  );
+}
+
+const sameNumber = (a: string, b: string) => a.replace(/^[A-Z]+/, "") === b.replace(/^[A-Z]+/, "");
+
+function Listed({ label, ids, titles }: { label: string; ids: string[]; titles: Record<string, string | null> }) {
+  if (!ids.length) return null;
+  return (
+    <p className="flex flex-wrap items-baseline gap-2 text-sm text-muted">
+      {label}
+      {ids.map((c) => (
+        <CourseChip key={c} id={c} title={titles[c]} />
+      ))}
+    </p>
   );
 }
 

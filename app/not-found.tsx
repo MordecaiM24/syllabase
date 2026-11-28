@@ -4,7 +4,7 @@ export default function NotFound() {
   return (
     <div className="space-y-3 py-16 text-center">
       <h1 className="text-2xl font-semibold">Not found</h1>
-      <p className="text-muted">That course or page doesn’t exist (or isn’t in the current catalog).</p>
+      <p className="text-muted">That course or page doesn’t exist (or isn’t in our data).</p>
       <Link href="/" className="text-accent underline">
         Search courses
       </Link>

@@ -1804,57 +1804,6 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "ANS540": {
-      "text": "Prerequisite: (ANS/HS 215 or GN 311) and (ST 311 or ST/BUS 350) and Junior standing",
-      "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "course",
-                "course": "ANS215"
-              },
-              {
-                "kind": "course",
-                "course": "HS215"
-              },
-              {
-                "kind": "course",
-                "course": "GN311"
-              }
-            ]
-          },
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "course",
-                "course": "ST311"
-              },
-              {
-                "kind": "course",
-                "course": "ST350"
-              },
-              {
-                "kind": "course",
-                "course": "BUS350"
-              }
-            ]
-          },
-          {
-            "kind": "standing",
-            "standing": "junior"
-          }
-        ]
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
     "ANS552": {
       "text": "Prerequisite: ANS 220",
       "prerequisite": {
@@ -2325,6 +2274,27 @@
       "parsedBy": "rule"
     },
     "ANT483": {
+      "text": "P: ANT 251 or ANT 253",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "ANT251"
+          },
+          {
+            "kind": "course",
+            "course": "ANT253"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ANT516": {
       "text": "R: Graduate Standing",
       "prerequisite": null,
       "corequisite": null,
@@ -2337,26 +2307,13 @@
       "parsedBy": "rule"
     },
     "ANT524": {
-      "text": "P: ANT 251 or ANT 370 or ANT 421",
-      "prerequisite": {
-        "kind": "any",
-        "of": [
-          {
-            "kind": "course",
-            "course": "ANT251"
-          },
-          {
-            "kind": "course",
-            "course": "ANT370"
-          },
-          {
-            "kind": "course",
-            "course": "ANT421"
-          }
-        ]
-      },
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
       "corequisite": null,
-      "restriction": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
       "excludes": [],
       "notes": [],
       "parsedBy": "rule"
@@ -2381,6 +2338,42 @@
       },
       "corequisite": null,
       "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ANT550": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ANT560": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ANT575": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
       "excludes": [],
       "notes": [],
       "parsedBy": "rule"
@@ -2630,11 +2623,10 @@
       "parsedBy": "rule"
     },
     "AEC519": {
-      "text": "Prerequisite: C- or better in BIO/PB 360",
+      "text": "Prerequisite: Graduate Standing",
       "prerequisite": {
-        "kind": "course",
-        "course": "PB360",
-        "minGrade": "C-"
+        "kind": "standing",
+        "standing": "graduate"
       },
       "corequisite": null,
       "restriction": null,
@@ -2974,6 +2966,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "ADN221": {
+      "text": "Prerequisite: MADT 220",
+      "prerequisite": {
+        "kind": "course",
+        "course": "MADT220"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "ADN272": {
       "text": "Prerequisite: C- or better in D104, ADN 111, or ADN 112",
       "prerequisite": {
@@ -3023,11 +3027,44 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "ADN312": {
+      "text": "Prerequisite: MADT 212",
+      "prerequisite": {
+        "kind": "course",
+        "course": "MADT212"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "ADN319": {
       "text": "Prerequisite: ADN 219",
       "prerequisite": {
         "kind": "course",
         "course": "ADN219"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ADN386": {
+      "text": "Prerequisite: D 104 or MADT 112",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "D104"
+          },
+          {
+            "kind": "course",
+            "course": "MADT112"
+          }
+        ]
       },
       "corequisite": null,
       "restriction": null,
@@ -3064,6 +3101,60 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "ADN460": {
+      "text": "Prerequisite: MADT 219 and MADT 380",
+      "prerequisite": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MADT219"
+          },
+          {
+            "kind": "course",
+            "course": "MADT380"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ADN470": {
+      "text": "Prerequisite: Grade of C- or better in (MADT 400 or ARC 202 or ID 202 or GD 202)",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MADT400",
+            "minGrade": "C-"
+          },
+          {
+            "kind": "course",
+            "course": "ARC202",
+            "minGrade": "C-"
+          },
+          {
+            "kind": "course",
+            "course": "ID202",
+            "minGrade": "C-"
+          },
+          {
+            "kind": "course",
+            "course": "GD202",
+            "minGrade": "C-"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "ADN472": {
       "text": "Prerequisite: D 104, ADN 272",
       "prerequisite": {
@@ -3090,6 +3181,51 @@
       "prerequisite": {
         "kind": "standing",
         "standing": "sophomore"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ADN480": {
+      "text": "Prerequisite: Grade of C- or better in (MADT 400 or ARC 202 or ID 202 or GD 202)",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MADT400",
+            "minGrade": "C-"
+          },
+          {
+            "kind": "course",
+            "course": "ARC202",
+            "minGrade": "C-"
+          },
+          {
+            "kind": "course",
+            "course": "ID202",
+            "minGrade": "C-"
+          },
+          {
+            "kind": "course",
+            "course": "GD202",
+            "minGrade": "C-"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ADN481": {
+      "text": "Prerequisite: MADT 281",
+      "prerequisite": {
+        "kind": "course",
+        "course": "MADT281"
       },
       "corequisite": null,
       "restriction": null,
@@ -3978,6 +4114,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "BAE525": {
+      "text": "Prerequisite: MB 351",
+      "prerequisite": {
+        "kind": "course",
+        "course": "MB351"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "BAE535": {
       "text": "Prerequisite: Junior standing or Senior standing",
       "prerequisite": {
@@ -4033,30 +4181,6 @@
       "prerequisite": {
         "kind": "course",
         "course": "MA341"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "BAE572": {
-      "text": "Prerequisite: BAE 371",
-      "prerequisite": {
-        "kind": "course",
-        "course": "BAE371"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "BAE573": {
-      "text": "Prerequisite: BAE 371",
-      "prerequisite": {
-        "kind": "course",
-        "course": "BAE371"
       },
       "corequisite": null,
       "restriction": null,
@@ -4744,27 +4868,6 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "BEC536": {
-      "text": "Prerequisite: BEC 330 or graduate standing",
-      "prerequisite": {
-        "kind": "any",
-        "of": [
-          {
-            "kind": "course",
-            "course": "BEC330"
-          },
-          {
-            "kind": "standing",
-            "standing": "graduate"
-          }
-        ]
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
     "BEC562": {
       "text": "Prerequisite: MA 241 and PY 208 and (CH 223 or CH 227)",
       "prerequisite": {
@@ -5158,6 +5261,48 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "BME365": {
+      "text": "Prerequisites: BME/BMME 201 and (BME/BMME 207 or BME/BMME 217); Corequisites: MA 341 or MA 331",
+      "prerequisite": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "BME201"
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "BME207"
+              },
+              {
+                "kind": "course",
+                "course": "BME217"
+              }
+            ]
+          }
+        ]
+      },
+      "corequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MA341"
+          },
+          {
+            "kind": "course",
+            "course": "MA331"
+          }
+        ]
+      },
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "BME466": {
       "text": "Prerequisite: PY 208 and (TE 200 or CH 220 or CH 221 or CH 225) and (MAE 206 or CE 214)",
       "prerequisite": {
@@ -5248,6 +5393,27 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "BME481": {
+      "text": "Co-reqs: BMME 697 or BME 451",
+      "prerequisite": null,
+      "corequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "BMME697"
+          },
+          {
+            "kind": "course",
+            "course": "BME451"
+          }
+        ]
+      },
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "BME484": {
       "text": "Prerequisite: BIO 183, CH 221, and (MAE 201 or MSE 301 or CHE 315 or TE 303 or BME 315 or BME 325)",
       "prerequisite": {
@@ -5319,6 +5485,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "BME544": {
+      "text": "Restriction: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "BME566": {
       "text": "Prerequisite: PY 208 and (TE 200 or CH 220 or CH 221 or CH 225) and (MAE 206 or CE 214)",
       "prerequisite": {
@@ -5370,14 +5548,35 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "BME581": {
+      "text": "Restriction: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "BME584": {
-      "text": "Prerequisite: BIO 183, CH 221, and (MAE 201 or MSE 301 or CHE 315 or TE 303 or BME 315 or BME 325)",
+      "text": "Prerequisite: [ZO 160 or BIO 183], CH 221, and [MAE 301 or MSE 301 or CHE 315 or TE 303]",
       "prerequisite": {
         "kind": "all",
         "of": [
           {
-            "kind": "course",
-            "course": "BIO183"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "ZO160"
+              },
+              {
+                "kind": "course",
+                "course": "BIO183"
+              }
+            ]
           },
           {
             "kind": "course",
@@ -5388,7 +5587,7 @@
             "of": [
               {
                 "kind": "course",
-                "course": "MAE201"
+                "course": "MAE301"
               },
               {
                 "kind": "course",
@@ -5401,14 +5600,6 @@
               {
                 "kind": "course",
                 "course": "TE303"
-              },
-              {
-                "kind": "course",
-                "course": "BME315"
-              },
-              {
-                "kind": "course",
-                "course": "BME325"
               }
             ]
           }
@@ -5771,27 +5962,6 @@
           {
             "kind": "course",
             "course": "BIT510"
-          },
-          {
-            "kind": "course",
-            "course": "BCH454"
-          }
-        ]
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "BIT573": {
-      "text": "Prerequisite: BIT 410 or BCH 454",
-      "prerequisite": {
-        "kind": "any",
-        "of": [
-          {
-            "kind": "course",
-            "course": "BIT410"
           },
           {
             "kind": "course",
@@ -6919,6 +7089,18 @@
       },
       "corequisite": null,
       "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "CHE560": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
       "excludes": [],
       "notes": [],
       "parsedBy": "rule"
@@ -8577,6 +8759,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "CE404": {
+      "text": "Prerequisite: CE 305",
+      "prerequisite": {
+        "kind": "course",
+        "course": "CE305"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "CE405": {
       "text": "Prerequisite: C- or better in CE 305",
       "prerequisite": {
@@ -8663,18 +8857,6 @@
         "kind": "course",
         "course": "CE342",
         "minGrade": "C-"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "CE436": {
-      "text": "Prerequisite: Graduate Standing",
-      "prerequisite": {
-        "kind": "standing",
-        "standing": "graduate"
       },
       "corequisite": null,
       "restriction": null,
@@ -8916,19 +9098,6 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "CE501": {
-      "text": "Prerequisite: C- or better in CE 305",
-      "prerequisite": {
-        "kind": "course",
-        "course": "CE305",
-        "minGrade": "C-"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
     "CE502": {
       "text": "Prerequisite: C- or better in CE 305",
       "prerequisite": {
@@ -8943,19 +9112,6 @@
       "parsedBy": "rule"
     },
     "CE503": {
-      "text": "Prerequisite: C- or better in CE 305",
-      "prerequisite": {
-        "kind": "course",
-        "course": "CE305",
-        "minGrade": "C-"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "CE505": {
       "text": "Prerequisite: C- or better in CE 305",
       "prerequisite": {
         "kind": "course",
@@ -9222,21 +9378,6 @@
         "course": "CE463"
       },
       "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "CE564": {
-      "text": "Prerequisite: CE 463; Corequisite: CE 365",
-      "prerequisite": {
-        "kind": "course",
-        "course": "CE463"
-      },
-      "corequisite": {
-        "kind": "course",
-        "course": "CE365"
-      },
       "restriction": null,
       "excludes": [],
       "notes": [],
@@ -11548,6 +11689,27 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "CSC412": {
+      "text": "Prerequisites: CSC 316 and 333",
+      "prerequisite": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "CSC316"
+          },
+          {
+            "kind": "course",
+            "course": "CSC333"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "CSC416": {
       "text": "Prerequisite: Grade of C or better in either MA 225 or CSC 226",
       "prerequisite": {
@@ -11583,6 +11745,57 @@
           {
             "kind": "course",
             "course": "ECE309"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "CSC425": {
+      "text": "Prerequisite: [ECE 309] and [ECE 220 or MA 305 or MA 405] and [MA 242] and [ST 370 or ST 371]",
+      "prerequisite": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "ECE309"
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "ECE220"
+              },
+              {
+                "kind": "course",
+                "course": "MA305"
+              },
+              {
+                "kind": "course",
+                "course": "MA405"
+              }
+            ]
+          },
+          {
+            "kind": "course",
+            "course": "MA242"
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "ST370"
+              },
+              {
+                "kind": "course",
+                "course": "ST371"
+              }
+            ]
           }
         ]
       },
@@ -13175,22 +13388,56 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "CS524": {
-      "text": "Prerequisite: PB 321 or PB 421 or FOR 303",
+    "CS514": {
+      "text": "P: Graduate Standing",
       "prerequisite": {
-        "kind": "any",
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "CS524": {
+      "text": "Prerequisite: [CH 220 or CH 221 or CH 225] and [PB 321 or PB 421 or FOR 303]",
+      "prerequisite": {
+        "kind": "all",
         "of": [
           {
-            "kind": "course",
-            "course": "PB321"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "CH220"
+              },
+              {
+                "kind": "course",
+                "course": "CH221"
+              },
+              {
+                "kind": "course",
+                "course": "CH225"
+              }
+            ]
           },
           {
-            "kind": "course",
-            "course": "PB421"
-          },
-          {
-            "kind": "course",
-            "course": "FOR303"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "PB321"
+              },
+              {
+                "kind": "course",
+                "course": "PB421"
+              },
+              {
+                "kind": "course",
+                "course": "FOR303"
+              }
+            ]
           }
         ]
       },
@@ -13228,19 +13475,10 @@
       "parsedBy": "rule"
     },
     "CS565": {
-      "text": "Prerequisite: CS 400 and Senior standing",
+      "text": "Prerequisite: CS 400",
       "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "course",
-            "course": "CS400"
-          },
-          {
-            "kind": "standing",
-            "standing": "senior"
-          }
-        ]
+        "kind": "course",
+        "course": "CS400"
       },
       "corequisite": null,
       "restriction": null,
@@ -15490,6 +15728,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "ECE406": {
+      "text": "Prerequisite: ECE 310",
+      "prerequisite": {
+        "kind": "course",
+        "course": "ECE310"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "ECE407": {
       "text": "Prerequisite: ECE 301 or ECE 309",
       "prerequisite": {
@@ -15540,6 +15790,57 @@
       "prerequisite": {
         "kind": "course",
         "course": "ECE303"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ECE425": {
+      "text": "Prerequisite: [ECE 309] and [ECE 220 or MA 305 or MA 405] and [MA 242] and [ST 370 or ST 371]",
+      "prerequisite": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "ECE309"
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "ECE220"
+              },
+              {
+                "kind": "course",
+                "course": "MA305"
+              },
+              {
+                "kind": "course",
+                "course": "MA405"
+              }
+            ]
+          },
+          {
+            "kind": "course",
+            "course": "MA242"
+          },
+          {
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "ST370"
+              },
+              {
+                "kind": "course",
+                "course": "ST371"
+              }
+            ]
+          }
+        ]
       },
       "corequisite": null,
       "restriction": null,
@@ -15738,18 +16039,6 @@
       "prerequisite": {
         "kind": "course",
         "course": "ECE484"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "ECE510": {
-      "text": "Prerequisite: ECE 301",
-      "prerequisite": {
-        "kind": "course",
-        "course": "ECE301"
       },
       "corequisite": null,
       "restriction": null,
@@ -16092,11 +16381,10 @@
       "parsedBy": "rule"
     },
     "ECE561": {
-      "text": "Prerequisite: Grade of C- or better in ECE 460",
+      "text": "Prerequisite: ECE 560",
       "prerequisite": {
         "kind": "course",
-        "course": "ECE460",
-        "minGrade": "C-"
+        "course": "ECE560"
       },
       "corequisite": null,
       "restriction": null,
@@ -16105,31 +16393,10 @@
       "parsedBy": "rule"
     },
     "ECE563": {
-      "text": "Prerequisite: ECE 209 and ECE 212",
+      "text": "Prerequisite: Graduate standing",
       "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "course",
-            "course": "ECE209"
-          },
-          {
-            "kind": "course",
-            "course": "ECE212"
-          }
-        ]
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "ECE568": {
-      "text": "Prerequisite: E 304",
-      "prerequisite": {
-        "kind": "course",
-        "course": "E304"
+        "kind": "standing",
+        "standing": "graduate"
       },
       "corequisite": null,
       "restriction": null,
@@ -18058,25 +18325,12 @@
       "parsedBy": "rule"
     },
     "ENG548": {
-      "text": "Requirement: Junior Standing",
+      "text": "R: Graduate Standing",
       "prerequisite": null,
       "corequisite": null,
       "restriction": {
         "kind": "standing",
-        "standing": "junior"
-      },
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "ENG551": {
-      "text": "R: Sophomore standing and above",
-      "prerequisite": null,
-      "corequisite": null,
-      "restriction": {
-        "kind": "standing",
-        "standing": "sophomore",
-        "orAbove": true
+        "standing": "graduate"
       },
       "excludes": [],
       "notes": [],
@@ -19058,6 +19312,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "FTD218": {
+      "text": "Prerequisite: MADT 281",
+      "prerequisite": {
+        "kind": "course",
+        "course": "MADT281"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "FTD321": {
       "text": "Prerequisite: (C or better in FTD 215 and FTD 216) or (C or better in FTM 219 and FTM 315)",
       "prerequisite": {
@@ -19743,7 +20009,7 @@
       "parsedBy": "rule"
     },
     "FM560": {
-      "text": "Prerequisite: ANS 425 or FM 425 or PO 425",
+      "text": "Prerequisite: ANS 425 or FM 425 or PO 425 or FM 525 or NTR 525",
       "prerequisite": {
         "kind": "any",
         "of": [
@@ -19758,6 +20024,14 @@
           {
             "kind": "course",
             "course": "PO425"
+          },
+          {
+            "kind": "course",
+            "course": "FM525"
+          },
+          {
+            "kind": "course",
+            "course": "NTR525"
           }
         ]
       },
@@ -20661,7 +20935,7 @@
       "parsedBy": "rule"
     },
     "FS501": {
-      "text": "Prerequisite: (NTR 301 or NTR 415) and (CH 221 or CH 220 or CH 225)",
+      "text": "Prerequisite: [NTR 301 or NTR 415 or NTR 500] and [CH 221 or CH 220 or CH 225]",
       "prerequisite": {
         "kind": "all",
         "of": [
@@ -20675,6 +20949,10 @@
               {
                 "kind": "course",
                 "course": "NTR415"
+              },
+              {
+                "kind": "course",
+                "course": "NTR500"
               }
             ]
           },
@@ -20729,10 +21007,19 @@
       "parsedBy": "rule"
     },
     "FS505": {
-      "text": "Prerequisite: MB 251",
+      "text": "Prerequisite: MB 251 and Graduate Standing",
       "prerequisite": {
-        "kind": "course",
-        "course": "MB251"
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MB251"
+          },
+          {
+            "kind": "standing",
+            "standing": "graduate"
+          }
+        ]
       },
       "corequisite": null,
       "restriction": null,
@@ -20774,21 +21061,12 @@
       "parsedBy": "rule"
     },
     "FS521": {
-      "text": "Prerequisite: FS 231 and FS 405",
-      "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "course",
-            "course": "FS231"
-          },
-          {
-            "kind": "course",
-            "course": "FS405"
-          }
-        ]
+      "text": "Corequisite: MB 351",
+      "prerequisite": null,
+      "corequisite": {
+        "kind": "course",
+        "course": "MB351"
       },
-      "corequisite": null,
       "restriction": null,
       "excludes": [],
       "notes": [],
@@ -21604,10 +21882,27 @@
       "parsedBy": "rule"
     },
     "FOR419": {
-      "text": "Prerequisite: Graduate Standing",
+      "text": "Prerequisite: ARE 201 or EC 201 or EC 205 or NR 219",
       "prerequisite": {
-        "kind": "standing",
-        "standing": "graduate"
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "ARE201"
+          },
+          {
+            "kind": "course",
+            "course": "EC201"
+          },
+          {
+            "kind": "course",
+            "course": "EC205"
+          },
+          {
+            "kind": "course",
+            "course": "NR219"
+          }
+        ]
       },
       "corequisite": null,
       "restriction": null,
@@ -22209,11 +22504,10 @@
       "parsedBy": "rule"
     },
     "GN521": {
-      "text": "Prerequisite: C- or better in GN 311",
+      "text": "Prerequisite: GN 311",
       "prerequisite": {
         "kind": "course",
-        "course": "GN311",
-        "minGrade": "C-"
+        "course": "GN311"
       },
       "corequisite": null,
       "restriction": null,
@@ -23669,7 +23963,67 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "HI519": {
+      "text": "Prerequisite: Graduate standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HI540": {
+      "text": "Prerequisite: Graduate standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HI541": {
+      "text": "Prerequisite: Graduate standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "HI544": {
+      "text": "Prerequisite: Graduate standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HI548": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HI549": {
       "text": "Prerequisite: Graduate standing",
       "prerequisite": {
         "kind": "standing",
@@ -23693,7 +24047,43 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "HI568": {
+      "text": "Prerequisite: Graduate standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HI570": {
+      "text": "Prerequisite: Graduate Standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "HI572": {
+      "text": "Prerequisite: Graduate standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HI585": {
       "text": "Prerequisite: Graduate standing",
       "prerequisite": {
         "kind": "standing",
@@ -24060,6 +24450,18 @@
       "prerequisite": {
         "kind": "course",
         "course": "SSC200"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "HS516": {
+      "text": "P: HS 400",
+      "prerequisite": {
+        "kind": "course",
+        "course": "HS400"
       },
       "corequisite": null,
       "restriction": null,
@@ -26788,19 +27190,10 @@
       "parsedBy": "rule"
     },
     "MEA544": {
-      "text": "Prerequisite: MEA 218 and MEA 421",
+      "text": "Prerequisite: Graduate Standing",
       "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "course",
-            "course": "MEA218"
-          },
-          {
-            "kind": "course",
-            "course": "MEA421"
-          }
-        ]
+        "kind": "standing",
+        "standing": "graduate"
       },
       "corequisite": null,
       "restriction": null,
@@ -26820,27 +27213,6 @@
           {
             "kind": "course",
             "course": "MEA449"
-          }
-        ]
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "MEA573": {
-      "text": "Prerequisite: CH 201 or CH 203",
-      "prerequisite": {
-        "kind": "any",
-        "of": [
-          {
-            "kind": "course",
-            "course": "CH201"
-          },
-          {
-            "kind": "course",
-            "course": "CH203"
           }
         ]
       },
@@ -28044,59 +28416,11 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "MSE540": {
-      "text": "Prerequisite: MSE 360 and MSE 370. Corequisite: MSE 420",
-      "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "course",
-            "course": "MSE360"
-          },
-          {
-            "kind": "course",
-            "course": "MSE370"
-          }
-        ]
-      },
-      "corequisite": {
-        "kind": "course",
-        "course": "MSE420"
-      },
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "MSE545": {
-      "text": "Prerequisite: MSE 370",
-      "prerequisite": {
-        "kind": "course",
-        "course": "MSE370"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "MSE556": {
-      "text": "Prerequisite: MSE 420",
-      "prerequisite": {
-        "kind": "course",
-        "course": "MSE420"
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
     "MSE565": {
-      "text": "Prerequisite: MSE 201",
+      "text": "Prerequisite: MSE 500",
       "prerequisite": {
         "kind": "course",
-        "course": "MSE201"
+        "course": "MSE500"
       },
       "corequisite": null,
       "restriction": null,
@@ -28439,6 +28763,37 @@
       },
       "corequisite": null,
       "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "EMS405": {
+      "text": "Prerequisite: B- or better in EMS 205 and ED 204 and EMS 404; Restriction: Junior standing",
+      "prerequisite": {
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "EMS205",
+            "minGrade": "B-"
+          },
+          {
+            "kind": "course",
+            "course": "ED204",
+            "minGrade": "B-"
+          },
+          {
+            "kind": "course",
+            "course": "EMS404",
+            "minGrade": "B-"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "junior"
+      },
       "excludes": [],
       "notes": [],
       "parsedBy": "rule"
@@ -32389,27 +32744,6 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "MB435": {
-      "text": "Prerequisite: MB 411, Graduate standing",
-      "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "course",
-            "course": "MB411"
-          },
-          {
-            "kind": "standing",
-            "standing": "graduate"
-          }
-        ]
-      },
-      "corequisite": null,
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
     "MB441": {
       "text": "P: C- or better in (MB 351 or BCH 351 or BCH 451 or BIO 414 or PB 414 or BIO 421)",
       "prerequisite": {
@@ -32557,10 +32891,19 @@
       "parsedBy": "rule"
     },
     "MB505": {
-      "text": "Prerequisite: MB 251",
+      "text": "Prerequisite: MB 251 and Graduate Standing",
       "prerequisite": {
-        "kind": "course",
-        "course": "MB251"
+        "kind": "all",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MB251"
+          },
+          {
+            "kind": "standing",
+            "standing": "graduate"
+          }
+        ]
       },
       "corequisite": null,
       "restriction": null,
@@ -33369,10 +33712,10 @@
       "parsedBy": "rule"
     },
     "NR560": {
-      "text": "Prerequisite: Junior standing.",
+      "text": "Prerequisite: Graduate standing",
       "prerequisite": {
         "kind": "standing",
-        "standing": "junior"
+        "standing": "graduate"
       },
       "corequisite": null,
       "restriction": null,
@@ -33558,6 +33901,31 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "NW505": {
+      "text": "Prerequisite: TT 504 or TT 503 or TMS 762",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "TT504"
+          },
+          {
+            "kind": "course",
+            "course": "TT503"
+          },
+          {
+            "kind": "course",
+            "course": "TMS762"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "NW507": {
       "text": "Prerequisite: ST 361, Corequisite: TT/NW 505",
       "prerequisite": {
@@ -33583,17 +33951,35 @@
       "parsedBy": "rule"
     },
     "NW508": {
-      "text": "Prerequisites: TT 405 and TT 407",
+      "text": "Prerequisites: TT/NW 505 and TT/NW 507",
       "prerequisite": {
         "kind": "all",
         "of": [
           {
-            "kind": "course",
-            "course": "TT405"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "TT505"
+              },
+              {
+                "kind": "course",
+                "course": "NW505"
+              }
+            ]
           },
           {
-            "kind": "course",
-            "course": "TT407"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "TT507"
+              },
+              {
+                "kind": "course",
+                "course": "NW507"
+              }
+            ]
           }
         ]
       },
@@ -33864,18 +34250,21 @@
       "parsedBy": "rule"
     },
     "NE501": {
-      "text": "Prerequisites: MA 401 and C- or better in NE 301",
+      "text": "Prerequisites: NE 520, MA 401, and CSC 112",
       "prerequisite": {
         "kind": "all",
         "of": [
+          {
+            "kind": "course",
+            "course": "NE520"
+          },
           {
             "kind": "course",
             "course": "MA401"
           },
           {
             "kind": "course",
-            "course": "NE301",
-            "minGrade": "C-"
+            "course": "CSC112"
           }
         ]
       },
@@ -34661,10 +35050,19 @@
       "parsedBy": "rule"
     },
     "NTR510": {
-      "text": "Prerequisite: NTR 301",
+      "text": "P: NTR 301 or NTR 500",
       "prerequisite": {
-        "kind": "course",
-        "course": "NTR301"
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "NTR301"
+          },
+          {
+            "kind": "course",
+            "course": "NTR500"
+          }
+        ]
       },
       "corequisite": null,
       "restriction": null,
@@ -35993,6 +36391,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "PRT552": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "PRT595": {
       "text": "Prerequisite: Graduate standing",
       "prerequisite": {
@@ -36714,11 +37124,22 @@
       "parsedBy": "rule"
     },
     "PY512": {
-      "text": "Prerequisite: C- or better in PY 411",
+      "text": "Prerequisite: PY 511",
       "prerequisite": {
         "kind": "course",
-        "course": "PY411",
-        "minGrade": "C-"
+        "course": "PY511"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "PY515": {
+      "text": "Prerequisite: PY 514",
+      "prerequisite": {
+        "kind": "course",
+        "course": "PY514"
       },
       "corequisite": null,
       "restriction": null,
@@ -39150,31 +39571,7 @@
       "notes": [],
       "parsedBy": "rule"
     },
-    "PO201A": {
-      "text": "Co-requisite: PO 202",
-      "prerequisite": null,
-      "corequisite": {
-        "kind": "course",
-        "course": "PO202"
-      },
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
     "PO202": {
-      "text": "Corequisite: PO 201",
-      "prerequisite": null,
-      "corequisite": {
-        "kind": "course",
-        "course": "PO201"
-      },
-      "restriction": null,
-      "excludes": [],
-      "notes": [],
-      "parsedBy": "rule"
-    },
-    "PO202A": {
       "text": "Corequisite: PO 201",
       "prerequisite": null,
       "corequisite": {
@@ -39410,15 +39807,12 @@
       "parsedBy": "rule"
     },
     "PO506": {
-      "text": "Prerequisite: PO 201, Corequisite: PO 407",
+      "text": "Prerequisite: PO 201",
       "prerequisite": {
         "kind": "course",
         "course": "PO201"
       },
-      "corequisite": {
-        "kind": "course",
-        "course": "PO407"
-      },
+      "corequisite": null,
       "restriction": null,
       "excludes": [],
       "notes": [],
@@ -42177,6 +42571,18 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "SSC527": {
+      "text": "Prerequisite: Graduate Standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "SSC532": {
       "text": "Prerequisite: MB 351, CH 220",
       "prerequisite": {
@@ -42531,25 +42937,17 @@
       "parsedBy": "rule"
     },
     "ST405": {
-      "text": "Prerequisite: ST 508 or ST 512 or ST 514 or ST 516",
+      "text": "Prerequisite: ST 422 and ST 430",
       "prerequisite": {
-        "kind": "any",
+        "kind": "all",
         "of": [
           {
             "kind": "course",
-            "course": "ST508"
+            "course": "ST422"
           },
           {
             "kind": "course",
-            "course": "ST512"
-          },
-          {
-            "kind": "course",
-            "course": "ST514"
-          },
-          {
-            "kind": "course",
-            "course": "ST516"
+            "course": "ST430"
           }
         ]
       },
@@ -45370,6 +45768,31 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "TT505": {
+      "text": "Prerequisite: TT 504 or TT 503 or TMS 762",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "TT504"
+          },
+          {
+            "kind": "course",
+            "course": "TT503"
+          },
+          {
+            "kind": "course",
+            "course": "TMS762"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "TT507": {
       "text": "Prerequisite: ST 361, Corequisite: TT/NW 505",
       "prerequisite": {
@@ -45395,17 +45818,35 @@
       "parsedBy": "rule"
     },
     "TT508": {
-      "text": "Prerequisites: TT 405 and TT 407",
+      "text": "Prerequisites: TT/NW 505 and TT/NW 507",
       "prerequisite": {
         "kind": "all",
         "of": [
           {
-            "kind": "course",
-            "course": "TT405"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "TT505"
+              },
+              {
+                "kind": "course",
+                "course": "NW505"
+              }
+            ]
           },
           {
-            "kind": "course",
-            "course": "TT407"
+            "kind": "any",
+            "of": [
+              {
+                "kind": "course",
+                "course": "TT507"
+              },
+              {
+                "kind": "course",
+                "course": "NW507"
+              }
+            ]
           }
         ]
       },
@@ -45473,28 +45914,10 @@
       "parsedBy": "rule"
     },
     "TT551": {
-      "text": "Prerequisite: (TT 252 or TT 351) and Senior Standing",
+      "text": "Prerequisite: Graduate standing",
       "prerequisite": {
-        "kind": "all",
-        "of": [
-          {
-            "kind": "any",
-            "of": [
-              {
-                "kind": "course",
-                "course": "TT252"
-              },
-              {
-                "kind": "course",
-                "course": "TT351"
-              }
-            ]
-          },
-          {
-            "kind": "standing",
-            "standing": "senior"
-          }
-        ]
+        "kind": "standing",
+        "standing": "graduate"
       },
       "corequisite": null,
       "restriction": null,
@@ -46496,6 +46919,54 @@
         "kind": "standing",
         "standing": "graduate"
       },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "WL524": {
+      "text": "Prerequisite: Graduate Standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "WL527": {
+      "text": "Prerequisite: Graduate Standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "WL536": {
+      "text": "R: Graduate Standing",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "WL595": {
+      "text": "Prerequisite: Graduate Standing",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
       "excludes": [],
       "notes": [],
       "parsedBy": "rule"
@@ -49055,6 +49526,19 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "CBS493": {
+      "text": "Requisite: Sophomore Standing or Above",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "sophomore",
+        "orAbove": true
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "CBS563": {
       "text": "P: Graduate Standing",
       "prerequisite": {
@@ -49348,6 +49832,19 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "E480": {
+      "text": "Junior standing or above",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "junior",
+        "orAbove": true
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "EA501": {
       "text": "Prerequisite: Graduate standing",
       "prerequisite": {
@@ -49440,6 +49937,27 @@
           {
             "kind": "course",
             "course": "PY407"
+          }
+        ]
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ECE505": {
+      "text": "Senior or graduate standing.",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "standing",
+            "standing": "senior"
+          },
+          {
+            "kind": "standing",
+            "standing": "graduate"
           }
         ]
       },
@@ -51645,6 +52163,39 @@
         "course": "BIT510"
       },
       "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "BME355": {
+      "text": "Co-requisite: BME/BMME 207 or BME/BMME 217 and Prerequisite: MA 331 or MA 341",
+      "prerequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "MA331"
+          },
+          {
+            "kind": "course",
+            "course": "MA341"
+          }
+        ]
+      },
+      "corequisite": {
+        "kind": "any",
+        "of": [
+          {
+            "kind": "course",
+            "course": "BME207"
+          },
+          {
+            "kind": "course",
+            "course": "BME217"
+          }
+        ]
+      },
       "restriction": null,
       "excludes": [],
       "notes": [],
@@ -53974,6 +54525,19 @@
       "notes": [],
       "parsedBy": "rule"
     },
+    "ENG466": {
+      "text": "Requisite: Sophomore Standing or Above",
+      "prerequisite": null,
+      "corequisite": null,
+      "restriction": {
+        "kind": "standing",
+        "standing": "sophomore",
+        "orAbove": true
+      },
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
     "FIN522": {
       "text": "Prerequisite: FIN 520",
       "prerequisite": {
@@ -54836,6 +55400,19 @@
       "prerequisite": {
         "kind": "standing",
         "standing": "graduate"
+      },
+      "corequisite": null,
+      "restriction": null,
+      "excludes": [],
+      "notes": [],
+      "parsedBy": "rule"
+    },
+    "ENG495": {
+      "text": "Junior standing or above",
+      "prerequisite": {
+        "kind": "standing",
+        "standing": "junior",
+        "orAbove": true
       },
       "corequisite": null,
       "restriction": null,
@@ -56170,6 +56747,10 @@
       "text": "Prerequisite: Senior Standing and students in 11AGSBS and 11EXTEDBS"
     },
     {
+      "id": "ARE201A",
+      "text": "AGI Students Only"
+    },
+    {
       "id": "ARE301",
       "text": "Prerequisite: MA 121 or MA 131 or MA 141 and EC 201 or EC 205 or ARE 201"
     },
@@ -56291,7 +56872,7 @@
     },
     {
       "id": "ANS240A",
-      "text": "Prerequisite: ANS 150; Restrictive Statement: Students must be Juniors or Seniors"
+      "text": "Prerequisite: ANS 101; Restrictive Statement: AGI Students Only"
     },
     {
       "id": "ANS261",
@@ -56344,6 +56925,10 @@
     {
       "id": "ANS403",
       "text": "Prerequisite: ANS 150; Restrictive Statement: Students must be Juniors or Seniors"
+    },
+    {
+      "id": "ANS540",
+      "text": "Prerequisite: [ANS 215 or GN 411] and [ST 311 or ST/BUS 350], or permission of instructor"
     },
     {
       "id": "ANS550",
@@ -56410,12 +56995,8 @@
       "text": "Prerequisite: ANT 252 and ANT 310 or ANT 325 or ANT 330 or ANT 345 or ANT 346 or ANT 354"
     },
     {
-      "id": "ANT516",
-      "text": "P: ANT 252 and one of the following: ANT 310, 325, 330, 345, 346, 351, or 354"
-    },
-    {
       "id": "ANT521",
-      "text": "Prerequisite: ANT 251 and any ANT 300 Level"
+      "text": "Prerequisite: Graduate standing or permission of instructor, Corequisite: ANT 524, ANT 529"
     },
     {
       "id": "ANT531",
@@ -56423,14 +57004,6 @@
     },
     {
       "id": "ANT544",
-      "text": "Prerequisite: ANT 252 and one of the following: ANT 310,325,330 or 346"
-    },
-    {
-      "id": "ANT550",
-      "text": "P: One of the following: ANT 310, 325, 330, or 346"
-    },
-    {
-      "id": "ANT560",
       "text": "Prerequisite: ANT 252 and one of the following: ANT 310,325,330 or 346"
     },
     {
@@ -56582,20 +57155,8 @@
       "text": "Restriction: Art and Design major or minor, Or Design Studies major or minor"
     },
     {
-      "id": "ADN221",
-      "text": "Prerequisite: MADT 220"
-    },
-    {
       "id": "ADN281",
       "text": "Restriction: Art and Design major or minor, Or Design Studies major or minor"
-    },
-    {
-      "id": "ADN312",
-      "text": "Prerequisite: MADT 212"
-    },
-    {
-      "id": "ADN386",
-      "text": "Prerequisite: D 104 or MADT 112"
     },
     {
       "id": "ADN400",
@@ -56618,24 +57179,8 @@
       "text": "Prerequisite: Senior Level (6 studios), Art and Design Major"
     },
     {
-      "id": "ADN460",
-      "text": "Prerequisite: MADT 219 and MADT 380"
-    },
-    {
-      "id": "ADN470",
-      "text": "Prerequisite: Grade of C- or better in (MADT 400 or ARC 202 or ID 202 or GD 202)"
-    },
-    {
       "id": "ADN473",
       "text": "Prerequisite: MADT 273 or equivalent"
-    },
-    {
-      "id": "ADN480",
-      "text": "Prerequisite: Grade of C- or better in (MADT 400 or ARC 202 or ID 202 or GD 202)"
-    },
-    {
-      "id": "ADN481",
-      "text": "Prerequisite: MADT 281"
     },
     {
       "id": "ADN490",
@@ -56771,7 +57316,7 @@
     },
     {
       "id": "BAE461",
-      "text": "Prerequisite: MA 341 and graduate student in CALS, COE, COS or CNR"
+      "text": "Prerequisite: MA 341 and senior in Engineering or MEA"
     },
     {
       "id": "BAE474",
@@ -56782,16 +57327,20 @@
       "text": "Prerequisite: MA 341, BAE 401 or ECE 331, ST 370 or ST 511"
     },
     {
-      "id": "BAE525",
-      "text": "Prerequisite: Junior or higher standing in CALS or COE; MB 351"
-    },
-    {
       "id": "BAE528",
       "text": "Prerequisite: Introductory Organic Chemistry or Biochemistry"
     },
     {
       "id": "BAE561",
       "text": "Prerequisite: MA 341 and graduate student in CALS, COE, COS or CNR"
+    },
+    {
+      "id": "BAE572",
+      "text": "Prerequisite: Instructor permission only."
+    },
+    {
+      "id": "BAE573",
+      "text": "Prerequisite: an undergraduate degree in a water-related area that includes an introductory hydrology course or consent of instructor."
     },
     {
       "id": "BAE581",
@@ -56820,6 +57369,10 @@
     {
       "id": "BAET411",
       "text": "Prerequisite: Ch 101, CH 102, and PY 211 or PY 205."
+    },
+    {
+      "id": "BIO105",
+      "text": "Restriction: Students cannot enroll if they already have credit for BIO 181 or BIO 183"
     },
     {
       "id": "BIO106",
@@ -56867,7 +57420,7 @@
     },
     {
       "id": "BIO588",
-      "text": "Prerequisite: C- or better in BIO 250 or BIO 212 or BIO 240 or BIO 245 or permission of instructor"
+      "text": "Prerequisite: Graduate Standing and permission of instructor"
     },
     {
       "id": "BIO805",
@@ -56896,6 +57449,10 @@
     {
       "id": "BEC526",
       "text": "Prerequisite: (MB 351 and FS 231) CHE/BEC 463"
+    },
+    {
+      "id": "BEC536",
+      "text": "P: BEC 532 or BEC 330 or permission of instructor."
     },
     {
       "id": "BEC577",
@@ -56954,10 +57511,6 @@
       "text": "Prerequisite: BIO 183, [BM(M)E 205 or MAE 208], [BM(M)E 209 or BMME 150]"
     },
     {
-      "id": "BME365",
-      "text": "Prerequisites: BME/BMME 201 and (BME/BMME 207 or BME/BMME 217); Corequisites: MA 341 or MA 331"
-    },
-    {
       "id": "BME375",
       "text": "Prerequisite: BM(M)E 201 and BM(M)E 207; Corequisite: MA 331 or MA 341"
     },
@@ -56990,10 +57543,6 @@
       "text": "Prerequisite: BME 451 or (BME 398 and (BME 301 or BME 302) and 2 gateway or specialty electives completed"
     },
     {
-      "id": "BME481",
-      "text": "Co-reqs: BMME 697 or BME 451"
-    },
-    {
       "id": "BME483",
       "text": "Prerequisite: BIT 410/510 or BEC 445/545, or BEC/CHE 488/588, or permission of instructor."
     },
@@ -57010,16 +57559,8 @@
       "text": "Prerequisite: BM[M]E 301 or permission of instructor"
     },
     {
-      "id": "BME544",
-      "text": "Prerequisites: BM(M)E 301, BM(M)E 302, [BM(M)E 345 or MAE 214 or CE 225]"
-    },
-    {
       "id": "BME560",
       "text": "Prerequisite: BME 311, ST 370 or ST 371, and PY 208"
-    },
-    {
-      "id": "BME581",
-      "text": "Co-reqs: BMME 697 or BME 451"
     },
     {
       "id": "BME583",
@@ -57074,6 +57615,10 @@
       "text": "Prerequisite: BIT 410 or BIT 510 or BCH 454 (or approval from the instructor)"
     },
     {
+      "id": "BIT573",
+      "text": "Prerequisite: BIT 410 or BIT 510 or BCH 454 [or approval from the instructor]"
+    },
+    {
       "id": "BUS463",
       "text": "Prerequisite: MKT 310 and one other Marketing Concentration Course (MKT 411, 413, 421, 431, 432, 433, 449, 450, or 461)"
     },
@@ -57096,10 +57641,6 @@
     {
       "id": "CHE488",
       "text": "Prerequisite: BEC 463 or CHE 563 or BEC 363 or BEC 440/540 or BEC 441/541 or equivalent; or consent of instructor."
-    },
-    {
-      "id": "CHE560",
-      "text": "Prerequisite: CHE 446 or permission of instructor"
     },
     {
       "id": "CHE577",
@@ -57254,8 +57795,8 @@
       "text": "C- or better in CE 282; Corequisite: ST 370; CE, ENE, and CON Majors."
     },
     {
-      "id": "CE404",
-      "text": "Prerequisite: CE 305 or equivalent and Graduate standing in CCEE"
+      "id": "CE436",
+      "text": "Prerequisite: CSC 111 or CSC 113 or ISE 135 or equivalent programming class; and MA 341 or equivalent mathematics class"
     },
     {
       "id": "CE450",
@@ -57278,8 +57819,16 @@
       "text": "Prerequisite: CE 378, 383 Corequisite: CE 484 and two of: CE 476, 477, 479, 488"
     },
     {
+      "id": "CE501",
+      "text": "Prerequisite: CE 305. Credit for both CE 401 and CE 501 is not allowed"
+    },
+    {
       "id": "CE504",
       "text": "Prerequisite: CE 305 or equivalent and Graduate standing in CCEE"
+    },
+    {
+      "id": "CE505",
+      "text": "Prerequisite: [Equivalent of C- or better in CE 305 and students in 14CEMR or 14CEMS or 14CEPHD or 14ENEMR or 14ENEMS] or OR 501"
     },
     {
       "id": "CE508",
@@ -57288,6 +57837,10 @@
     {
       "id": "CE509",
       "text": "Prerequisite: CE 305, Corequisite: ST 370 or equivalent"
+    },
+    {
+      "id": "CE564",
+      "text": "Prerequisite: Graduate standing, Credit for both CE 464 and CE 564 is not allowed"
     },
     {
       "id": "CE566",
@@ -57482,16 +58035,8 @@
       "text": "Prerequisite: CSC 116 with a grade of C or higher and MA 305 or MA 405"
     },
     {
-      "id": "CSC412",
-      "text": "Prerequisites: Graduate standing and CSC 316 and CSC 333 or equivalent classes."
-    },
-    {
       "id": "CSC422",
       "text": "Prerequisite: CSC 226 or LOG 201, ST 370, MA 305 or MA 405"
-    },
-    {
-      "id": "CSC425",
-      "text": "Prerequisite: Programming experience (an object-oriented language such as Python) and ECE 220 or MA 305 or MA 405 or equivalent and MA 242 or equivalent and ST 370 or ST 371 or equivalent"
     },
     {
       "id": "CSC431",
@@ -58138,10 +58683,6 @@
       "text": "Prerequisite: ECE 301 or ECE 302 or ECE 303 or by permission of the instructor."
     },
     {
-      "id": "ECE425",
-      "text": "Prerequisite: Programming experience (an object-oriented language such as Python) and ECE 220 or MA 305 or MA 405 or equivalent and MA 242 or equivalent and ST 370 or ST 371 or equivalent"
-    },
-    {
       "id": "ECE434",
       "text": "Prerequisite:ECE 302 or equivalent"
     },
@@ -58168,6 +58709,10 @@
     {
       "id": "ECE495",
       "text": "P: Appropriate 300-level Course; R: EE and CPE Majors Only. Department Approval Required"
+    },
+    {
+      "id": "ECE510",
+      "text": "Prerequisite: ECE 301 or equivalent"
     },
     {
       "id": "ECE512",
@@ -58207,11 +58752,15 @@
     },
     {
       "id": "ECE565",
-      "text": "Prerequisite: ECE306 or CSC246; ECE309; Restrictions: ECE465, ECE565 and CSC501 are mutually exclusive: students may not receive credit for both ECE465 and ECE565, or both ECE465 and CSC501, or both ECE565 and CSC501"
+      "text": "Prerequisite: ECE306 or CSC246 or equivalent; ECE309 or equivalent; Restrictions: ECE465, ECE565 and CSC501 are mutually exclusive: students may not receive credit for both ECE465 and ECE565, or both ECE465 and CSC501, or both ECE565 and CSC501"
     },
     {
       "id": "ECE566",
       "text": "Prerequisites: ECE 209 or competency in any machine language programming and ECE 309 or CSC 316 or proficiency in either C or C++ programming using advanced data structures, like hash tables and linked lists.P: ECE 209 or competency in an"
+    },
+    {
+      "id": "ECE568",
+      "text": "Prerequisite: Graduate Standing or Permission of the Instructor"
     },
     {
       "id": "ECE570",
@@ -58454,6 +59003,10 @@
       "text": "Prerequisite: Graduate standing or PBS status"
     },
     {
+      "id": "ENG551",
+      "text": "R: Graduate Standing or Permission from the Instructor [for English honors credit]"
+    },
+    {
       "id": "ENG578",
       "text": "Prerequisite: ENG 261 and upper division or Graduate standing"
     },
@@ -58548,10 +59101,6 @@
     {
       "id": "ET470",
       "text": "Prerequisite: CH 220 or (CH 221 and CH 222) and ET 310"
-    },
-    {
-      "id": "FTD218",
-      "text": "Prerequisite: MADT 281"
     },
     {
       "id": "FTD373",
@@ -58655,7 +59204,7 @@
     },
     {
       "id": "FS516",
-      "text": "Restriction: FS, Bioprocessing, PSC, ANS, and NT students. Others may enroll with permission from the instructor. Section 601 is restricted to true distance education students (not regular term students)."
+      "text": "Restriction: FS, Bioprocessing, PSC and ANS students. Others may take the course with permission from the instructor. Section 601 is restricted to true distance education students [not regular term students]."
     },
     {
       "id": "FS526",
@@ -58728,6 +59277,10 @@
     {
       "id": "FOR803",
       "text": "Prerequisite: Grad. standing"
+    },
+    {
+      "id": "GN301",
+      "text": "Restriction: Students cannot take GN 301 if they already have credit for GN 311"
     },
     {
       "id": "GN427",
@@ -59015,7 +59568,7 @@
     },
     {
       "id": "HI434",
-      "text": "R: Graduate Standing or NDS"
+      "text": "Prerequisite: 3 hours of History"
     },
     {
       "id": "HI437",
@@ -59219,11 +59772,7 @@
     },
     {
       "id": "HI518",
-      "text": "P: 3 hrs. of History"
-    },
-    {
-      "id": "HI519",
-      "text": "P: 3 hrs. of History"
+      "text": "Prerequisite: 6 hours of Advanced History"
     },
     {
       "id": "HI521",
@@ -59250,14 +59799,6 @@
       "text": "R: Graduate Standing or NDS"
     },
     {
-      "id": "HI540",
-      "text": "Prerequisite: 3 hours of History"
-    },
-    {
-      "id": "HI541",
-      "text": "P: 3 Hours of History"
-    },
-    {
       "id": "HI543",
       "text": "P: 3 hrs. of History"
     },
@@ -59272,14 +59813,6 @@
     {
       "id": "HI547",
       "text": "P: 3 Hours of History"
-    },
-    {
-      "id": "HI548",
-      "text": "P: 3 hrs. of History"
-    },
-    {
-      "id": "HI549",
-      "text": "P: 3 hrs. of History"
     },
     {
       "id": "HI551",
@@ -59314,16 +59847,8 @@
       "text": "P: 3 hrs. of History"
     },
     {
-      "id": "HI568",
-      "text": "Prerequisite: 3 Hours of History"
-    },
-    {
       "id": "HI569",
       "text": "Prerequisite: 3 Hours of History"
-    },
-    {
-      "id": "HI570",
-      "text": "Prerequisite: 3 hours of History"
     },
     {
       "id": "HI571",
@@ -59351,7 +59876,7 @@
     },
     {
       "id": "HI582",
-      "text": "P: 3 hrs. of History"
+      "text": "Prerequisite: 6 hours of Advanced History"
     },
     {
       "id": "HI583",
@@ -59360,10 +59885,6 @@
     {
       "id": "HI584",
       "text": "P: 3 hrs. of History"
-    },
-    {
-      "id": "HI585",
-      "text": "Prerequisite: 3 hours of History"
     },
     {
       "id": "HI586",
@@ -59532,10 +60053,6 @@
     {
       "id": "HS502",
       "text": "Prerequisite: Graduate standing or department consent"
-    },
-    {
-      "id": "HS516",
-      "text": "Prerequisite: Landscape Horticulture (11HORTTHL) concentration, HS 400"
     },
     {
       "id": "HS521",
@@ -59919,7 +60436,7 @@
     },
     {
       "id": "MEA515",
-      "text": "Prerequisite: MA 121 or MA 131 or MA 141 and CH 101 or CH 103 and PY 201 or PY 205 or PY 211"
+      "text": "Restriction: Graduate student standing or permission of instructor."
     },
     {
       "id": "MEA516",
@@ -59932,6 +60449,10 @@
     {
       "id": "MEA562",
       "text": "Prerequisite: MEA 101 or MEA 200, MA 241, PY 201 or PY 205"
+    },
+    {
+      "id": "MEA573",
+      "text": "Prerequisite: Two semesters of general chemistry such as CH 101 and CH 201."
     },
     {
       "id": "MEA579",
@@ -59970,8 +60491,20 @@
       "text": "Prerequisite: MAT 321, MAT 450, Corequisite: MAT 430"
     },
     {
+      "id": "MSE540",
+      "text": "Prerequisite: MAT 321, MAT 450, Corequisite: MAT 431"
+    },
+    {
+      "id": "MSE545",
+      "text": "Prerequisite: MAT 434, MAT 435"
+    },
+    {
       "id": "MSE555",
       "text": "Prerequisite: MSE 424 or equivalent"
+    },
+    {
+      "id": "MSE556",
+      "text": "Prerequisite: MAT 450"
     },
     {
       "id": "MSE560",
@@ -60030,12 +60563,8 @@
       "text": "Corequisite: ED 204; Restriction: Sophomore standing and C or higher in 15+ credits in science content (AEC, BIO, BIT, BCH, BSC, CH, ENT, ES, MB, PB, PY, ZO)"
     },
     {
-      "id": "EMS405",
-      "text": "Restriction: Graduate or NDS Students"
-    },
-    {
       "id": "EMS406",
-      "text": "Restriction: Graduate or NDS Students"
+      "text": "Prerequisite: B- or better in EMS 205 and ED 204 and EMS 404 and EMS 405; Restriction: Senior standing and Admission to Teacher Candidacy [ATC]"
     },
     {
       "id": "EMS470",
@@ -60103,7 +60632,7 @@
     },
     {
       "id": "EMS570",
-      "text": "Prerequisite: C or better in EMS 480 and EMS 472 or EMS 474 and admittance to Teacher Candidacy."
+      "text": "Prerequisite: Graduate Standing in MED"
     },
     {
       "id": "EMS572",
@@ -60175,7 +60704,7 @@
     },
     {
       "id": "MA103A",
-      "text": "Prerequisite: MA 101 or equivalent completed in high school"
+      "text": "AGI Only and MAA 102"
     },
     {
       "id": "MA105",
@@ -60359,7 +60888,7 @@
     },
     {
       "id": "MAE470",
-      "text": "Prerequisite: MAE 467 Introduction to Space Flight or Graduate Standing and Consent of Instructor"
+      "text": "Prerequisite: MAE 467 Introduction to Space Flight"
     },
     {
       "id": "MAE480",
@@ -60460,6 +60989,10 @@
     {
       "id": "MB420",
       "text": "Prerequisite: MB 352 OR Corequisite of BEC(MB) 320"
+    },
+    {
+      "id": "MB435",
+      "text": "Prerequisite: MB 411 and Jr, Sr, or Graduate Standing"
     },
     {
       "id": "MB480",
@@ -60580,10 +61113,6 @@
     {
       "id": "NW504",
       "text": "Prerequisite: (MA 131 or MA 141) and PY 211 or (PY 205 and PY 206); Corerequisite: TT 503"
-    },
-    {
-      "id": "NW505",
-      "text": "Prerequisite: MA 231 or MA 241, PY 211 or (PY 205 and PY 206), TT 305 or TT 404"
     },
     {
       "id": "NW506",
@@ -60818,10 +61347,6 @@
       "text": "Restriction: PRTM master's degree students or by permission of the instructor."
     },
     {
-      "id": "PRT552",
-      "text": "R: Junior or Senior Undergraduate Student Standing"
-    },
-    {
       "id": "PRT620",
       "text": "Prerequisite: Advanced Undergraduate standing or Graduate standing"
     },
@@ -60939,15 +61464,11 @@
     },
     {
       "id": "PY511",
-      "text": "Prerequisite: C- or better in PY 203 or C- or better in PY 407 Co-requisite: MA 341"
+      "text": "Prerequisite: Graduate level status in Physics or Physics Departmental approval"
     },
     {
       "id": "PY514",
-      "text": "Prerequisite: C- or better in PY 203 or C- or better in PY 407, and MA 341"
-    },
-    {
-      "id": "PY515",
-      "text": "Prerequisite: C- o better in PY 414"
+      "text": "Prerequisite: Graduate level status in Physics or Physics Departmental approval"
     },
     {
       "id": "PY525",
@@ -61123,6 +61644,14 @@
     },
     {
       "id": "PO162",
+      "text": "Requisite: Agricultural Institute Only"
+    },
+    {
+      "id": "PO201A",
+      "text": "Requisite: Agricultural Institute Only"
+    },
+    {
+      "id": "PO202A",
       "text": "Requisite: Agricultural Institute Only"
     },
     {
@@ -61490,6 +62019,14 @@
       "text": "Prerequisite: Master of Social Work, SW 510"
     },
     {
+      "id": "SOC203A",
+      "text": "Requisite: Agricultural Institute Only"
+    },
+    {
+      "id": "SOC241A",
+      "text": "Requisite: Agricultural Institute Only"
+    },
+    {
       "id": "SOC301",
       "text": "P: 3 credits in 200-level SOC"
     },
@@ -61680,10 +62217,6 @@
     {
       "id": "SSC521",
       "text": "Prerequisite: SSC 200, one yr. of general inorganic chemistry"
-    },
-    {
-      "id": "SSC527",
-      "text": "Prerequisite: SSC 200 or equivalent, BIO 181 or 183, and CH 101"
     },
     {
       "id": "SSC570",
@@ -61927,7 +62460,7 @@
     },
     {
       "id": "TE540",
-      "text": "Prerequisite: C- or better in TE 110 and JR standing"
+      "text": "Prerequisite: Introductory Programming Course"
     },
     {
       "id": "TE550",
@@ -61947,7 +62480,7 @@
     },
     {
       "id": "TT404",
-      "text": "Prerequisite: (MA 131 or MA 141) and PY 211 or (PY 205 and PY 206); Corerequisite: TT 503"
+      "text": "Prerequisite: CH 101 and [TMS 211 or TE 201] and [MA 131 or 141] and [PY 211 or PY 205 and PY 206]"
     },
     {
       "id": "TT405",
@@ -61964,10 +62497,6 @@
     {
       "id": "TT504",
       "text": "Prerequisite: (MA 131 or MA 141) and PY 211 or (PY 205 and PY 206); Corerequisite: TT 503"
-    },
-    {
-      "id": "TT505",
-      "text": "Prerequisite: MA 231 or MA 241, PY 211 or (PY 205 and PY 206), TT 305 or TT 404"
     },
     {
       "id": "TT520",
@@ -62367,7 +62896,7 @@
     },
     {
       "id": "WL540",
-      "text": "Prerequisites: WL 436 and WL 424 and WL 427. After the completion of two prerequisites, WL 440 may be taken concurrently with the third prerequisite, pending instructor approval."
+      "text": "Prerequisite: WL 436/536 and WL 424/524 and WL 427/527. After the completion of two prerequisites, WL 540 may be taken concurrently with the third prerequisite, pending instructor approval."
     },
     {
       "id": "WLAR301",
@@ -62583,7 +63112,7 @@
     },
     {
       "id": "WLSP592",
-      "text": "Prerequisite: 12 credits of 300 level Spanish or higher"
+      "text": "R: Grad Standing or Instructor Approval"
     },
     {
       "id": "WLSP595",
@@ -62654,6 +63183,10 @@
       "text": "R: Ag Institute Students Only"
     },
     {
+      "id": "ANS290",
+      "text": "Animal Science Majors Only"
+    },
+    {
       "id": "ANS439",
       "text": "P: ANS 205 or BIO 240 & BIO 245 or ZO 250"
     },
@@ -62672,6 +63205,14 @@
     {
       "id": "ARC564",
       "text": "Prerequisite: ARC 500 or ARC 501 and Master of Architecture or Bachelor of Architecture students only."
+    },
+    {
+      "id": "ARC597",
+      "text": "Restricted to students enrolled in the Master of Advanced Architectural Studies program."
+    },
+    {
+      "id": "ARC682",
+      "text": "Restricted to students enrolled in the Master of Advanced Architectural Studies program."
     },
     {
       "id": "ARE290",
@@ -62730,6 +63271,10 @@
       "text": "Prerequisite: BME Majors Only; Corequisite: MAE 208"
     },
     {
+      "id": "BME219",
+      "text": "Pre-requisite: MSE 200 or MSE 201 or MSE/BME 203. Credit cannot be received for both BME 219 and BME 209"
+    },
+    {
       "id": "BME295",
       "text": "R: BME Majors, Departmental Approval Required"
     },
@@ -62766,12 +63311,24 @@
       "text": "Prerequisite: BM[M]E 201 and BM[M]E 207; Corequisite: MA 331 or MA 341"
     },
     {
+      "id": "BSC303",
+      "text": "Students cannot earn credit for both BSC 303 and LSC 103. Restricted to new external transfer students in the Department of Biological Sciences."
+    },
+    {
       "id": "BSC499",
       "text": "Prerequisite: BSC 498 or [BSC 497 and departmental approval]"
     },
     {
       "id": "BSC514",
       "text": "Prerequisite: Graduate Standing or Permission of the Instructor"
+    },
+    {
+      "id": "CBS886",
+      "text": "This course is related to the CMI Young Scholars Program that requires a graduate students to mentor an undergraduate in a pre-approved research project. https://research.ncsu.edu/cmi/young-scholars-program/"
+    },
+    {
+      "id": "CE499",
+      "text": "Senior standing. Departmental Approval Required."
     },
     {
       "id": "COM609",
@@ -62830,6 +63387,10 @@
       "text": "Restriction: Enrollment is by audition or instructor permission"
     },
     {
+      "id": "DAN310",
+      "text": "Enrollment by Audition or permission of instructor, Corequisite: DAN 228, or DAN 241, or DAN 261, or DAN 265, or DAN 275, or DAN 276, or DAN 285"
+    },
+    {
       "id": "DAN311",
       "text": "Restriction: Enrollment by audition only/permission of instructor; Corequisite: DAN 228, or DAN 241, or DAN 261, or DAN 265, or DAN 275, or DAN 276, or DAN 285"
     },
@@ -62852,6 +63413,10 @@
     {
       "id": "E102",
       "text": "Restriction: Freshmen only with completion of a college introductory course, i.e. E101"
+    },
+    {
+      "id": "ECD310",
+      "text": "Requisite: Caldwell Fellows Only"
     },
     {
       "id": "ECD542",
@@ -62906,6 +63471,10 @@
       "text": "R: Graduate standing and admission to the Elementary Education Master of Arts in Teaching program or English as a Second Language Master of Arts in Teaching Program, or by permission of instructor"
     },
     {
+      "id": "EM508",
+      "text": "This course is for graduate students with a technical undergraduate. This course is part of 3 course sequence on management of engineering products. The other two are EGR506 and EGR507 which may be taken in any order. [Sequentially advised; not required]"
+    },
+    {
       "id": "EM517",
       "text": "R: Graduate Standing in Engineering"
     },
@@ -62930,8 +63499,28 @@
       "text": "P: ENG 101; R: credit will not be given for both, ENG 260 and ENG 300"
     },
     {
+      "id": "ENG536",
+      "text": "Requisite: Enrollment in the Sociolinguistics concentrations of the MA English or PhD Sociology programs or permission of instructor."
+    },
+    {
+      "id": "ENV100",
+      "text": "Co-requisite: ENV 101, Exploring the Environment"
+    },
+    {
       "id": "FDS610",
       "text": "R: Graduate Standing and students in the Foundations of Data Science program"
+    },
+    {
+      "id": "FIM500",
+      "text": "Must be in the Masters of Financial Mathematics program."
+    },
+    {
+      "id": "FIM650",
+      "text": "Must be a student registered in the Masters of Financial Mathematics program."
+    },
+    {
+      "id": "FIM675",
+      "text": "Must be a student registered in the Masters of Financial Mathematics program."
     },
     {
       "id": "FOR430",
@@ -62964,6 +63553,14 @@
     {
       "id": "GIS660",
       "text": "Restriction: Graduate Student in the MGIST Program; Corequisite: GIS 590"
+    },
+    {
+      "id": "GN496",
+      "text": "Minimum of sophomore standing. Limited to Genetics Majors and Genetics Minors. Students must submit required signed course contract prior to registration."
+    },
+    {
+      "id": "GN497",
+      "text": "Minimum of sophomore standing. Limited to Genetics Majors and Genetics Minors. Students must submit required signed course contract prior to registration."
     },
     {
       "id": "GSP250",
@@ -63018,6 +63615,10 @@
       "text": "Prerequisites: ST 370 OR ST 371 and ISE 135 OR CSC 111 OR CSC 113 OR CSC 116 or ST 307 OR ST 308 OR ECE 209. Restrictive Statement: Department Approval Required"
     },
     {
+      "id": "ISE513",
+      "text": "Graduate students should have knowledge of linear programming [e.g. ISE/OR 505]; or permission by instructor."
+    },
+    {
       "id": "ISE535",
       "text": "Prerequisites: Graduate Standing; Restrictive Statement: Department Approval Required"
     },
@@ -63048,6 +63649,10 @@
     {
       "id": "M120",
       "text": "R: Poole College of Management Students Only"
+    },
+    {
+      "id": "M299",
+      "text": "Management Students Only"
     },
     {
       "id": "M399",
@@ -63098,6 +63703,10 @@
       "text": "Prerequisite: MIE 530 or MIE 531 and MIE 532."
     },
     {
+      "id": "MBA541",
+      "text": "Co-requisite: ITAO 540 Operations and Supply Chain Management"
+    },
+    {
       "id": "MBA578",
       "text": "Restriction: Instructor approval required"
     },
@@ -63122,12 +63731,20 @@
       "text": "Prerequisite or Corequisite: Applied Piano Lessons [MUS 193 or MUS 293 or MUS 393]"
     },
     {
+      "id": "MUS193",
+      "text": "Requisite: Music Minors Only"
+    },
+    {
       "id": "MUS203",
       "text": "Prerequisite: MUS 153 [Theory and Musicianship II]; Corequisite: MUS 204 either after or simultaneously with MUS 203"
     },
     {
       "id": "MUS204",
       "text": "Prerequisite: MUS 154 [Theory and Musicianship Lab II]; Corequisite: MUS 203 either before or simultaneously with MUS 204"
+    },
+    {
+      "id": "MUS293",
+      "text": "Requisite: Music Minors Only and Two Semesters of MUS 193 or Departmental Approval"
     },
     {
       "id": "MUS370",
@@ -63182,8 +63799,16 @@
       "text": "R: Graduate Standing or Permission of Instructor"
     },
     {
+      "id": "PRT630",
+      "text": "Restricted to master's students in the Department of Parks, Recreation and Tourism Management with consent of the supervising faculty and the Director of Graduate Programs."
+    },
+    {
       "id": "PRT706",
       "text": "Prerequisite: Graduate Standing or Instructor permission"
+    },
+    {
+      "id": "PRT830",
+      "text": "Restricted to doctoral students in the Department of Parks, Recreation and Tourism Management with consent of the supervising faculty and the Director of Graduate Programs."
     },
     {
       "id": "PRT884",
@@ -63278,6 +63903,10 @@
       "text": "Restriction: TTM PhD"
     },
     {
+      "id": "TTM785",
+      "text": "Requirement: 18TTMPHD"
+    },
+    {
       "id": "USC203",
       "text": "Restriction: Students must be accepted into the Career Ambassador program."
     },
@@ -63326,6 +63955,10 @@
       "text": "Restriction: DVM PY 2 Students only"
     },
     {
+      "id": "VMB980",
+      "text": "This course is restricted to students in the DVM curriculum."
+    },
+    {
       "id": "VMC919",
       "text": "Prerequisite: VMC 927 or equivalent"
     },
@@ -63360,6 +63993,10 @@
     {
       "id": "ACC534",
       "text": "Restriction: Master's in Accounting program"
+    },
+    {
+      "id": "ACC544",
+      "text": "Masters of Accounting Majors Only"
     },
     {
       "id": "ACC545",
@@ -63416,6 +64053,14 @@
     {
       "id": "ANS241A",
       "text": "R: Ag Institute Students Only"
+    },
+    {
+      "id": "ANS243A",
+      "text": "AGI Students Only"
+    },
+    {
+      "id": "ARC526",
+      "text": "This is a graduate-level seminar open to all NCSU master's degree students but can be open to advanced standing undergraduate students with instructors' approval. No prerequisites."
     },
     {
       "id": "ARE121",
@@ -63482,6 +64127,10 @@
       "text": "Prerequisite: Graduate standing and BIT 510 or instructor permission."
     },
     {
+      "id": "BME335",
+      "text": "Pre-req: BIO 183, [BM[M]E 209 or MSE 201]"
+    },
+    {
       "id": "BME345",
       "text": "Prerequisite: BM[M]E 201 and BM[M]E 205 and BM[M]E 209; Corequisite: MA 341 or MA 331"
     },
@@ -63500,6 +64149,14 @@
     {
       "id": "BME538",
       "text": "R: Graduate standing in engineering, physical sciences, textiles, or biological sciences"
+    },
+    {
+      "id": "BSC580",
+      "text": "Restricted to 17BEDCTG students [028168] and graduate students in CED [028726]."
+    },
+    {
+      "id": "CBS734",
+      "text": "Bachelors Degree in Biological and Physical Sciences"
     },
     {
       "id": "CBS809",
@@ -63578,12 +64235,20 @@
       "text": "Prerequisite: Graduate Standing or by instructor permission"
     },
     {
+      "id": "EGR507",
+      "text": "Requirement: Graduate standing in Engineering"
+    },
+    {
       "id": "EGR518",
       "text": "R: Graduate Standing in Engineering"
     },
     {
       "id": "EGR531",
       "text": "Restriction: Senior or graduate standing in engineering or a related discipline and consent of instructor. The course is open to graduate students, advanced undergraduates and practicing engineers."
+    },
+    {
+      "id": "EM507",
+      "text": "Requirement: Graduate standing in Engineering"
     },
     {
       "id": "EM518",
@@ -63634,6 +64299,10 @@
       "text": "Prerequisite: GOH 201 or by instructor approval"
     },
     {
+      "id": "HON210",
+      "text": "Restricted to students in the University Honors Program. To enroll in this course, you must first complete ThinkerAnalytix's course, How We Argue."
+    },
+    {
       "id": "HON348",
       "text": "Restriction: University Honors Program students. Open to other students by permission of the UHP."
     },
@@ -63654,6 +64323,10 @@
       "text": "Prerequisite: LAR 501 or consent of instructor or department head or DGP."
     },
     {
+      "id": "LAR554",
+      "text": "No prerequisites for graduate students. Undergraduate students may petition to take this graduate course. Preference given to graduate students pursuing the proposed graduate certificate titled Disaster Resilient Policy, Engineering and Design"
+    },
+    {
       "id": "LPS210",
       "text": "Restriction: LPS Senior Status Only"
     },
@@ -63664,6 +64337,10 @@
     {
       "id": "MB586",
       "text": "Prerequisite: MB 585 and restricted to students enrolled in the Master of Microbial Biotechnology Program"
+    },
+    {
+      "id": "MB589",
+      "text": "Requisite: MMB Program with successful completion of three semesters of MB 585 and in good academic standing"
     },
     {
       "id": "MBA516",
@@ -63706,6 +64383,10 @@
       "text": "Prerequisite: MSE 500 or Instructor Consent"
     },
     {
+      "id": "MUS340",
+      "text": "Requirement: Music Technology majors or minors. Department consent required."
+    },
+    {
       "id": "MUT403",
       "text": "Prerequisite: MUT 304 or Instructor Permission"
     },
@@ -63724,6 +64405,10 @@
     {
       "id": "NE533",
       "text": "Corequisite: NE 409 or equivalent"
+    },
+    {
+      "id": "NE541",
+      "text": "Graduate standing in Nuclear Engineering or instructor consent."
     },
     {
       "id": "NE590",
@@ -63758,8 +64443,16 @@
       "text": "R: Graduate Standing or Permission of Instructor"
     },
     {
+      "id": "PRT701",
+      "text": "Completion of PRT 500/700 or concurrently enrolled; Graduate Status"
+    },
+    {
       "id": "PSE370",
       "text": "Prerequisites: PSE 201 with a C- or better and PSE 212 with a C- or better"
+    },
+    {
+      "id": "PSY811",
+      "text": "Restricted: Graduate Students in Psychology"
     },
     {
       "id": "REL523",
@@ -63768,6 +64461,10 @@
     {
       "id": "SIP116",
       "text": "R: New First-Year Students and New Transfer Students"
+    },
+    {
+      "id": "SLC475",
+      "text": "Requirement: Other courses associated with the minor will need to be taken during the semester."
     },
     {
       "id": "SMT109",
@@ -63786,8 +64483,16 @@
       "text": "Restriction: 17ETM Only"
     },
     {
+      "id": "TTM508",
+      "text": "Requisite: Wilson College of Textiles students only"
+    },
+    {
       "id": "TTM519",
       "text": "Prerequisite: TTM 515 or equivalent"
+    },
+    {
+      "id": "TTM710",
+      "text": "Requirement: 18TTMPHD"
     },
     {
       "id": "USC300",
@@ -63918,12 +64623,20 @@
       "text": "Restriction: Anthropology Graduate Students Only"
     },
     {
+      "id": "ARC525",
+      "text": "This is a graduate-level seminar open to all NCSU master's degree students but can be open to advanced standing undergraduate students with instructors' approval. No prerequisites."
+    },
+    {
       "id": "BAE588",
       "text": "Prerequisite: CE 282 or permission of instructor."
     },
     {
       "id": "BIO705",
       "text": "P: BIO 488 or permission of instructor"
+    },
+    {
+      "id": "BIT811",
+      "text": "Pre-requisite: BIT 510 Core Technologies in Molecular and Cellular Biology"
     },
     {
       "id": "CBS705",
@@ -63964,6 +64677,10 @@
     {
       "id": "ED714",
       "text": "P: ED 710 or the equivalent. Given the nature of this course, you should have some experience with Stata. Please contact me as soon as possible if you have never used Stata."
+    },
+    {
+      "id": "EGR508",
+      "text": "This course is for graduate students with a technical undergraduate. This course is part of 3 course sequence on management of engineering products. The other two are EGR506 and EGR507 which may be taken in any order. [Sequentially advised; not required]"
     },
     {
       "id": "ELP516",
@@ -64230,6 +64947,10 @@
       "text": "Corequisite: TT 550 or TT 551 [or TT 451] or equivalent"
     },
     {
+      "id": "GOH695",
+      "text": "Graduate Standing, Advisor permission"
+    },
+    {
       "id": "HI535",
       "text": "R: Graduate Standing or NDS"
     },
@@ -64480,7 +65201,6 @@
     "ARE141",
     "ARE194",
     "ARE201",
-    "ARE201A",
     "ARE306",
     "ARE444",
     "ARE494",
@@ -64519,7 +65239,6 @@
     "ANT475",
     "ANT495",
     "ANT512",
-    "ANT575",
     "ANT585",
     "ANT587",
     "ANT598",
@@ -64589,7 +65308,6 @@
     "BAE791",
     "BAE810",
     "BAET201",
-    "BIO105",
     "BIO181",
     "BIO183",
     "BIO227",
@@ -64759,7 +65477,6 @@
     "CS218",
     "CS224",
     "CS414",
-    "CS514",
     "CS590",
     "CS620",
     "CS725",
@@ -64873,7 +65590,6 @@
     "EDP896",
     "ECE109",
     "ECE383",
-    "ECE406",
     "ECE492",
     "ECE506",
     "ECE522",
@@ -65127,7 +65843,6 @@
     "GES506",
     "GES508",
     "GES591",
-    "GN301",
     "GN746",
     "GN761",
     "GN810",
@@ -65829,13 +66544,11 @@
     "SW557",
     "SOC202",
     "SOC203",
-    "SOC203A",
     "SOC204",
     "SOC205",
     "SOC206",
     "SOC220",
     "SOC241",
-    "SOC241A",
     "SOC261",
     "SOC295",
     "SOC495",
@@ -66041,11 +66754,7 @@
     "WL436",
     "WL495",
     "WL498",
-    "WL524",
-    "WL527",
-    "WL536",
     "WL539",
-    "WL595",
     "WLAR101",
     "WLCH351",
     "WLCL110",
@@ -66090,6 +66799,9 @@
     "WLSP563",
     "WLSP630",
     "ZO233",
+    "AEHS552",
+    "AEHS553",
+    "AEHS557",
     "ACC538",
     "ADN223",
     "AEC502",
@@ -66110,11 +66822,8 @@
     "AGI191",
     "ALS496",
     "ANS242",
-    "ANS290",
     "ANS494",
     "ANT428",
-    "ARC597",
-    "ARC682",
     "ARE395",
     "ARE590",
     "AS201",
@@ -66124,9 +66833,7 @@
     "BEC610",
     "BIO562",
     "BIT555",
-    "BME219",
     "BSC295",
-    "BSC303",
     "BSC305",
     "BSC495",
     "BSC497",
@@ -66134,12 +66841,9 @@
     "BUS541",
     "BUS542",
     "BUS543",
-    "CBS493",
     "CBS624",
     "CBS733",
-    "CBS886",
     "CE397",
-    "CE499",
     "CHE502",
     "COM474",
     "CS418",
@@ -66151,7 +66855,6 @@
     "CSC577",
     "DAN232",
     "DAN260",
-    "DAN310",
     "DAN322",
     "DAN326",
     "DAN330",
@@ -66170,9 +66873,6 @@
     "DSA410",
     "DSA412",
     "DSA495",
-    "E480",
-    "ECD310",
-    "ECE505",
     "ECE577",
     "ECE587",
     "ECE589",
@@ -66183,7 +66883,6 @@
     "EGR501",
     "EGR505",
     "EM501",
-    "EM508",
     "EM530",
     "EM538",
     "EM589",
@@ -66191,14 +66890,9 @@
     "EMS450",
     "ENG255",
     "ENG315",
-    "ENG536",
-    "ENV100",
     "ENV101",
     "ENV250",
     "ES113",
-    "FIM500",
-    "FIM650",
-    "FIM675",
     "FOR514",
     "FOR533",
     "FS250",
@@ -66220,8 +66914,6 @@
     "GIS810",
     "GIS885",
     "GIS895",
-    "GN496",
-    "GN497",
     "GOH201",
     "GOH550",
     "HESF112",
@@ -66248,7 +66940,6 @@
     "IDS311",
     "IS250",
     "ISE489",
-    "ISE513",
     "ISE517",
     "ISE538",
     "ISE554",
@@ -66258,7 +66949,6 @@
     "JDP580",
     "LAR552",
     "LPS308",
-    "M299",
     "MB579",
     "MBA501",
     "MBA505",
@@ -66267,7 +66957,6 @@
     "MBA515",
     "MBA518",
     "MBA533",
-    "MBA541",
     "MBA545",
     "MBA552",
     "MBA555",
@@ -66294,10 +66983,8 @@
     "MUS135",
     "MUS136",
     "MUS160",
-    "MUS193",
     "MUS212",
     "MUS270",
-    "MUS293",
     "MUT315",
     "NE460",
     "NE560",
@@ -66315,9 +67002,7 @@
     "PRT240",
     "PRT266",
     "PRT589",
-    "PRT630",
     "PRT750",
-    "PRT830",
     "PSC550",
     "PY589",
     "PY790",
@@ -66332,11 +67017,9 @@
     "ST308",
     "STS310",
     "TTM545",
-    "TTM785",
     "VET970",
     "VMB900",
     "VMB952",
-    "VMB980",
     "VMC901",
     "VMC903",
     "VMC904",
@@ -66358,7 +67041,6 @@
     "WLCH105",
     "WLKO101",
     "ACC230",
-    "ACC544",
     "ADN496",
     "AEC245",
     "AEC370",
@@ -66372,22 +67054,16 @@
     "AGI134",
     "ANS241",
     "ANS243",
-    "ANS243A",
     "ANS395",
-    "ARC526",
     "ARE295",
     "ARS410",
     "ARS420",
-    "BME335",
-    "BME355",
     "BMME890",
-    "BSC580",
     "BUS554",
     "BUS558",
     "BUS790",
     "CBS461",
     "CBS561",
-    "CBS734",
     "CBS778",
     "CHE580",
     "COM289",
@@ -66406,8 +67082,6 @@
     "ECE280",
     "ECI588",
     "ECI589",
-    "EGR507",
-    "EM507",
     "EM534",
     "ENG329",
     "ENG335",
@@ -66425,7 +67099,6 @@
     "HI337",
     "HI378",
     "HI383",
-    "HON210",
     "HON497",
     "IS495",
     "ISE562",
@@ -66434,9 +67107,7 @@
     "LAR535",
     "LAR540",
     "LAR550",
-    "LAR554",
     "LPS304",
-    "MB589",
     "MBA525",
     "MBA534",
     "MBA536",
@@ -66446,9 +67117,7 @@
     "MEA252",
     "MEA305",
     "MUS211",
-    "MUS340",
     "NE309",
-    "NE541",
     "NE550",
     "NR219",
     "OR562",
@@ -66456,20 +67125,15 @@
     "PO412",
     "PRT261",
     "PRT512",
-    "PRT701",
     "PS208",
     "PS325",
     "PS402",
     "PS560",
-    "PSY811",
     "PY395",
     "PY495",
     "SAO320",
-    "SLC475",
     "SOC212",
     "TE575",
-    "TTM508",
-    "TTM710",
     "VMB901",
     "VMB909",
     "VMB961",
@@ -66492,8 +67156,6 @@
     "ACC501",
     "ACC572",
     "AEHS550",
-    "ARC525",
-    "BIT811",
     "BME290",
     "CSC201",
     "DAN200",
@@ -66502,8 +67164,6 @@
     "DSA505",
     "EA507",
     "ECI724",
-    "EGR508",
-    "ENG466",
     "ENT510",
     "ES150",
     "FOR234",
@@ -66560,11 +67220,9 @@
     "ECI427",
     "ECI722",
     "ENG250",
-    "ENG495",
     "FIN235",
     "FS451",
     "GOH520",
-    "GOH695",
     "HES195",
     "IS301",
     "ITAO340",

@@ -14,3 +14,16 @@ export function formatTime(t: string | null) {
 
 export const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+
+const STANDING: Record<string, string> = {
+  freshman: "Freshman standing",
+  sophomore: "Sophomore standing",
+  junior: "Junior standing",
+  senior: "Senior standing",
+  undergraduate: "Undergraduate student",
+  graduate: "Graduate standing",
+  masters: "Master's student",
+  doctoral: "Doctoral student",
+};
+
+export const standingLabel = (s: string, orAbove?: boolean) => `${STANDING[s] ?? s}${orAbove ? " or above" : ""}`;

@@ -16,6 +16,8 @@ export function courseNumbers(text: string): string[] {
     if (/^\s*(?:\/\s*\d{3}\s*)?(?:-\s*\d{3}\s*)?-?\s*level/i.test(after)) continue;
     if (/^\s*(?:or|and)\s+(?:above|higher|better)/i.test(after)) continue;
     if (/^\s*(?:hours?|hrs?)\b/i.test(after)) continue;
+    if (/^\s*on\s+(?:the|an?)\b/i.test(after)) continue; // "480 on the SAT"
+    if (/section\s*$/i.test(before)) continue; // "Section 601"
     if (/(?:score of|scores? on|on the|of at least)\s*$/i.test(before)) continue;
     out.push(m[1]);
   }

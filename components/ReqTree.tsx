@@ -1,17 +1,6 @@
 import Link from "next/link";
 import type { Req } from "@/lib/schema";
-import { displayCode } from "@/lib/format";
-
-const STANDING: Record<string, string> = {
-  freshman: "Freshman standing",
-  sophomore: "Sophomore standing",
-  junior: "Junior standing",
-  senior: "Senior standing",
-  undergraduate: "Undergraduate student",
-  graduate: "Graduate standing",
-  masters: "Master's student",
-  doctoral: "Doctoral student",
-};
+import { displayCode, standingLabel } from "@/lib/format";
 
 const isLeaf = (r: Req) => r.kind !== "all" && r.kind !== "any";
 
@@ -21,7 +10,7 @@ export function CourseChip({ id, title, grade, concurrent }: { id: string; title
     <span className="inline-flex items-baseline gap-1">
       <Link
         href={`/${id}`}
-        title={missing ? "Not in the current catalog" : (title ?? undefined)}
+        title={missing ? "No listing found for this course" : (title ?? undefined)}
         className={`rounded border px-1.5 py-0.5 font-mono text-[0.8rem] whitespace-nowrap transition-colors ${
           missing
             ? "border-dashed border-border text-faint hover:text-muted"
@@ -43,8 +32,7 @@ function Leaf({ r, titles }: { r: Req; titles: Record<string, string | null> }) 
     case "standing":
       return (
         <span>
-          {STANDING[r.standing]}
-          {r.orAbove ? " or above" : ""}
+          {standingLabel(r.standing, r.orAbove)}
         </span>
       );
     default:

@@ -914,6 +914,19 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "ARE201A": {
+  "text": "AGI Students Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "AGI Students Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "ARE301": {
   "text": "Prerequisite: MA 121 or MA 131 or MA 141 and EC 201 or EC 205 or ARE 201",
   "prerequisite": {
@@ -1656,24 +1669,15 @@
   "model": "gpt-6.1-terra"
  },
  "ANS240A": {
-  "text": "Prerequisite: ANS 150; Restrictive Statement: Students must be Juniors or Seniors",
+  "text": "Prerequisite: ANS 101; Restrictive Statement: AGI Students Only",
   "prerequisite": {
    "kind": "course",
-   "course": "ANS150"
+   "course": "ANS101"
   },
   "corequisite": null,
   "restriction": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "standing",
-     "standing": "junior"
-    },
-    {
-     "kind": "standing",
-     "standing": "senior"
-    }
-   ]
+   "kind": "program",
+   "text": "AGI Students Only"
   },
   "excludes": [],
   "notes": [],
@@ -1982,6 +1986,59 @@
     }
    ]
   },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ANS540": {
+  "text": "Prerequisite: [ANS 215 or GN 411] and [ST 311 or ST/BUS 350], or permission of instructor",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "ANS215"
+        },
+        {
+         "kind": "course",
+         "course": "GN411"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "ST311"
+        },
+        {
+         "kind": "course",
+         "course": "ST350"
+        },
+        {
+         "kind": "course",
+         "course": "BUS350"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "permission",
+     "text": "permission of instructor"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -2474,78 +2531,36 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized mixture of 'and' and 'or' permits more than one grouping."
- },
- "ANT516": {
-  "text": "P: ANT 252 and one of the following: ANT 310, 325, 330, 345, 346, 351, or 354",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "course",
-     "course": "ANT252"
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "ANT310"
-      },
-      {
-       "kind": "course",
-       "course": "ANT325"
-      },
-      {
-       "kind": "course",
-       "course": "ANT330"
-      },
-      {
-       "kind": "course",
-       "course": "ANT345"
-      },
-      {
-       "kind": "course",
-       "course": "ANT346"
-      },
-      {
-       "kind": "course",
-       "course": "ANT351"
-      },
-      {
-       "kind": "course",
-       "course": "ANT354"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
  "ANT521": {
-  "text": "Prerequisite: ANT 251 and any ANT 300 Level",
+  "text": "Prerequisite: Graduate standing or permission of instructor, Corequisite: ANT 524, ANT 529",
   "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "permission",
+     "text": "permission of instructor"
+    }
+   ]
+  },
+  "corequisite": {
    "kind": "all",
    "of": [
     {
      "kind": "course",
-     "course": "ANT251"
+     "course": "ANT524"
     },
     {
-     "kind": "coursework",
-     "text": "any ANT 300 Level",
-     "subject": "ANT",
-     "minLevel": 300
+     "kind": "course",
+     "course": "ANT529"
     }
    ]
   },
-  "corequisite": null,
   "restriction": null,
   "excludes": [],
   "notes": [],
@@ -2567,75 +2582,6 @@
   "model": "gpt-6.1-terra"
  },
  "ANT544": {
-  "text": "Prerequisite: ANT 252 and one of the following: ANT 310,325,330 or 346",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "course",
-     "course": "ANT252"
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "ANT310"
-      },
-      {
-       "kind": "course",
-       "course": "ANT325"
-      },
-      {
-       "kind": "course",
-       "course": "ANT330"
-      },
-      {
-       "kind": "course",
-       "course": "ANT346"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ANT550": {
-  "text": "P: One of the following: ANT 310, 325, 330, or 346",
-  "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "ANT310"
-    },
-    {
-     "kind": "course",
-     "course": "ANT325"
-    },
-    {
-     "kind": "course",
-     "course": "ANT330"
-    },
-    {
-     "kind": "course",
-     "course": "ANT346"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ANT560": {
   "text": "Prerequisite: ANT 252 and one of the following: ANT 310,325,330 or 346",
   "prerequisite": {
    "kind": "all",
@@ -3622,19 +3568,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "ADN221": {
-  "text": "Prerequisite: MADT 220",
-  "prerequisite": {
-   "kind": "course",
-   "course": "MADT220"
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "ADN281": {
   "text": "Restriction: Art and Design major or minor, Or Design Studies major or minor",
   "prerequisite": null,
@@ -3660,41 +3593,6 @@
     }
    ]
   },
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ADN312": {
-  "text": "Prerequisite: MADT 212",
-  "prerequisite": {
-   "kind": "course",
-   "course": "MADT212"
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ADN386": {
-  "text": "Prerequisite: D 104 or MADT 112",
-  "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "D104"
-    },
-    {
-     "kind": "course",
-     "course": "MADT112"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -3854,62 +3752,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "ADN460": {
-  "text": "Prerequisite: MADT 219 and MADT 380",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "course",
-     "course": "MADT219"
-    },
-    {
-     "kind": "course",
-     "course": "MADT380"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ADN470": {
-  "text": "Prerequisite: Grade of C- or better in (MADT 400 or ARC 202 or ID 202 or GD 202)",
-  "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "MADT400",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "ARC202",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "ID202",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "GD202",
-     "minGrade": "C-"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "ADN473": {
   "text": "Prerequisite: MADT 273 or equivalent",
   "prerequisite": {
@@ -3924,53 +3766,6 @@
      "text": "equivalent"
     }
    ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ADN480": {
-  "text": "Prerequisite: Grade of C- or better in (MADT 400 or ARC 202 or ID 202 or GD 202)",
-  "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "MADT400",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "ARC202",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "ID202",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "GD202",
-     "minGrade": "C-"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "ADN481": {
-  "text": "Prerequisite: MADT 281",
-  "prerequisite": {
-   "kind": "course",
-   "course": "MADT281"
   },
   "corequisite": null,
   "restriction": null,
@@ -4356,7 +4151,7 @@
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "CSC 200 is explicitly an example, so representing it as a required course would misstate the prerequisite."
+  "flagged": "The same wording was read in more than one way."
  },
  "ARS494": {
   "text": "Prerequisite: Junior standing and 15 hours in either dance, design, film studies, music, theater, or visual arts.",
@@ -5183,7 +4978,7 @@
   "model": "gpt-6.1-terra"
  },
  "BAE461": {
-  "text": "Prerequisite: MA 341 and graduate student in CALS, COE, COS or CNR",
+  "text": "Prerequisite: MA 341 and senior in Engineering or MEA",
   "prerequisite": {
    "kind": "all",
    "of": [
@@ -5193,28 +4988,11 @@
     },
     {
      "kind": "standing",
-     "standing": "graduate"
+     "standing": "senior"
     },
     {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "program",
-       "text": "CALS"
-      },
-      {
-       "kind": "program",
-       "text": "COE"
-      },
-      {
-       "kind": "program",
-       "text": "COS"
-      },
-      {
-       "kind": "program",
-       "text": "CNR"
-      }
-     ]
+     "kind": "program",
+     "text": "Engineering or MEA"
     }
    ]
   },
@@ -5319,42 +5097,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "BAE525": {
-  "text": "Prerequisite: Junior or higher standing in CALS or COE; MB 351",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "standing",
-     "standing": "junior",
-     "orAbove": true
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "program",
-       "text": "CALS"
-      },
-      {
-       "kind": "program",
-       "text": "COE"
-      }
-     ]
-    },
-    {
-     "kind": "course",
-     "course": "MB351"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "BAE528": {
   "text": "Prerequisite: Introductory Organic Chemistry or Biochemistry",
   "prerequisite": {
@@ -5393,6 +5135,51 @@
     {
      "kind": "program",
      "text": "CALS, COE, COS or CNR"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "BAE572": {
+  "text": "Prerequisite: Instructor permission only.",
+  "prerequisite": {
+   "kind": "permission",
+   "text": "Instructor permission only"
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "BAE573": {
+  "text": "Prerequisite: an undergraduate degree in a water-related area that includes an introductory hydrology course or consent of instructor.",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "other",
+       "text": "an undergraduate degree in a water-related area"
+      },
+      {
+       "kind": "coursework",
+       "text": "an introductory hydrology course included in the degree",
+       "count": 1
+      }
+     ]
+    },
+    {
+     "kind": "permission",
+     "text": "consent of instructor"
     }
    ]
   },
@@ -5616,6 +5403,19 @@
   "corequisite": null,
   "restriction": null,
   "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "BIO105": {
+  "text": "Restriction: Students cannot enroll if they already have credit for BIO 181 or BIO 183",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [
+   "BIO181",
+   "BIO183"
+  ],
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
@@ -6191,29 +5991,13 @@
   "model": "gpt-6.1-terra"
  },
  "BIO588": {
-  "text": "Prerequisite: C- or better in BIO 250 or BIO 212 or BIO 240 or BIO 245 or permission of instructor",
+  "text": "Prerequisite: Graduate Standing and permission of instructor",
   "prerequisite": {
-   "kind": "any",
+   "kind": "all",
    "of": [
     {
-     "kind": "course",
-     "course": "BIO250",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "BIO212",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "BIO240",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "BIO245",
-     "minGrade": "C-"
+     "kind": "standing",
+     "standing": "graduate"
     },
     {
      "kind": "permission",
@@ -6465,6 +6249,32 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
   "flagged": "The missing connector between the parenthesized courses and CHE/BEC 463 is interpreted as AND."
+ },
+ "BEC536": {
+  "text": "P: BEC 532 or BEC 330 or permission of instructor.",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "BEC532"
+    },
+    {
+     "kind": "course",
+     "course": "BEC330"
+    },
+    {
+     "kind": "permission",
+     "text": "permission of instructor"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
  },
  "BEC577": {
   "text": "Graduate standing in engineering or life-science graduate program",
@@ -6869,66 +6679,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "BME365": {
-  "text": "Prerequisites: BME/BMME 201 and (BME/BMME 207 or BME/BMME 217); Corequisites: MA 341 or MA 331",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "BME201"
-      },
-      {
-       "kind": "course",
-       "course": "BMME201"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "BME207"
-      },
-      {
-       "kind": "course",
-       "course": "BMME207"
-      },
-      {
-       "kind": "course",
-       "course": "BME217"
-      },
-      {
-       "kind": "course",
-       "course": "BMME217"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "MA341"
-    },
-    {
-     "kind": "course",
-     "course": "MA331"
-    }
-   ]
-  },
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "BME375": {
   "text": "Prerequisite: BM(M)E 201 and BM(M)E 207; Corequisite: MA 331 or MA 341",
   "prerequisite": {
@@ -7251,28 +7001,6 @@
   "model": "gpt-6.1-terra",
   "flagged": "The outer parenthesis is not closed; the grouping assumes it ends after the electives requirement."
  },
- "BME481": {
-  "text": "Co-reqs: BMME 697 or BME 451",
-  "prerequisite": null,
-  "corequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "BMME697"
-    },
-    {
-     "kind": "course",
-     "course": "BME451"
-    }
-   ]
-  },
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "BME483": {
   "text": "Prerequisite: BIT 410/510 or BEC 445/545, or BEC/CHE 488/588, or permission of instructor.",
   "prerequisite": {
@@ -7393,67 +7121,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "BME544": {
-  "text": "Prerequisites: BM(M)E 301, BM(M)E 302, [BM(M)E 345 or MAE 214 or CE 225]",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "BME301"
-      },
-      {
-       "kind": "course",
-       "course": "BMME301"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "BME302"
-      },
-      {
-       "kind": "course",
-       "course": "BMME302"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "BME345"
-      },
-      {
-       "kind": "course",
-       "course": "BMME345"
-      },
-      {
-       "kind": "course",
-       "course": "MAE214"
-      },
-      {
-       "kind": "course",
-       "course": "CE225"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "BME560": {
   "text": "Prerequisite: BME 311, ST 370 or ST 371, and PY 208",
   "prerequisite": {
@@ -7483,28 +7150,6 @@
    ]
   },
   "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "BME581": {
-  "text": "Co-reqs: BMME 697 or BME 451",
-  "prerequisite": null,
-  "corequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "BMME697"
-    },
-    {
-     "kind": "course",
-     "course": "BME451"
-    }
-   ]
-  },
   "restriction": null,
   "excludes": [],
   "notes": [],
@@ -7661,7 +7306,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The relationship between the parenthesized courses and CHE/BEC 463 is unstated; it is interpreted as AND."
+  "flagged": "The missing connector between the parenthesized courses and CHE/BEC 463 is interpreted as AND."
  },
  "BBS526": {
   "text": "Prerequisite: (MB 351 and FS 231) CHE/BEC 463",
@@ -7697,7 +7342,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The relationship between the parenthesized courses and CHE/BEC 463 is unstated; it is interpreted as AND."
+  "flagged": "The missing connector between the parenthesized courses and CHE/BEC 463 is interpreted as AND."
  },
  "BIT100": {
   "text": "Prerequisite: High School Biology",
@@ -7861,6 +7506,36 @@
  },
  "BIT572": {
   "text": "Prerequisite: BIT 410 or BIT 510 or BCH 454 (or approval from the instructor)",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "BIT410"
+    },
+    {
+     "kind": "course",
+     "course": "BIT510"
+    },
+    {
+     "kind": "course",
+     "course": "BCH454"
+    },
+    {
+     "kind": "permission",
+     "text": "approval from the instructor"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "BIT573": {
+  "text": "Prerequisite: BIT 410 or BIT 510 or BCH 454 [or approval from the instructor]",
   "prerequisite": {
    "kind": "any",
    "of": [
@@ -8107,28 +7782,6 @@
     {
      "kind": "permission",
      "text": "consent of instructor"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "CHE560": {
-  "text": "Prerequisite: CHE 446 or permission of instructor",
-  "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "CHE446"
-    },
-    {
-     "kind": "permission",
-     "text": "permission of instructor"
     }
    ]
   },
@@ -9336,8 +8989,8 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "CE404": {
-  "text": "Prerequisite: CE 305 or equivalent and Graduate standing in CCEE",
+ "CE436": {
+  "text": "Prerequisite: CSC 111 or CSC 113 or ISE 135 or equivalent programming class; and MA 341 or equivalent mathematics class",
   "prerequisite": {
    "kind": "all",
    "of": [
@@ -9346,21 +8999,34 @@
      "of": [
       {
        "kind": "course",
-       "course": "CE305"
+       "course": "CSC111"
+      },
+      {
+       "kind": "course",
+       "course": "CSC113"
+      },
+      {
+       "kind": "course",
+       "course": "ISE135"
       },
       {
        "kind": "other",
-       "text": "equivalent"
+       "text": "equivalent programming class"
       }
      ]
     },
     {
-     "kind": "standing",
-     "standing": "graduate"
-    },
-    {
-     "kind": "program",
-     "text": "CCEE"
+     "kind": "any",
+     "of": [
+      {
+       "kind": "course",
+       "course": "MA341"
+      },
+      {
+       "kind": "other",
+       "text": "equivalent mathematics class"
+      }
+     ]
     }
    ]
   },
@@ -9675,6 +9341,21 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "CE501": {
+  "text": "Prerequisite: CE 305. Credit for both CE 401 and CE 501 is not allowed",
+  "prerequisite": {
+   "kind": "course",
+   "course": "CE305"
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Credit for both CE 401 and CE 501 is not allowed."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "CE504": {
   "text": "Prerequisite: CE 305 or equivalent and Graduate standing in CCEE",
   "prerequisite": {
@@ -9700,6 +9381,47 @@
     {
      "kind": "program",
      "text": "CCEE"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "CE505": {
+  "text": "Prerequisite: [Equivalent of C- or better in CE 305 and students in 14CEMR or 14CEMS or 14CEPHD or 14ENEMR or 14ENEMS] or OR 501",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "CE305",
+         "minGrade": "C-"
+        },
+        {
+         "kind": "other",
+         "text": "equivalent of a C- or better"
+        }
+       ]
+      },
+      {
+       "kind": "program",
+       "text": "students in 14CEMR or 14CEMS or 14CEPHD or 14ENEMR or 14ENEMS"
+      }
+     ]
+    },
+    {
+     "kind": "course",
+     "course": "OR501"
     }
    ]
   },
@@ -9754,6 +9476,21 @@
   "restriction": null,
   "excludes": [],
   "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "CE564": {
+  "text": "Prerequisite: Graduate standing, Credit for both CE 464 and CE 564 is not allowed",
+  "prerequisite": {
+   "kind": "standing",
+   "standing": "graduate"
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Credit for both CE 464 and CE 564 is not allowed."
+  ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
@@ -11088,46 +10825,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "CSC412": {
-  "text": "Prerequisites: Graduate standing and CSC 316 and CSC 333 or equivalent classes.",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "standing",
-     "standing": "graduate"
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "all",
-       "of": [
-        {
-         "kind": "course",
-         "course": "CSC316"
-        },
-        {
-         "kind": "course",
-         "course": "CSC333"
-        }
-       ]
-      },
-      {
-       "kind": "other",
-       "text": "equivalent classes"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "CSC422": {
   "text": "Prerequisite: CSC 226 or LOG 201, ST 370, MA 305 or MA 405",
   "prerequisite": {
@@ -11171,76 +10868,6 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
- },
- "CSC425": {
-  "text": "Prerequisite: Programming experience (an object-oriented language such as Python) and ECE 220 or MA 305 or MA 405 or equivalent and MA 242 or equivalent and ST 370 or ST 371 or equivalent",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "other",
-     "text": "Programming experience (an object-oriented language such as Python)"
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "ECE220"
-      },
-      {
-       "kind": "course",
-       "course": "MA305"
-      },
-      {
-       "kind": "course",
-       "course": "MA405"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "MA242"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "ST370"
-      },
-      {
-       "kind": "course",
-       "course": "ST371"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized alternatives and equivalent requirements leave the intended grouping ambiguous."
  },
  "CSC431": {
   "text": "Prerequisite: CSC 230 or ECE 209 and CSC 316 or ECE 309",
@@ -11827,7 +11454,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The text does not specify whether MA 421 is also required with CSC 312."
+  "flagged": "The same wording was read in more than one way."
  },
  "CSC580": {
   "text": "Prerequisite: MA 405; MA 425 or MA 511 or equivalent; programming experience is helpful but not essential.",
@@ -12821,7 +12448,8 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "It is unclear whether the six hours may combine ED and PSY coursework."
  },
  "ECI423": {
   "text": "Restriction: Open to WLC Education majors or by permission",
@@ -13075,7 +12703,8 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "It is unclear whether the six hours may combine ED and PSY coursework."
  },
  "ECI454": {
   "text": "Prerequisite: For TED & MSL students: Admission to Student Teaching Professional Semester; Also for MSL students: ECI 430, ECI 416; Co-requisite: TED students: ECI 450; MSL students: ECI 464 and ECI 449",
@@ -13510,8 +13139,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The text does not define which undergraduate standings qualify as advanced."
+  "model": "gpt-6.1-terra"
  },
  "ECI530": {
   "text": "Prerequisite: Six hrs. in ECI",
@@ -13554,7 +13182,8 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "It is unclear whether the six hours may combine ED and PSY coursework."
  },
  "ECI549": {
   "text": "Prerequisite: Six hours of ED or PSY",
@@ -13840,8 +13469,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The intended meaning of Col. of ED and PSY is unclear."
+  "model": "gpt-6.1-terra"
  },
  "ECI700": {
   "text": "Prerequisite: 9 sem. hrs. graduate PSY, ECI 502, ECI 514",
@@ -14622,7 +14250,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized mixture of and and or makes the grouping ambiguous."
+  "flagged": "The unparenthesized and/or sequence leaves the grouping ambiguous."
  },
  "EC451": {
   "text": "Prerequisites: EC/ARE 301, EC 302, and EC 351 (or ST 430 for Statistics majors)",
@@ -15214,75 +14842,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "ECE425": {
-  "text": "Prerequisite: Programming experience (an object-oriented language such as Python) and ECE 220 or MA 305 or MA 405 or equivalent and MA 242 or equivalent and ST 370 or ST 371 or equivalent",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "other",
-     "text": "Programming experience (an object-oriented language such as Python)"
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "ECE220"
-      },
-      {
-       "kind": "course",
-       "course": "MA305"
-      },
-      {
-       "kind": "course",
-       "course": "MA405"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "MA242"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "ST370"
-      },
-      {
-       "kind": "course",
-       "course": "ST371"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "ECE434": {
   "text": "Prerequisite:ECE 302 or equivalent",
   "prerequisite": {
@@ -15749,6 +15308,28 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "ECE510": {
+  "text": "Prerequisite: ECE 301 or equivalent",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "ECE301"
+    },
+    {
+     "kind": "other",
+     "text": "equivalent"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "ECE512": {
   "text": "P: ECE 301 or equivalent (Fourier transforms), ECE 410 or 510 (analog to digital conversion, filters), probability, linear algebra, calculus.",
   "prerequisite": {
@@ -16067,7 +15648,7 @@
   "model": "gpt-6.1-terra"
  },
  "ECE565": {
-  "text": "Prerequisite: ECE306 or CSC246; ECE309; Restrictions: ECE465, ECE565 and CSC501 are mutually exclusive: students may not receive credit for both ECE465 and ECE565, or both ECE465 and CSC501, or both ECE565 and CSC501",
+  "text": "Prerequisite: ECE306 or CSC246 or equivalent; ECE309 or equivalent; Restrictions: ECE465, ECE565 and CSC501 are mutually exclusive: students may not receive credit for both ECE465 and ECE565, or both ECE465 and CSC501, or both ECE565 and CSC501",
   "prerequisite": {
    "kind": "all",
    "of": [
@@ -16081,12 +15662,25 @@
       {
        "kind": "course",
        "course": "CSC246"
+      },
+      {
+       "kind": "other",
+       "text": "equivalent"
       }
      ]
     },
     {
-     "kind": "course",
-     "course": "ECE309"
+     "kind": "any",
+     "of": [
+      {
+       "kind": "course",
+       "course": "ECE309"
+      },
+      {
+       "kind": "other",
+       "text": "equivalent"
+      }
+     ]
     }
    ]
   },
@@ -16144,6 +15738,28 @@
   "model": "gpt-6.1-terra",
   "flagged": "The trailing repeated prerequisite is truncated, and the grouping of the unparenthesized alternatives is ambiguous."
  },
+ "ECE568": {
+  "text": "Prerequisite: Graduate Standing or Permission of the Instructor",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "permission",
+     "text": "Permission of the Instructor"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "ECE570": {
   "text": "Prerequisite: ECE 206 or CSC 312, ST 371, CSC 258 and Senior standing or Graduate standing",
   "prerequisite": {
@@ -16190,7 +15806,8 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "The final phrase could also be read as graduate standing substituting for both CSC 258 and senior standing."
  },
  "ECE574": {
   "text": "Prerequisite: (CSC 316 or ECE309) and (CSC 401 or ECE407) or equivalent",
@@ -16244,24 +15861,24 @@
  "ECE579": {
   "text": "Prerequisite: CSC 312 or ECE 206 and MA 421",
   "prerequisite": {
-   "kind": "all",
+   "kind": "any",
    "of": [
     {
-     "kind": "any",
+     "kind": "course",
+     "course": "CSC312"
+    },
+    {
+     "kind": "all",
      "of": [
       {
        "kind": "course",
-       "course": "CSC312"
+       "course": "ECE206"
       },
       {
        "kind": "course",
-       "course": "ECE206"
+       "course": "MA421"
       }
      ]
-    },
-    {
-     "kind": "course",
-     "course": "MA421"
     }
    ]
   },
@@ -16271,7 +15888,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized combination of 'or' and 'and' could also be read as CSC 312 or both ECE 206 and MA 421."
+  "flagged": "The same wording was read in more than one way."
  },
  "ECE591": {
   "text": "Prerequisite: B average in technical subjects",
@@ -17476,8 +17093,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether equivalence applies to both listed courses or only the first."
+  "model": "gpt-6.1-terra"
  },
  "ENG524": {
   "text": "Prerequisite: Graduate standing or 12 hrs. in ENG",
@@ -17546,6 +17162,30 @@
   "restriction": null,
   "excludes": [],
   "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ENG551": {
+  "text": "R: Graduate Standing or Permission from the Instructor [for English honors credit]",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "permission",
+     "text": "Permission from the Instructor"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [
+   "Permission from the Instructor is for English honors credit."
+  ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
@@ -18214,19 +17854,6 @@
   "model": "gpt-6.1-terra",
   "flagged": "The text does not make clear whether ET 310 applies to both chemistry alternatives or only the second."
  },
- "FTD218": {
-  "text": "Prerequisite: MADT 281",
-  "prerequisite": {
-   "kind": "course",
-   "course": "MADT281"
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "FTD373": {
   "text": "Prerequisite: TT 221 or TTM 106 and a grade of C or better in FTD 201",
   "prerequisite": {
@@ -18879,8 +18506,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "validation: dropped 601"
+  "model": "gpt-6.1-terra"
  },
  "FS426": {
   "text": "Prerequisite: (MB 351 and FS 231) CHE/BEC 463",
@@ -18916,7 +18542,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The relationship between the parenthesized courses and CHE/BEC 463 is unspecified."
+  "flagged": "The missing connector between the parenthesized courses and CHE/BEC 463 is interpreted as AND."
  },
  "FS475": {
   "text": "Prerequisite: FS 402 and FS 405 and FS 471 with Senior standing",
@@ -18949,36 +18575,28 @@
   "model": "gpt-6.1-terra"
  },
  "FS516": {
-  "text": "Restriction: FS, Bioprocessing, PSC, ANS, and NT students. Others may enroll with permission from the instructor. Section 601 is restricted to true distance education students (not regular term students).",
+  "text": "Restriction: FS, Bioprocessing, PSC and ANS students. Others may take the course with permission from the instructor. Section 601 is restricted to true distance education students [not regular term students].",
   "prerequisite": null,
   "corequisite": null,
   "restriction": {
-   "kind": "all",
+   "kind": "any",
    "of": [
     {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "program",
-       "text": "FS, Bioprocessing, PSC, ANS, and NT students"
-      },
-      {
-       "kind": "permission",
-       "text": "permission from the instructor"
-      }
-     ]
+     "kind": "program",
+     "text": "FS, Bioprocessing, PSC and ANS students"
     },
     {
-     "kind": "other",
-     "text": "Section 601 is restricted to true distance education students (not regular term students)"
+     "kind": "permission",
+     "text": "permission from the instructor"
     }
    ]
   },
   "excludes": [],
-  "notes": [],
+  "notes": [
+   "Section 601 is restricted to true distance education students, not regular term students."
+  ],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "validation: dropped 601"
+  "model": "gpt-6.1-terra"
  },
  "FS526": {
   "text": "Prerequisite: (MB 351 and FS 231) CHE/BEC 463",
@@ -19014,7 +18632,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The relationship between the parenthesized courses and CHE/BEC 463 is unspecified."
+  "flagged": "The missing connector between the parenthesized courses and CHE/BEC 463 is interpreted as AND."
  },
  "FS530": {
   "text": "Prerequisite: MB 351/352",
@@ -19381,6 +18999,18 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "GN301": {
+  "text": "Restriction: Students cannot take GN 301 if they already have credit for GN 311",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [
+   "GN311"
+  ],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "GN427": {
   "text": "Prerequisite: GN 311 and (MA 131 or MA 141) with grades of C- or better",
   "prerequisite": {
@@ -19493,7 +19123,7 @@
   "restriction": null,
   "excludes": [],
   "notes": [
-   "course in quantitative genetics recommended"
+   "Course in quantitative genetics recommended"
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
@@ -19574,8 +19204,8 @@
        "standing": "graduate"
       },
       {
-       "kind": "program",
-       "text": "NCSU"
+       "kind": "other",
+       "text": "Graduate Student standing at NCSU"
       }
      ]
     },
@@ -20909,22 +20539,15 @@
   "model": "gpt-6.1-terra"
  },
  "HI434": {
-  "text": "R: Graduate Standing or NDS",
-  "prerequisite": null,
-  "corequisite": null,
-  "restriction": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "standing",
-     "standing": "graduate"
-    },
-    {
-     "kind": "program",
-     "text": "NDS"
-    }
-   ]
+  "text": "Prerequisite: 3 hours of History",
+  "prerequisite": {
+   "kind": "coursework",
+   "text": "3 hours of History",
+   "subject": "HI",
+   "credits": 3
   },
+  "corequisite": null,
+  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -21690,27 +21313,12 @@
   "model": "gpt-6.1-terra"
  },
  "HI518": {
-  "text": "P: 3 hrs. of History",
+  "text": "Prerequisite: 6 hours of Advanced History",
   "prerequisite": {
    "kind": "coursework",
-   "text": "3 hrs. of History",
+   "text": "6 hours of Advanced History",
    "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "HI519": {
-  "text": "P: 3 hrs. of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hrs. of History",
-   "subject": "HI",
-   "credits": 3
+   "credits": 6
   },
   "corequisite": null,
   "restriction": null,
@@ -21816,36 +21424,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "HI540": {
-  "text": "Prerequisite: 3 hours of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hours of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "HI541": {
-  "text": "P: 3 Hours of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 Hours of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "HI543": {
   "text": "P: 3 hrs. of History",
   "prerequisite": {
@@ -21896,36 +21474,6 @@
   "prerequisite": {
    "kind": "coursework",
    "text": "3 Hours of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "HI548": {
-  "text": "P: 3 hrs. of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hrs. of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "HI549": {
-  "text": "P: 3 hrs. of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hrs. of History",
    "subject": "HI",
    "credits": 3
   },
@@ -22056,41 +21604,11 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "HI568": {
-  "text": "Prerequisite: 3 Hours of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 Hours of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "HI569": {
   "text": "Prerequisite: 3 Hours of History",
   "prerequisite": {
    "kind": "coursework",
    "text": "3 Hours of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "HI570": {
-  "text": "Prerequisite: 3 hours of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hours of History",
    "subject": "HI",
    "credits": 3
   },
@@ -22192,12 +21710,12 @@
   "model": "gpt-6.1-terra"
  },
  "HI582": {
-  "text": "P: 3 hrs. of History",
+  "text": "Prerequisite: 6 hours of Advanced History",
   "prerequisite": {
    "kind": "coursework",
-   "text": "3 hrs. of History",
+   "text": "6 hours of Advanced History",
    "subject": "HI",
-   "credits": 3
+   "credits": 6
   },
   "corequisite": null,
   "restriction": null,
@@ -22226,21 +21744,6 @@
   "prerequisite": {
    "kind": "coursework",
    "text": "3 hrs. of History",
-   "subject": "HI",
-   "credits": 3
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "HI585": {
-  "text": "Prerequisite: 3 hours of History",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hours of History",
    "subject": "HI",
    "credits": 3
   },
@@ -22965,28 +22468,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "HS516": {
-  "text": "Prerequisite: Landscape Horticulture (11HORTTHL) concentration, HS 400",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "program",
-     "text": "Landscape Horticulture (11HORTTHL) concentration"
-    },
-    {
-     "kind": "course",
-     "course": "HS400"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
  "HS521": {
   "text": "Prerequisite: BIO 181 or B0 200",
   "prerequisite": {
@@ -23168,7 +22649,7 @@
   "restriction": null,
   "excludes": [],
   "notes": [
-   "course in quantitative genetics recommended"
+   "Course in quantitative genetics recommended"
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
@@ -23724,7 +23205,7 @@
   "restriction": null,
   "excludes": [],
   "notes": [
-   "Students should have completed a course on stochastic models (similar to ISE 560 or ISE 760) and have a working knowledge of a programming language (e.g., Python, Matlab, R, or others)."
+   "Students should have completed a course on stochastic models (similar to ISE 560 or ISE 760) and have a working knowledge of a programming language."
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
@@ -24864,7 +24345,7 @@
      "course": "MIE310"
     },
     {
-     "kind": "coursework",
+     "kind": "other",
      "text": "equivalent entrepreneurship courses"
     }
    ]
@@ -25306,7 +24787,7 @@
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The slash in CH 101/102 could indicate a course pair or alternatives; it is interpreted as requiring both."
+  "flagged": "The slash in CH 101/102 does not explicitly state whether both courses are required."
  },
  "MEA323": {
   "text": "Restriction: MEA and ENE Majors Only. Other Majors With Permission of Instructor; Prerequisite: CH 201 or CH 203",
@@ -25682,66 +25163,26 @@
   "model": "gpt-6.1-terra"
  },
  "MEA515": {
-  "text": "Prerequisite: MA 121 or MA 131 or MA 141 and CH 101 or CH 103 and PY 201 or PY 205 or PY 211",
-  "prerequisite": {
-   "kind": "all",
+  "text": "Restriction: Graduate student standing or permission of instructor.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
    "of": [
     {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "MA121"
-      },
-      {
-       "kind": "course",
-       "course": "MA131"
-      },
-      {
-       "kind": "course",
-       "course": "MA141"
-      }
-     ]
+     "kind": "standing",
+     "standing": "graduate"
     },
     {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "CH101"
-      },
-      {
-       "kind": "course",
-       "course": "CH103"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "PY201"
-      },
-      {
-       "kind": "course",
-       "course": "PY205"
-      },
-      {
-       "kind": "course",
-       "course": "PY211"
-      }
-     ]
+     "kind": "permission",
+     "text": "permission of instructor"
     }
    ]
   },
-  "corequisite": null,
-  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The mixed and/or expression lacks parentheses, so its grouping is ambiguous."
+  "model": "gpt-6.1-terra"
  },
  "MEA516": {
   "text": "Prerequisites: MEA 517 (or equivalent), ST 305 (or equivalent) or MA 141 (or equivalent)",
@@ -25871,6 +25312,39 @@
   "restriction": null,
   "excludes": [],
   "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "MEA573": {
+  "text": "Prerequisite: Two semesters of general chemistry such as CH 101 and CH 201.",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "coursework",
+     "text": "Two semesters of general chemistry"
+    },
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "course",
+       "course": "CH101"
+      },
+      {
+       "kind": "course",
+       "course": "CH201"
+      }
+     ]
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "CH 101 and CH 201 are examples of two semesters of general chemistry."
+  ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
@@ -26192,6 +25666,53 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "MSE540": {
+  "text": "Prerequisite: MAT 321, MAT 450, Corequisite: MAT 431",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "MAT321"
+    },
+    {
+     "kind": "course",
+     "course": "MAT450"
+    }
+   ]
+  },
+  "corequisite": {
+   "kind": "course",
+   "course": "MAT431"
+  },
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "MSE545": {
+  "text": "Prerequisite: MAT 434, MAT 435",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "MAT434"
+    },
+    {
+     "kind": "course",
+     "course": "MAT435"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "MSE555": {
   "text": "Prerequisite: MSE 424 or equivalent",
   "prerequisite": {
@@ -26206,6 +25727,19 @@
      "text": "equivalent"
     }
    ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "MSE556": {
+  "text": "Prerequisite: MAT 450",
+  "prerequisite": {
+   "kind": "course",
+   "course": "MAT450"
   },
   "corequisite": null,
   "restriction": null,
@@ -26500,42 +26034,44 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "EMS405": {
-  "text": "Restriction: Graduate or NDS Students",
-  "prerequisite": null,
-  "corequisite": null,
-  "restriction": {
-   "kind": "any",
+ "EMS406": {
+  "text": "Prerequisite: B- or better in EMS 205 and ED 204 and EMS 404 and EMS 405; Restriction: Senior standing and Admission to Teacher Candidacy [ATC]",
+  "prerequisite": {
+   "kind": "all",
    "of": [
     {
-     "kind": "standing",
-     "standing": "graduate"
+     "kind": "course",
+     "course": "EMS205",
+     "minGrade": "B-"
     },
     {
-     "kind": "program",
-     "text": "NDS Students"
+     "kind": "course",
+     "course": "ED204",
+     "minGrade": "B-"
+    },
+    {
+     "kind": "course",
+     "course": "EMS404",
+     "minGrade": "B-"
+    },
+    {
+     "kind": "course",
+     "course": "EMS405",
+     "minGrade": "B-"
     }
    ]
   },
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "EMS406": {
-  "text": "Restriction: Graduate or NDS Students",
-  "prerequisite": null,
   "corequisite": null,
   "restriction": {
-   "kind": "any",
+   "kind": "all",
    "of": [
     {
      "kind": "standing",
-     "standing": "graduate"
+     "standing": "senior"
     },
     {
      "kind": "program",
-     "text": "NDS Students"
+     "text": "Admission to Teacher Candidacy [ATC]"
     }
    ]
   },
@@ -26925,33 +26461,17 @@
   "model": "gpt-6.1-terra"
  },
  "EMS570": {
-  "text": "Prerequisite: C or better in EMS 480 and EMS 472 or EMS 474 and admittance to Teacher Candidacy.",
+  "text": "Prerequisite: Graduate Standing in MED",
   "prerequisite": {
    "kind": "all",
    "of": [
     {
-     "kind": "course",
-     "course": "EMS480",
-     "minGrade": "C"
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "EMS472",
-       "minGrade": "C"
-      },
-      {
-       "kind": "course",
-       "course": "EMS474",
-       "minGrade": "C"
-      }
-     ]
+     "kind": "standing",
+     "standing": "graduate"
     },
     {
      "kind": "program",
-     "text": "admittance to Teacher Candidacy"
+     "text": "MED"
     }
    ]
   },
@@ -26960,8 +26480,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The placement of “and” and “or” leaves the course grouping and scope of the grade requirement ambiguous."
+  "model": "gpt-6.1-terra"
  },
  "EMS572": {
   "text": "Prerequisite: Admittance to Teacher Candidacy",
@@ -27353,17 +26872,17 @@
   "model": "gpt-6.1-terra"
  },
  "MA103A": {
-  "text": "Prerequisite: MA 101 or equivalent completed in high school",
+  "text": "AGI Only and MAA 102",
   "prerequisite": {
-   "kind": "any",
+   "kind": "all",
    "of": [
     {
-     "kind": "course",
-     "course": "MA101"
+     "kind": "program",
+     "text": "AGI Only"
     },
     {
-     "kind": "other",
-     "text": "equivalent completed in high school"
+     "kind": "course",
+     "course": "MAA102"
     }
    ]
   },
@@ -28041,7 +27560,7 @@
     },
     {
      "kind": "coursework",
-     "text": "An introductory linear algebra course similar to MA 405",
+     "text": "An introductory linear algebra course of similar scope",
      "count": 1
     }
    ]
@@ -28051,8 +27570,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "MA 405 is a comparison for the required course, so treating it as a separate alternative may not fully capture the wording."
+  "model": "gpt-6.1-terra"
  },
  "MA532": {
   "text": "Prerequisite: MA 341, 405, 425 or 511, Corequisite: MA 426 or 512",
@@ -28296,7 +27814,7 @@
   "restriction": null,
   "excludes": [],
   "notes": [
-   "programming experience is helpful but not essential."
+   "Programming experience is helpful but not essential."
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
@@ -28426,7 +27944,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "CSC 112 is an example of computer familiarity, so the alternative tree approximates its illustrative role."
+  "flagged": "OR may denote the subject code in the cross-listing or the word introducing an alternative."
  },
  "MA766": {
   "text": "Prerequisite: OR(IE,MA) 505",
@@ -28460,7 +27978,7 @@
    "kind": "all",
    "of": [
     {
-     "kind": "coursework",
+     "kind": "other",
      "text": "Advanced calculus"
     },
     {
@@ -28690,28 +28208,10 @@
   "model": "gpt-6.1-terra"
  },
  "MAE470": {
-  "text": "Prerequisite: MAE 467 Introduction to Space Flight or Graduate Standing and Consent of Instructor",
+  "text": "Prerequisite: MAE 467 Introduction to Space Flight",
   "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "course",
-     "course": "MAE467"
-    },
-    {
-     "kind": "all",
-     "of": [
-      {
-       "kind": "standing",
-       "standing": "graduate"
-      },
-      {
-       "kind": "permission",
-       "text": "Consent of Instructor"
-      }
-     ]
-    }
-   ]
+   "kind": "course",
+   "course": "MAE467"
   },
   "corequisite": null,
   "restriction": null,
@@ -28999,7 +28499,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The separate prerequisite and corequisite trees cannot strictly couple each program's two sets of requirements for a student in multiple listed programs."
+  "flagged": "The separate prerequisite and corequisite trees cannot fully express that both sets of requirements apply within the same program pathway."
  },
  "MAE496": {
   "text": "Prerequisite: Completion of all required MAE-300 level courses, Corequisite: MAE 415 or MAE 478",
@@ -29669,6 +29169,41 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "MB435": {
+  "text": "Prerequisite: MB 411 and Jr, Sr, or Graduate Standing",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "MB411"
+    },
+    {
+     "kind": "any",
+     "of": [
+      {
+       "kind": "standing",
+       "standing": "junior"
+      },
+      {
+       "kind": "standing",
+       "standing": "senior"
+      },
+      {
+       "kind": "standing",
+       "standing": "graduate"
+      }
+     ]
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "MB480": {
   "text": "Prerequisite: SMB majors or minors, Senior standing, and MB 351",
   "prerequisite": {
@@ -30068,25 +29603,18 @@
  "MUS306": {
   "text": "Prerequisite: Some knowledge of music or computer science (e.g. CSC 200)",
   "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "other",
-     "text": "Some knowledge of music or computer science"
-    },
-    {
-     "kind": "course",
-     "course": "CSC200"
-    }
-   ]
+   "kind": "other",
+   "text": "Some knowledge of music or computer science"
   },
   "corequisite": null,
   "restriction": null,
   "excludes": [],
-  "notes": [],
+  "notes": [
+   "CSC 200 is an example of relevant knowledge."
+  ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "CSC 200 is an example of the required knowledge, so the alternative tree approximates its illustrative role."
+  "flagged": "The same wording was read in more than one way."
  },
  "MUS393": {
   "text": "Prerequisite: two semesters of MUS 293 or departmental approval",
@@ -30503,68 +30031,6 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
   "flagged": "The unparenthesized combination of 'and' and 'or' also permits reading the physics pair as an alternative to the entire preceding clause."
- },
- "NW505": {
-  "text": "Prerequisite: MA 231 or MA 241, PY 211 or (PY 205 and PY 206), TT 305 or TT 404",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "MA231"
-      },
-      {
-       "kind": "course",
-       "course": "MA241"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "PY211"
-      },
-      {
-       "kind": "all",
-       "of": [
-        {
-         "kind": "course",
-         "course": "PY205"
-        },
-        {
-         "kind": "course",
-         "course": "PY206"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "TT305"
-      },
-      {
-       "kind": "course",
-       "course": "TT404"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
  },
  "NW506": {
   "text": "Prerequisite: MAE 308, MAE 310, TT /NW505",
@@ -31161,7 +30627,8 @@
    "Permission given to undergraduates"
   ],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "The statement does not specify whether permission is required for undergraduates or is an alternative to the prerequisite."
  },
  "NTR555": {
   "text": "Prerequisite: NTR 400/500",
@@ -31183,7 +30650,8 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "The slash between NTR 400 and 500 does not specify whether both courses are required."
  },
  "NTR701": {
   "text": "Prerequisite: BCH 453, ZO 421, a 400-level nutrition course",
@@ -31240,9 +30708,19 @@
  "OR501": {
   "text": "Prerequisites: An introductory course in linear algebra and calculus.",
   "prerequisite": {
-   "kind": "coursework",
-   "text": "An introductory course in linear algebra and calculus",
-   "count": 1
+   "kind": "all",
+   "of": [
+    {
+     "kind": "coursework",
+     "text": "An introductory course in linear algebra",
+     "count": 1
+    },
+    {
+     "kind": "coursework",
+     "text": "An introductory course in calculus",
+     "count": 1
+    }
+   ]
   },
   "corequisite": null,
   "restriction": null,
@@ -31250,7 +30728,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The wording does not make clear whether one course covering both subjects or separate courses are intended."
+  "flagged": "It is unclear whether one introductory course covering both subjects or separate courses are required."
  },
  "OR505": {
   "text": "Prerequisite: An introductory linear algebra course similar to MA 405",
@@ -31263,7 +30741,7 @@
     },
     {
      "kind": "coursework",
-     "text": "An introductory linear algebra course of similar content",
+     "text": "An introductory linear algebra course of similar scope",
      "count": 1
     }
    ]
@@ -31273,8 +30751,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The named course is an example of the required coursework, rather than an explicitly stated alternative."
+  "model": "gpt-6.1-terra"
  },
  "OR506": {
   "text": "Prerequisite: Linear algebra or similar coursework (similar to MA 303, MA 405), and knowledge of a computer language, such as Python, MATLAB, Julia, for example.",
@@ -31342,7 +30819,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized wording could also require MA 421 alongside either CSC 312 or ECE 206."
+  "flagged": "The same wording was read in more than one way."
  },
  "OR601": {
   "text": "Prerequisite: OR Major or OR Minor",
@@ -31469,7 +30946,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "CSC 112 is an example of computer familiarity, not an explicitly stated course requirement."
+  "flagged": "OR may denote the subject code in the cross-listing or the word introducing an alternative."
  },
  "OR762": {
   "text": "Students should have completed a course on stochastic models (similar to ISE 560 or ISE 760) and have a working knowledge of a programming language (e.g., Python, Matlab, R, or others).",
@@ -31547,7 +31024,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The level of stochastic simulation knowledge is unspecified in the text."
+  "flagged": "The intended level in “Level knowledge of stochastic simulations” is unclear."
  },
  "OR801": {
   "text": "Prerequisite: OR Major or OR Minor",
@@ -31708,7 +31185,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "CH 221/22 uses an abbreviated number that may be a typographical error, and the scope of the general chemistry equivalency is not explicit."
+  "flagged": "CH 221/22 uses an unclear abbreviated course number; CH22 preserves the number literally supplied."
  },
  "PSE360": {
   "text": "Prerequisite: PSE 201, PSE 355 or CHE 311",
@@ -32272,28 +31749,6 @@
     {
      "kind": "permission",
      "text": "permission of the instructor"
-    }
-   ]
-  },
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "PRT552": {
-  "text": "R: Junior or Senior Undergraduate Student Standing",
-  "prerequisite": null,
-  "corequisite": null,
-  "restriction": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "standing",
-     "standing": "junior"
-    },
-    {
-     "kind": "standing",
-     "standing": "senior"
     }
    ]
   },
@@ -33056,7 +32511,7 @@
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether the score of 480 also applies to the NCSU Math Skills Test. | validation: dropped 480"
+  "flagged": "It is unclear whether the score of 480 also applies to the NCSU Math Skills Test."
  },
  "PY411": {
   "text": "Prerequisite: C- or better in PY 203 or C- or better in PY 407 Co-requisite: MA 341",
@@ -33231,55 +32686,26 @@
   "model": "gpt-6.1-terra"
  },
  "PY511": {
-  "text": "Prerequisite: C- or better in PY 203 or C- or better in PY 407 Co-requisite: MA 341",
+  "text": "Prerequisite: Graduate level status in Physics or Physics Departmental approval",
   "prerequisite": {
    "kind": "any",
    "of": [
     {
-     "kind": "course",
-     "course": "PY203",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "course",
-     "course": "PY407",
-     "minGrade": "C-"
-    }
-   ]
-  },
-  "corequisite": {
-   "kind": "course",
-   "course": "MA341"
-  },
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "PY514": {
-  "text": "Prerequisite: C- or better in PY 203 or C- or better in PY 407, and MA 341",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "any",
+     "kind": "all",
      "of": [
       {
-       "kind": "course",
-       "course": "PY203",
-       "minGrade": "C-"
+       "kind": "standing",
+       "standing": "graduate"
       },
       {
-       "kind": "course",
-       "course": "PY407",
-       "minGrade": "C-"
+       "kind": "program",
+       "text": "Physics"
       }
      ]
     },
     {
-     "kind": "course",
-     "course": "MA341"
+     "kind": "permission",
+     "text": "Physics Departmental approval"
     }
    ]
   },
@@ -33290,12 +32716,29 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
- "PY515": {
-  "text": "Prerequisite: C- o better in PY 414",
+ "PY514": {
+  "text": "Prerequisite: Graduate level status in Physics or Physics Departmental approval",
   "prerequisite": {
-   "kind": "course",
-   "course": "PY414",
-   "minGrade": "C-"
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "standing",
+       "standing": "graduate"
+      },
+      {
+       "kind": "program",
+       "text": "Physics"
+      }
+     ]
+    },
+    {
+     "kind": "permission",
+     "text": "Physics Departmental approval"
+    }
+   ]
   },
   "corequisite": null,
   "restriction": null,
@@ -34048,7 +33491,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether the named ecology and microbiology courses are examples of broader subject alternatives."
+  "flagged": "It is unclear whether the listed ecology and microbiology courses are exhaustive or examples of broader course categories."
  },
  "PS418": {
   "text": "Prerequisite: 3 hours of Political Science",
@@ -34673,6 +34116,32 @@
   "model": "gpt-6.1-terra"
  },
  "PO162": {
+  "text": "Requisite: Agricultural Institute Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Agricultural Institute Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "PO201A": {
+  "text": "Requisite: Agricultural Institute Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Agricultural Institute Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "PO202A": {
   "text": "Requisite: Agricultural Institute Only",
   "prerequisite": null,
   "corequisite": null,
@@ -35736,8 +35205,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether the nine hours may combine PSY and ED coursework."
+  "model": "gpt-6.1-terra"
  },
  "PSY795": {
   "text": "Prerequisite: Two grad. PSY courses",
@@ -36166,7 +35634,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The comma before Graduate standing could indicate an alternative to the advanced undergraduate requirements rather than an additional requirement."
+  "flagged": "The comma may separate alternative eligibility paths rather than independent requirements."
  },
  "PA580": {
   "text": "Prerequisite: Graduate standing or PBS status",
@@ -36402,7 +35870,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether the 300-or-above level applies to both HI and REL coursework or only REL."
+  "flagged": "It is unclear whether the 300-level minimum applies to both HI and REL or only to REL."
  },
  "REL408": {
   "text": "Prerequisite: 3 hours of history or religious studies",
@@ -36564,10 +36032,30 @@
  "REL573": {
   "text": "Prerequisite: One 3 cr course in Philosophy (PHI) or Religious Studies (REL) or Women's and Gender Studies (WGS). Credit is not allowed for more than one of REL 473, WGS 473.",
   "prerequisite": {
-   "kind": "coursework",
-   "text": "One 3 cr course in Philosophy (PHI) or Religious Studies (REL) or Women's and Gender Studies (WGS)",
-   "credits": 3,
-   "count": 1
+   "kind": "any",
+   "of": [
+    {
+     "kind": "coursework",
+     "text": "One 3 cr course in Philosophy (PHI)",
+     "subject": "PHI",
+     "credits": 3,
+     "count": 1
+    },
+    {
+     "kind": "coursework",
+     "text": "One 3 cr course in Religious Studies (REL)",
+     "subject": "REL",
+     "credits": 3,
+     "count": 1
+    },
+    {
+     "kind": "coursework",
+     "text": "One 3 cr course in Women's and Gender Studies (WGS)",
+     "subject": "WGS",
+     "credits": 3,
+     "count": 1
+    }
+   ]
   },
   "corequisite": null,
   "restriction": null,
@@ -36882,6 +36370,32 @@
   },
   "corequisite": null,
   "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "SOC203A": {
+  "text": "Requisite: Agricultural Institute Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Agricultural Institute Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "SOC241A": {
+  "text": "Requisite: Agricultural Institute Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Agricultural Institute Only"
+  },
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -37688,7 +37202,7 @@
   "text": "Prerequisite: SOC 401t",
   "prerequisite": {
    "kind": "course",
-   "course": "SOC401T"
+   "course": "SOC401"
   },
   "corequisite": null,
   "restriction": null,
@@ -37696,7 +37210,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The meaning of the trailing “t” in SOC 401t is unclear. | validation: dropped 401"
+  "flagged": "The trailing 't' in SOC 401t may be a typo or part of the course designation."
  },
  "SSC112": {
   "text": "Requisite: Agricultural Institute Only",
@@ -37867,50 +37381,6 @@
     {
      "kind": "other",
      "text": "one yr. of general inorganic chemistry"
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
- },
- "SSC527": {
-  "text": "Prerequisite: SSC 200 or equivalent, BIO 181 or 183, and CH 101",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "SSC200"
-      },
-      {
-       "kind": "other",
-       "text": "equivalent"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "BIO181"
-      },
-      {
-       "kind": "course",
-       "course": "BIO183"
-      }
-     ]
-    },
-    {
-     "kind": "course",
-     "course": "CH101"
     }
    ]
   },
@@ -38320,7 +37790,8 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "model": "gpt-6.1-terra",
+  "flagged": "The comma-separated corequisite list could be intended as alternatives, but the stated comma convention treats its entries as independent requirements."
  },
  "ST413": {
   "text": "Prerequisite: MA 241 or MA 231, and one of MA 421, ST 301, ST 305, ST 370, ST 371, ST 380, ST 421.",
@@ -38540,8 +38011,17 @@
      "standing": "graduate"
     },
     {
-     "kind": "program",
-     "text": "STEM Education or Statistics"
+     "kind": "any",
+     "of": [
+      {
+       "kind": "program",
+       "text": "STEM Education"
+      },
+      {
+       "kind": "program",
+       "text": "Statistics"
+      }
+     ]
     }
    ]
   },
@@ -38579,8 +38059,7 @@
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The text does not specify whether MA 511 is an alternative to MA 425 alone or to both MA 421 and MA 425."
+  "model": "gpt-6.1-terra"
  },
  "ST556": {
   "text": "P: ST 555 or Base SAS Certification",
@@ -39307,7 +38786,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized combination of and and or leaves the grouping ambiguous."
+  "flagged": "The mixed and/or expression lacks parentheses, so its grouping is ambiguous."
  },
  "TC565": {
   "text": "Prerequisite: One yr. of organic chemistry, TC 461",
@@ -39470,20 +38949,11 @@
   "model": "gpt-6.1-terra"
  },
  "TE540": {
-  "text": "Prerequisite: C- or better in TE 110 and JR standing",
+  "text": "Prerequisite: Introductory Programming Course",
   "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "course",
-     "course": "TE110",
-     "minGrade": "C-"
-    },
-    {
-     "kind": "standing",
-     "standing": "junior"
-    }
-   ]
+   "kind": "coursework",
+   "text": "Introductory Programming Course",
+   "count": 1
   },
   "corequisite": null,
   "restriction": null,
@@ -39624,10 +39094,27 @@
   "model": "gpt-6.1-terra"
  },
  "TT404": {
-  "text": "Prerequisite: (MA 131 or MA 141) and PY 211 or (PY 205 and PY 206); Corerequisite: TT 503",
+  "text": "Prerequisite: CH 101 and [TMS 211 or TE 201] and [MA 131 or 141] and [PY 211 or PY 205 and PY 206]",
   "prerequisite": {
    "kind": "all",
    "of": [
+    {
+     "kind": "course",
+     "course": "CH101"
+    },
+    {
+     "kind": "any",
+     "of": [
+      {
+       "kind": "course",
+       "course": "TMS211"
+      },
+      {
+       "kind": "course",
+       "course": "TE201"
+      }
+     ]
+    },
     {
      "kind": "any",
      "of": [
@@ -39665,16 +39152,12 @@
     }
    ]
   },
-  "corequisite": {
-   "kind": "course",
-   "course": "TT503"
-  },
+  "corequisite": null,
   "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether the math requirement applies to both physics alternatives."
+  "model": "gpt-6.1-terra"
  },
  "TT405": {
   "text": "Prerequisite: MA 231 or MA 241, PY 211 or (PY 205 and PY 206), TT 305 or TT 404",
@@ -39856,7 +39339,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The unparenthesized combination of and and or around the statistics courses leaves the grouping ambiguous."
+  "flagged": "The unparenthesized ST 311 or ST 370 alternative is interleaved with AND requirements."
  },
  "TT504": {
   "text": "Prerequisite: (MA 131 or MA 141) and PY 211 or (PY 205 and PY 206); Corerequisite: TT 503",
@@ -39909,69 +39392,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether the math requirement applies to both physics alternatives."
- },
- "TT505": {
-  "text": "Prerequisite: MA 231 or MA 241, PY 211 or (PY 205 and PY 206), TT 305 or TT 404",
-  "prerequisite": {
-   "kind": "all",
-   "of": [
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "MA231"
-      },
-      {
-       "kind": "course",
-       "course": "MA241"
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "PY211"
-      },
-      {
-       "kind": "all",
-       "of": [
-        {
-         "kind": "course",
-         "course": "PY205"
-        },
-        {
-         "kind": "course",
-         "course": "PY206"
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "course",
-       "course": "TT305"
-      },
-      {
-       "kind": "course",
-       "course": "TT404"
-      }
-     ]
-    }
-   ]
-  },
-  "corequisite": null,
-  "restriction": null,
-  "excludes": [],
-  "notes": [],
-  "parsedBy": "llm",
-  "model": "gpt-6.1-terra"
+  "flagged": "The unparenthesized combination of 'and' and 'or' also permits reading the physics pair as an alternative to the entire preceding clause."
  },
  "TT520": {
   "text": "Prerequisite: Graduate standing or PBS status",
@@ -41476,11 +40897,22 @@
  "WGS407": {
   "text": "Prerequisite: 3 hours SOC 200 level, 300 level",
   "prerequisite": {
-   "kind": "coursework",
-   "text": "3 hours SOC 200 level, 300 level",
-   "subject": "SOC",
-   "minLevel": 200,
-   "credits": 3
+   "kind": "all",
+   "of": [
+    {
+     "kind": "coursework",
+     "text": "3 hours SOC 200 level",
+     "subject": "SOC",
+     "minLevel": 200,
+     "credits": 3
+    },
+    {
+     "kind": "coursework",
+     "text": "300 level",
+     "subject": "SOC",
+     "minLevel": 300
+    }
+   ]
   },
   "corequisite": null,
   "restriction": null,
@@ -41488,7 +40920,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The text does not clearly specify how the 200 and 300 levels relate to the three-hour requirement."
+  "flagged": "It is unclear whether the 300-level coursework is a separate requirement or part of the three-hour requirement."
  },
  "WGS418": {
   "text": "Prerequisite: 3 hours of Political Science",
@@ -42022,33 +41454,212 @@
   "model": "gpt-6.1-terra"
  },
  "WL540": {
-  "text": "Prerequisites: WL 436 and WL 424 and WL 427. After the completion of two prerequisites, WL 440 may be taken concurrently with the third prerequisite, pending instructor approval.",
+  "text": "Prerequisite: WL 436/536 and WL 424/524 and WL 427/527. After the completion of two prerequisites, WL 540 may be taken concurrently with the third prerequisite, pending instructor approval.",
   "prerequisite": {
-   "kind": "all",
+   "kind": "any",
    "of": [
     {
-     "kind": "course",
-     "course": "WL436"
+     "kind": "all",
+     "of": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL436"
+        },
+        {
+         "kind": "course",
+         "course": "WL536"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL424"
+        },
+        {
+         "kind": "course",
+         "course": "WL524"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL427"
+        },
+        {
+         "kind": "course",
+         "course": "WL527"
+        }
+       ]
+      }
+     ]
     },
     {
-     "kind": "course",
-     "course": "WL424"
+     "kind": "all",
+     "of": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL436",
+         "concurrent": true
+        },
+        {
+         "kind": "course",
+         "course": "WL536",
+         "concurrent": true
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL424"
+        },
+        {
+         "kind": "course",
+         "course": "WL524"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL427"
+        },
+        {
+         "kind": "course",
+         "course": "WL527"
+        }
+       ]
+      },
+      {
+       "kind": "permission",
+       "text": "instructor approval"
+      }
+     ]
     },
     {
-     "kind": "course",
-     "course": "WL427"
+     "kind": "all",
+     "of": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL436"
+        },
+        {
+         "kind": "course",
+         "course": "WL536"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL424",
+         "concurrent": true
+        },
+        {
+         "kind": "course",
+         "course": "WL524",
+         "concurrent": true
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL427"
+        },
+        {
+         "kind": "course",
+         "course": "WL527"
+        }
+       ]
+      },
+      {
+       "kind": "permission",
+       "text": "instructor approval"
+      }
+     ]
+    },
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL436"
+        },
+        {
+         "kind": "course",
+         "course": "WL536"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL424"
+        },
+        {
+         "kind": "course",
+         "course": "WL524"
+        }
+       ]
+      },
+      {
+       "kind": "any",
+       "of": [
+        {
+         "kind": "course",
+         "course": "WL427",
+         "concurrent": true
+        },
+        {
+         "kind": "course",
+         "course": "WL527",
+         "concurrent": true
+        }
+       ]
+      },
+      {
+       "kind": "permission",
+       "text": "instructor approval"
+      }
+     ]
     }
    ]
   },
   "corequisite": null,
   "restriction": null,
   "excludes": [],
-  "notes": [
-   "After completion of two prerequisites, WL 440 may be taken concurrently with the third prerequisite, pending instructor approval."
-  ],
+  "notes": [],
   "parsedBy": "llm",
-  "model": "gpt-6.1-terra",
-  "flagged": "The concurrency provision refers to WL 440 rather than WL 540."
+  "model": "gpt-6.1-terra"
  },
  "WLAR301": {
   "text": "P: WLAR 202 or equivalent",
@@ -43216,16 +42827,22 @@
   "model": "gpt-6.1-terra"
  },
  "WLSP592": {
-  "text": "Prerequisite: 12 credits of 300 level Spanish or higher",
-  "prerequisite": {
-   "kind": "coursework",
-   "text": "12 credits of 300 level Spanish or higher",
-   "subject": "WLSP",
-   "minLevel": 300,
-   "credits": 12
-  },
+  "text": "R: Grad Standing or Instructor Approval",
+  "prerequisite": null,
   "corequisite": null,
-  "restriction": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "permission",
+     "text": "Instructor Approval"
+    }
+   ]
+  },
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -43751,6 +43368,19 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "ANS290": {
+  "text": "Animal Science Majors Only",
+  "prerequisite": {
+   "kind": "program",
+   "text": "Animal Science Majors Only"
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "ANS439": {
   "text": "P: ANS 205 or BIO 240 & BIO 245 or ZO 250",
   "prerequisite": {
@@ -43875,6 +43505,32 @@
   },
   "corequisite": null,
   "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ARC597": {
+  "text": "Restricted to students enrolled in the Master of Advanced Architectural Studies program.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "students enrolled in the Master of Advanced Architectural Studies program"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ARC682": {
+  "text": "Restricted to students enrolled in the Master of Advanced Architectural Studies program.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "students enrolled in the Master of Advanced Architectural Studies program"
+  },
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -44323,6 +43979,38 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "BME219": {
+  "text": "Pre-requisite: MSE 200 or MSE 201 or MSE/BME 203. Credit cannot be received for both BME 219 and BME 209",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "MSE200"
+    },
+    {
+     "kind": "course",
+     "course": "MSE201"
+    },
+    {
+     "kind": "course",
+     "course": "MSE203"
+    },
+    {
+     "kind": "course",
+     "course": "BME203"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Credit cannot be received for both BME 219 and BME 209"
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "BME295": {
   "text": "R: BME Majors, Departmental Approval Required",
   "prerequisite": null,
@@ -44603,7 +44291,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "PY 208/209 may denote a two-course sequence rather than alternatives."
+  "flagged": "The slash in PY 208/209 does not clearly specify whether both courses or either course are required."
  },
  "BMME375": {
   "text": "Prerequisite: BM[M]E 201 and BM[M]E 207; Corequisite: MA 331 or MA 341",
@@ -44658,6 +44346,21 @@
   "model": "gpt-6.1-terra",
   "flagged": "BM[M]E is interpreted as BME or BMME."
  },
+ "BSC303": {
+  "text": "Students cannot earn credit for both BSC 303 and LSC 103. Restricted to new external transfer students in the Department of Biological Sciences.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "new external transfer students in the Department of Biological Sciences"
+  },
+  "excludes": [],
+  "notes": [
+   "Students cannot earn credit for both BSC 303 and LSC 103."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "BSC499": {
   "text": "Prerequisite: BSC 498 or [BSC 497 and departmental approval]",
   "prerequisite": {
@@ -44701,6 +44404,40 @@
     {
      "kind": "permission",
      "text": "Permission of the Instructor"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "CBS886": {
+  "text": "This course is related to the CMI Young Scholars Program that requires a graduate students to mentor an undergraduate in a pre-approved research project. https://research.ncsu.edu/cmi/young-scholars-program/",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Related to the CMI Young Scholars Program, which requires graduate students to mentor an undergraduate in a pre-approved research project."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "CE499": {
+  "text": "Senior standing. Departmental Approval Required.",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "senior"
+    },
+    {
+     "kind": "permission",
+     "text": "Departmental Approval Required"
     }
    ]
   },
@@ -44796,12 +44533,12 @@
  },
  "CSC490": {
   "text": "Prerequisite: Computer Science majors only",
-  "prerequisite": null,
-  "corequisite": null,
-  "restriction": {
+  "prerequisite": {
    "kind": "program",
    "text": "Computer Science majors only"
   },
+  "corequisite": null,
+  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -45074,6 +44811,60 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "DAN310": {
+  "text": "Enrollment by Audition or permission of instructor, Corequisite: DAN 228, or DAN 241, or DAN 261, or DAN 265, or DAN 275, or DAN 276, or DAN 285",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "other",
+     "text": "Enrollment by Audition"
+    },
+    {
+     "kind": "permission",
+     "text": "permission of instructor"
+    }
+   ]
+  },
+  "corequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "course",
+     "course": "DAN228"
+    },
+    {
+     "kind": "course",
+     "course": "DAN241"
+    },
+    {
+     "kind": "course",
+     "course": "DAN261"
+    },
+    {
+     "kind": "course",
+     "course": "DAN265"
+    },
+    {
+     "kind": "course",
+     "course": "DAN275"
+    },
+    {
+     "kind": "course",
+     "course": "DAN276"
+    },
+    {
+     "kind": "course",
+     "course": "DAN285"
+    }
+   ]
+  },
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "DAN311": {
   "text": "Restriction: Enrollment by audition only/permission of instructor; Corequisite: DAN 228, or DAN 241, or DAN 261, or DAN 265, or DAN 275, or DAN 276, or DAN 285",
   "prerequisite": null,
@@ -45227,6 +45018,19 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
   "flagged": "E101 may be an example of a qualifying introductory course rather than the only qualifying course."
+ },
+ "ECD310": {
+  "text": "Requisite: Caldwell Fellows Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Caldwell Fellows Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
  },
  "ECD542": {
   "text": "Prerequisite: 6 hours of ECD Graduate Courses",
@@ -45581,6 +45385,31 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "EM508": {
+  "text": "This course is for graduate students with a technical undergraduate. This course is part of 3 course sequence on management of engineering products. The other two are EGR506 and EGR507 which may be taken in any order. [Sequentially advised; not required]",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "other",
+     "text": "technical undergraduate"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Part of a three-course sequence; EGR 506 and EGR 507 may be taken in any order. Sequentially advised; not required."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "It is unclear whether a technical undergraduate background is an enrollment requirement or a description of the intended audience."
+ },
  "EM517": {
   "text": "R: Graduate Standing in Engineering",
   "prerequisite": null,
@@ -45702,6 +45531,41 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "ENG536": {
+  "text": "Requisite: Enrollment in the Sociolinguistics concentrations of the MA English or PhD Sociology programs or permission of instructor.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "program",
+     "text": "Enrollment in the Sociolinguistics concentrations of the MA English or PhD Sociology programs"
+    },
+    {
+     "kind": "permission",
+     "text": "permission of instructor"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ENV100": {
+  "text": "Co-requisite: ENV 101, Exploring the Environment",
+  "prerequisite": null,
+  "corequisite": {
+   "kind": "course",
+   "course": "ENV101"
+  },
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "FDS610": {
   "text": "R: Graduate Standing and students in the Foundations of Data Science program",
   "prerequisite": null,
@@ -45718,6 +45582,45 @@
      "text": "students in the Foundations of Data Science program"
     }
    ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "FIM500": {
+  "text": "Must be in the Masters of Financial Mathematics program.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Masters of Financial Mathematics program"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "FIM650": {
+  "text": "Must be a student registered in the Masters of Financial Mathematics program.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "student registered in the Masters of Financial Mathematics program"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "FIM675": {
+  "text": "Must be a student registered in the Masters of Financial Mathematics program.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "student registered in the Masters of Financial Mathematics program"
   },
   "excludes": [],
   "notes": [],
@@ -45978,6 +45881,76 @@
     {
      "kind": "program",
      "text": "MGIST Program"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "GN496": {
+  "text": "Minimum of sophomore standing. Limited to Genetics Majors and Genetics Minors. Students must submit required signed course contract prior to registration.",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "sophomore",
+     "orAbove": true
+    },
+    {
+     "kind": "other",
+     "text": "Students must submit required signed course contract prior to registration"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "program",
+     "text": "Genetics Majors"
+    },
+    {
+     "kind": "program",
+     "text": "Genetics Minors"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "GN497": {
+  "text": "Minimum of sophomore standing. Limited to Genetics Majors and Genetics Minors. Students must submit required signed course contract prior to registration.",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "sophomore",
+     "orAbove": true
+    },
+    {
+     "kind": "other",
+     "text": "Students must submit required signed course contract prior to registration"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "program",
+     "text": "Genetics Majors"
+    },
+    {
+     "kind": "program",
+     "text": "Genetics Minors"
     }
    ]
   },
@@ -46320,6 +46293,19 @@
   "model": "gpt-6.1-terra",
   "flagged": "The mixed AND and OR operators do not explicitly indicate how the course alternatives are grouped."
  },
+ "ISE513": {
+  "text": "Graduate students should have knowledge of linear programming [e.g. ISE/OR 505]; or permission by instructor.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Graduate students should have knowledge of linear programming [e.g. ISE/OR 505]; or permission by instructor."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "The recommendation and the alternative permission are phrased ambiguously as an enrollment requirement."
+ },
  "ISE535": {
   "text": "Prerequisites: Graduate Standing; Restrictive Statement: Department Approval Required",
   "prerequisite": {
@@ -46492,6 +46478,19 @@
   "restriction": {
    "kind": "program",
    "text": "Poole College of Management Students Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "M299": {
+  "text": "Management Students Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Management Students Only"
   },
   "excludes": [],
   "notes": [],
@@ -46748,7 +46747,20 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The text does not make clear whether MIE 532 is required with either alternative or only with MIE 531."
+  "flagged": "The same wording was read in more than one way."
+ },
+ "MBA541": {
+  "text": "Co-requisite: ITAO 540 Operations and Supply Chain Management",
+  "prerequisite": null,
+  "corequisite": {
+   "kind": "course",
+   "course": "ITAO540"
+  },
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
  },
  "MBA578": {
   "text": "Restriction: Instructor approval required",
@@ -46887,6 +46899,19 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "MUS193": {
+  "text": "Requisite: Music Minors Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Music Minors Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "MUS203": {
   "text": "Prerequisite: MUS 153 [Theory and Musicianship II]; Corequisite: MUS 204 either after or simultaneously with MUS 203",
   "prerequisite": {
@@ -46927,6 +46952,41 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
+ },
+ "MUS293": {
+  "text": "Requisite: Music Minors Only and Two Semesters of MUS 193 or Departmental Approval",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "course",
+       "course": "MUS193"
+      },
+      {
+       "kind": "other",
+       "text": "Two semesters of this course"
+      }
+     ]
+    },
+    {
+     "kind": "permission",
+     "text": "Departmental Approval"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Music Minors Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "It is unclear whether departmental approval also waives the music minor restriction."
  },
  "MUS370": {
   "text": "Prerequisite: MUS 270 or approval from the instructor.",
@@ -47059,17 +47119,8 @@
    "kind": "all",
    "of": [
     {
-     "kind": "any",
-     "of": [
-      {
-       "kind": "program",
-       "text": "Sport Management majors"
-      },
-      {
-       "kind": "program",
-       "text": "PRT Majors"
-      }
-     ]
+     "kind": "program",
+     "text": "Sport Management or PRT Majors"
     },
     {
      "kind": "standing",
@@ -47136,7 +47187,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "It is unclear whether Sport Management and PRT identify two eligible groups or a combined major."
+  "flagged": "“Sport Management and PRT majors” could refer to either major or require both."
  },
  "PRT376": {
   "text": "Prerequisite: SPM 266 and Sports Management students only.",
@@ -47260,6 +47311,36 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "PRT630": {
+  "text": "Restricted to master's students in the Department of Parks, Recreation and Tourism Management with consent of the supervising faculty and the Director of Graduate Programs.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "masters"
+    },
+    {
+     "kind": "program",
+     "text": "Department of Parks, Recreation and Tourism Management"
+    },
+    {
+     "kind": "permission",
+     "text": "consent of the supervising faculty"
+    },
+    {
+     "kind": "permission",
+     "text": "consent of the Director of Graduate Programs"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "PRT706": {
   "text": "Prerequisite: Graduate Standing or Instructor permission",
   "prerequisite": {
@@ -47277,6 +47358,36 @@
   },
   "corequisite": null,
   "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "PRT830": {
+  "text": "Restricted to doctoral students in the Department of Parks, Recreation and Tourism Management with consent of the supervising faculty and the Director of Graduate Programs.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "doctoral"
+    },
+    {
+     "kind": "program",
+     "text": "Department of Parks, Recreation and Tourism Management"
+    },
+    {
+     "kind": "permission",
+     "text": "consent of the supervising faculty"
+    },
+    {
+     "kind": "permission",
+     "text": "consent of the Director of Graduate Programs"
+    }
+   ]
+  },
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -47858,6 +47969,20 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "TTM785": {
+  "text": "Requirement: 18TTMPHD",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "18TTMPHD"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "The meaning of the program code 18TTMPHD is not stated."
+ },
  "USC203": {
   "text": "Restriction: Students must be accepted into the Career Ambassador program.",
   "prerequisite": null,
@@ -48008,6 +48133,19 @@
   "restriction": {
    "kind": "program",
    "text": "DVM PY 2 Students only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "VMB980": {
+  "text": "This course is restricted to students in the DVM curriculum.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "students in the DVM curriculum"
   },
   "excludes": [],
   "notes": [],
@@ -48198,6 +48336,19 @@
    "kind": "program",
    "text": "Master's in Accounting program"
   },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ACC544": {
+  "text": "Masters of Accounting Majors Only",
+  "prerequisite": {
+   "kind": "program",
+   "text": "Masters of Accounting Majors Only"
+  },
+  "corequisite": null,
+  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -48515,6 +48666,54 @@
   "restriction": {
    "kind": "program",
    "text": "Ag Institute Students Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ANS243A": {
+  "text": "AGI Students Only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "AGI Students Only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "ARC526": {
+  "text": "This is a graduate-level seminar open to all NCSU master's degree students but can be open to advanced standing undergraduate students with instructors' approval. No prerequisites.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "masters"
+    },
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "standing",
+       "standing": "undergraduate"
+      },
+      {
+       "kind": "other",
+       "text": "advanced standing"
+      },
+      {
+       "kind": "permission",
+       "text": "instructors' approval"
+      }
+     ]
+    }
+   ]
   },
   "excludes": [],
   "notes": [],
@@ -49008,6 +49207,38 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "BME335": {
+  "text": "Pre-req: BIO 183, [BM[M]E 209 or MSE 201]",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "BIO183"
+    },
+    {
+     "kind": "any",
+     "of": [
+      {
+       "kind": "other",
+       "text": "BM[M]E 209"
+      },
+      {
+       "kind": "course",
+       "course": "MSE201"
+      }
+     ]
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "The course subject in BM[M]E 209 is malformed, so its intended code is unclear. | validation: dropped 209"
+ },
  "BME345": {
   "text": "Prerequisite: BM[M]E 201 and BM[M]E 205 and BM[M]E 209; Corequisite: MA 341 or MA 331",
   "prerequisite": {
@@ -49143,6 +49374,45 @@
     }
    ]
   },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "BSC580": {
+  "text": "Restricted to 17BEDCTG students [028168] and graduate students in CED [028726].",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "program",
+     "text": "17BEDCTG students [028168]"
+    },
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "program",
+     "text": "students in CED [028726]"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "CBS734": {
+  "text": "Bachelors Degree in Biological and Physical Sciences",
+  "prerequisite": {
+   "kind": "other",
+   "text": "Bachelors Degree in Biological and Physical Sciences"
+  },
+  "corequisite": null,
+  "restriction": null,
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -49749,6 +50019,28 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "EGR507": {
+  "text": "Requirement: Graduate standing in Engineering",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "program",
+     "text": "Engineering"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "EGR518": {
   "text": "R: Graduate Standing in Engineering",
   "prerequisite": null,
@@ -49805,6 +50097,28 @@
   "notes": [
    "The course is open to graduate students, advanced undergraduates and practicing engineers."
   ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "EM507": {
+  "text": "Requirement: Graduate standing in Engineering",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "program",
+     "text": "Engineering"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
@@ -50130,6 +50444,22 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "HON210": {
+  "text": "Restricted to students in the University Honors Program. To enroll in this course, you must first complete ThinkerAnalytix's course, How We Argue.",
+  "prerequisite": {
+   "kind": "other",
+   "text": "Complete ThinkerAnalytix's course, How We Argue"
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "students in the University Honors Program"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "HON348": {
   "text": "Restriction: University Honors Program students. Open to other students by permission of the UHP.",
   "prerequisite": null,
@@ -50266,6 +50596,40 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "LAR554": {
+  "text": "No prerequisites for graduate students. Undergraduate students may petition to take this graduate course. Preference given to graduate students pursuing the proposed graduate certificate titled Disaster Resilient Policy, Engineering and Design",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "standing",
+       "standing": "undergraduate"
+      },
+      {
+       "kind": "permission",
+       "text": "petition to take this graduate course"
+      }
+     ]
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [
+   "Preference given to graduate students pursuing the proposed graduate certificate titled Disaster Resilient Policy, Engineering and Design."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "The text does not explicitly say whether an undergraduate petition must be approved for enrollment."
+ },
  "LPS210": {
   "text": "Restriction: LPS Senior Status Only",
   "prerequisite": null,
@@ -50317,6 +50681,45 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "MB589": {
+  "text": "Requisite: MMB Program with successful completion of three semesters of MB 585 and in good academic standing",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "MB585"
+    },
+    {
+     "kind": "course",
+     "course": "MB585"
+    },
+    {
+     "kind": "course",
+     "course": "MB585"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "program",
+     "text": "MMB Program"
+    },
+    {
+     "kind": "other",
+     "text": "in good academic standing"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "The tree has no explicit way to require three separate semesters of the same course; the repeated course nodes represent that requirement."
+ },
  "MBA516": {
   "text": "Prerequisite: ACC 541 or Corequisite: ACC 541",
   "prerequisite": {
@@ -50338,7 +50741,7 @@
   "restriction": null,
   "excludes": [],
   "notes": [
-   "Students may not receive credit in both MIE 530 and MIE 531/532"
+   "Students may not receive credit in both MIE 530 and MIE 531/532."
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
@@ -50522,6 +50925,28 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "MUS340": {
+  "text": "Requirement: Music Technology majors or minors. Department consent required.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "program",
+     "text": "Music Technology majors or minors"
+    },
+    {
+     "kind": "permission",
+     "text": "Department consent required"
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "MUT403": {
   "text": "Prerequisite: MUT 304 or Instructor Permission",
   "prerequisite": {
@@ -50630,6 +51055,37 @@
     }
    ]
   },
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "NE541": {
+  "text": "Graduate standing in Nuclear Engineering or instructor consent.",
+  "prerequisite": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "standing",
+       "standing": "graduate"
+      },
+      {
+       "kind": "program",
+       "text": "Nuclear Engineering"
+      }
+     ]
+    },
+    {
+     "kind": "permission",
+     "text": "instructor consent"
+    }
+   ]
+  },
+  "corequisite": null,
   "restriction": null,
   "excludes": [],
   "notes": [],
@@ -50879,6 +51335,39 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "PRT701": {
+  "text": "Completion of PRT 500/700 or concurrently enrolled; Graduate Status",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "any",
+     "of": [
+      {
+       "kind": "course",
+       "course": "PRT500",
+       "concurrent": true
+      },
+      {
+       "kind": "course",
+       "course": "PRT700",
+       "concurrent": true
+      }
+     ]
+    },
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "PSE370": {
   "text": "Prerequisites: PSE 201 with a C- or better and PSE 212 with a C- or better",
   "prerequisite": {
@@ -50898,6 +51387,19 @@
   },
   "corequisite": null,
   "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "PSY811": {
+  "text": "Restricted: Graduate Students in Psychology",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Graduate Students in Psychology"
+  },
   "excludes": [],
   "notes": [],
   "parsedBy": "llm",
@@ -50932,6 +51434,19 @@
      "text": "New Transfer Students"
     }
    ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "SLC475": {
+  "text": "Requirement: Other courses associated with the minor will need to be taken during the semester.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "other",
+   "text": "Other courses associated with the minor will need to be taken during the semester."
   },
   "excludes": [],
   "notes": [],
@@ -51031,6 +51546,19 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "TTM508": {
+  "text": "Requisite: Wilson College of Textiles students only",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "Wilson College of Textiles students only"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "TTM519": {
   "text": "Prerequisite: TTM 515 or equivalent",
   "prerequisite": {
@@ -51052,6 +51580,20 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
+ },
+ "TTM710": {
+  "text": "Requirement: 18TTMPHD",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "program",
+   "text": "18TTMPHD"
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "The meaning of the program code 18TTMPHD is not stated."
  },
  "USC300": {
   "text": "Restriction: First-year students [both transfer and non-transfer]. Students will not receive credit for both USC 300 and USC 301 or ALS 303 or T 101.",
@@ -51114,7 +51656,7 @@
   "corequisite": null,
   "restriction": {
    "kind": "program",
-   "text": "DVM Professional Year 1"
+   "text": "students in the DVM Professional Year 1"
   },
   "excludes": [],
   "notes": [],
@@ -51127,7 +51669,7 @@
   "corequisite": null,
   "restriction": {
    "kind": "program",
-   "text": "DVM Professional Year 1"
+   "text": "students in the DVM Professional Year 1"
   },
   "excludes": [],
   "notes": [],
@@ -51140,7 +51682,7 @@
   "corequisite": null,
   "restriction": {
    "kind": "program",
-   "text": "DVM Professional Year 1"
+   "text": "students in the DVM Professional Year 1"
   },
   "excludes": [],
   "notes": [],
@@ -51588,6 +52130,41 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "ARC525": {
+  "text": "This is a graduate-level seminar open to all NCSU master's degree students but can be open to advanced standing undergraduate students with instructors' approval. No prerequisites.",
+  "prerequisite": null,
+  "corequisite": null,
+  "restriction": {
+   "kind": "any",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "masters"
+    },
+    {
+     "kind": "all",
+     "of": [
+      {
+       "kind": "standing",
+       "standing": "undergraduate"
+      },
+      {
+       "kind": "other",
+       "text": "advanced standing"
+      },
+      {
+       "kind": "permission",
+       "text": "instructors' approval"
+      }
+     ]
+    }
+   ]
+  },
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "BAE588": {
   "text": "Prerequisite: CE 282 or permission of instructor.",
   "prerequisite": {
@@ -51624,6 +52201,19 @@
      "text": "permission of instructor"
     }
    ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
+ "BIT811": {
+  "text": "Pre-requisite: BIT 510 Core Technologies in Molecular and Cellular Biology",
+  "prerequisite": {
+   "kind": "course",
+   "course": "BIT510"
   },
   "corequisite": null,
   "restriction": null,
@@ -51847,6 +52437,31 @@
   ],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
+ },
+ "EGR508": {
+  "text": "This course is for graduate students with a technical undergraduate. This course is part of 3 course sequence on management of engineering products. The other two are EGR506 and EGR507 which may be taken in any order. [Sequentially advised; not required]",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "other",
+     "text": "technical undergraduate"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [
+   "Part of a three-course sequence; EGR 506 and EGR 507 may be taken in any order. Sequentially advised; not required."
+  ],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra",
+  "flagged": "It is unclear whether a technical undergraduate background is an enrollment requirement or a description of the intended audience."
  },
  "ELP516": {
   "text": "Restriction: Students enrolled in the Masters of School Administration [MSA] program",
@@ -52073,24 +52688,24 @@
  "MIE519": {
   "text": "Prerequisite: MIE 530 or MIE 531 and MIE 532.",
   "prerequisite": {
-   "kind": "any",
+   "kind": "all",
    "of": [
     {
-     "kind": "course",
-     "course": "MIE530"
-    },
-    {
-     "kind": "all",
+     "kind": "any",
      "of": [
       {
        "kind": "course",
-       "course": "MIE531"
+       "course": "MIE530"
       },
       {
        "kind": "course",
-       "course": "MIE532"
+       "course": "MIE531"
       }
      ]
+    },
+    {
+     "kind": "course",
+     "course": "MIE532"
     }
    ]
   },
@@ -52100,7 +52715,7 @@
   "notes": [],
   "parsedBy": "llm",
   "model": "gpt-6.1-terra",
-  "flagged": "The grouping of MIE 530 or MIE 531 and MIE 532 is ambiguous without parentheses."
+  "flagged": "The same wording was read in more than one way."
  },
  "MIE531": {
   "text": "Restriction: Restricted to MBA students. Students may not receive credit in MIE 530 and MIE 531.",
@@ -52520,23 +53135,10 @@
  "WGS380": {
   "text": "Prerequisite: Any 200-level course in either WGS or AFS",
   "prerequisite": {
-   "kind": "any",
-   "of": [
-    {
-     "kind": "coursework",
-     "text": "Any 200-level course in WGS",
-     "subject": "WGS",
-     "minLevel": 200,
-     "count": 1
-    },
-    {
-     "kind": "coursework",
-     "text": "Any 200-level course in AFS",
-     "subject": "AFS",
-     "minLevel": 200,
-     "count": 1
-    }
-   ]
+   "kind": "coursework",
+   "text": "Any 200-level course in either WGS or AFS",
+   "minLevel": 200,
+   "count": 1
   },
   "corequisite": null,
   "restriction": null,
@@ -53285,6 +53887,28 @@
   "parsedBy": "llm",
   "model": "gpt-6.1-terra"
  },
+ "GOH695": {
+  "text": "Graduate Standing, Advisor permission",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "standing",
+     "standing": "graduate"
+    },
+    {
+     "kind": "permission",
+     "text": "Advisor permission"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": [],
+  "parsedBy": "llm",
+  "model": "gpt-6.1-terra"
+ },
  "HI535": {
   "text": "R: Graduate Standing or NDS",
   "prerequisite": null,
@@ -53353,11 +53977,19 @@
    "of": [
     {
      "kind": "program",
-     "text": "Art and Design major or minor"
+     "text": "Art and Design major"
     },
     {
      "kind": "program",
-     "text": "Design Studies major or minor"
+     "text": "Art and Design minor"
+    },
+    {
+     "kind": "program",
+     "text": "Design Studies major"
+    },
+    {
+     "kind": "program",
+     "text": "Design Studies minor"
     }
    ]
   },
@@ -53375,11 +54007,19 @@
    "of": [
     {
      "kind": "program",
-     "text": "Art and Design major or minor"
+     "text": "Art and Design major"
     },
     {
      "kind": "program",
-     "text": "Design Studies major or minor"
+     "text": "Art and Design minor"
+    },
+    {
+     "kind": "program",
+     "text": "Design Studies major"
+    },
+    {
+     "kind": "program",
+     "text": "Design Studies minor"
     }
    ]
   },
@@ -53547,7 +54187,7 @@
     },
     {
      "kind": "program",
-     "text": "Design"
+     "text": "in Design"
     },
     {
      "kind": "test",
@@ -53590,10 +54230,14 @@
          "standing": "undergraduate"
         },
         {
-         "kind": "program",
-         "text": "Masters students outside of MADT"
+         "kind": "standing",
+         "standing": "masters"
         }
        ]
+      },
+      {
+       "kind": "program",
+       "text": "outside of MADT"
       },
       {
        "kind": "permission",
@@ -53647,7 +54291,7 @@
   },
   "restriction": {
    "kind": "program",
-   "text": "Master of Media Arts, Design, and Technology students only"
+   "text": "Master of Media Arts, Design, and Technology students"
   },
   "excludes": [],
   "notes": [],

@@ -16,7 +16,9 @@ import type { GradientCourse } from "./scrape-gradient.ts";
 import type { RawCourse, RawSubject } from "./scrape-catalog.ts";
 import type { CourseText } from "./scrape-schedule.ts";
 import type { RmpTeacher } from "./scrape-rmp.ts";
-import { isRequisiteParagraph } from "./requisites/rule-parser.ts";
+import { matchRmp } from "./rmp-match.ts";
+import { review } from "./requisites/review.ts";
+import { ownBlocks, requisiteSources } from "./requisites/source.ts";
 import { splitId } from "./lib/text.ts";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -74,12 +76,36 @@ function offered(texts: string[]): Course["offered"] {
 const codesIn = (text: string): string[] => {
   const out: string[] = [];
   let subj: string | null = null;
-  for (const m of text.matchAll(/\b([A-Z]{1,5})?\s*(\d{3}[A-Z]?)\b/g)) {
+  // "HI (AFS) 475", "REL/HI 408" → one code per subject
+  const flat = text.replace(/\b([A-Z]{1,5})\s*[/(]\s*([A-Z]{1,5}(?:\s*[,/]\s*[A-Z]{1,5})*)\)?\s*(\d{3}[A-Z]?)\b/g, (_, a, rest, n) =>
+    [a, ...rest.split(/[\s,/]+/)].map((x) => `${x} ${n}`).join(" "),
+  );
+  for (const m of flat.matchAll(/\b([A-Z]{1,5})?\s*(\d{3}[A-Z]?)\b/g)) {
     if (m[1]) subj = m[1];
     if (subj) out.push(`${subj}${m[2]}`);
   }
   return out;
 };
+
+const NO_CREDIT =
+  /(?:credit (?:is|will|can|may|cannot|can't|shall)?\s*(?:not|never|cannot)?\s*(?:be )?(?:not )?(?:allowed|given|received|granted|earned|awarded)|(?:may|can|will)\s*not (?:receive|earn|get|have) credit|credit (?:for|in) (?:both )?[^.;]*?\b(?:is|will|can|may)\s*not|mutually exclusive)[^.;]*/gi;
+
+/** Courses that can't both count for credit, in any of the catalog's many phrasings. */
+function creditExclusions(texts: string[], id: string, aliases: string[]): string[] {
+  // Same number = same course under another subject. A different number is the other-level sibling.
+  const num = splitId(id).number;
+  const own = new Set([id, ...aliases.filter((a) => a.endsWith(num) && splitId(a).number === num)]);
+  const out = new Set<string>();
+  for (const t of texts)
+    for (const m of t.matchAll(NO_CREDIT)) {
+      if (!/\bnot\b|cannot|can't|exclusive/i.test(m[0])) continue;
+      const codes = codesIn(m[0]);
+      // "Credit not allowed for both X and Y" only concerns this course if it's X or Y.
+      if (!codes.some((c) => own.has(c)) && !/this course/i.test(m[0])) continue;
+      for (const c of codes) if (!own.has(c)) out.add(c);
+    }
+  return [...out];
+}
 
 const emptyReqs = (text: string | null): Requisites => ({
   text,
@@ -96,33 +122,29 @@ const emptyReqs = (text: string | null): Requisites => ({
 // Courses
 // ---------------------------------------------------------------------------
 
-/** Block where the code is listed first (its own entry); else any block listing it. */
-const ownBlock = new Map<string, RawCourse>();
-for (const b of catalog.courses) {
-  if (!ownBlock.has(b.id)) ownBlock.set(b.id, b);
-}
-for (const b of catalog.courses) for (const c of b.codes) if (!ownBlock.has(c)) ownBlock.set(c, b);
+const ownBlock = ownBlocks(catalog.courses);
+const sources = requisiteSources(catalog.courses, schedule.courseText);
 
 const subjectNames = new Map(catalog.subjects.map((s) => [s.code, s.name]));
 
-function requisitesFor(id: string, blockId: string, text: string | null): Requisites {
-  const manual = manualReqs[id] ?? manualReqs[blockId];
-  if (manual && manual.text === text) return Requisites.parse({ ...manual, parsedBy: "manual" });
-  if (manual) console.warn(`  ! manual override for ${id} is stale (catalog text changed)`);
-  const r = ruleReqs.parsed[id] ?? ruleReqs.parsed[blockId] ?? llmReqs[id] ?? llmReqs[blockId];
-  if (r && r.text === text) return r;
-  return emptyReqs(text);
+function requisitesFor(id: string, blockId: string): Requisites {
+  const { text, alt } = sources.get(id) ?? { text: null, alt: null };
+  const manual = manualReqs[id];
+  let r: Requisites | undefined;
+  if (manual && manual.text === text) r = Requisites.parse({ ...manual, parsedBy: "manual" });
+  else {
+    if (manual) console.warn(`  ! manual override for ${id} is stale (source text changed)`);
+    r = [ruleReqs.parsed[id], llmReqs[id], ruleReqs.parsed[blockId], llmReqs[blockId]].find((x) => x && x.text === text);
+    r = r ? review(r) : emptyReqs(text);
+  }
+  return alt ? { ...r, notes: [...r.notes, `The class search lists this differently: \u201c${alt}\u201d`] } : r;
 }
 
 const courses: Course[] = [];
 for (const [id, b] of ownBlock) {
   const { subject, number } = splitId(id);
   const texts = b.extras.map((e) => e.text);
-  const reqText = texts.filter(isRequisiteParagraph).join(" ; ") || null;
-  // "Credit is not allowed for both X and Y" appears standalone or inside the requisite paragraph.
-  const excl = [...texts, b.description].flatMap((t) =>
-    [...t.matchAll(/Credit is not allowed[^.;]*/gi)].flatMap((m) => codesIn(m[0])),
-  );
+  const excl = creditExclusions([...texts, sources.get(id)?.text ?? "", b.description], id, b.codes);
   const gep = texts
     .filter((t) => t.startsWith("GEP "))
     .flatMap((t) => t.split(/,\s*(?=GEP )/))
@@ -140,8 +162,8 @@ for (const [id, b] of ownBlock) {
       crossListed: b.codes.filter((c) => c !== id),
       gep: [...new Set(gep)],
       offered: offered(texts),
-      creditExclusions: [...new Set(excl.filter((c) => c !== id))],
-      requisites: requisitesFor(id, b.id, reqText),
+      creditExclusions: excl,
+      requisites: requisitesFor(id, b.id),
       catalogUrl: b.url,
     }),
   );
@@ -164,11 +186,11 @@ for (const [id, t] of Object.entries(schedule.courseText)) {
       description: t.description,
       credits: credits(t.units),
       level: Number(number.slice(0, 3)) >= 500 ? "graduate" : "undergraduate",
-      crossListed: [],
+      crossListed: t.alsoListed,
       gep: [],
       offered: { terms: [], pattern: null },
-      creditExclusions: [],
-      requisites: requisitesFor(id, id, t.requisites),
+      creditExclusions: creditExclusions([t.description, t.requisites ?? ""], id, t.alsoListed),
+      requisites: requisitesFor(id, id),
       catalogUrl: `https://webappprd.acs.ncsu.edu/php/coursecat/`,
     }),
   );
@@ -196,31 +218,6 @@ const norm = (s: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-const rmpByLast = new Map<string, RmpTeacher[]>();
-for (const t of rmp.teachers) {
-  const k = norm(t.lastName);
-  if (!k) continue;
-  (rmpByLast.get(k) ?? rmpByLast.set(k, []).get(k)!).push(t);
-}
-
-function matchRmp(fullName: string): RmpTeacher | null {
-  const n = norm(fullName);
-  const first = n.split(" ")[0];
-  const cands: RmpTeacher[] = [];
-  // Try progressively longer surname suffixes ("villanes arellano", "arellano").
-  const parts = n.split(" ");
-  for (let i = 1; i < parts.length; i++) {
-    const last = parts.slice(i).join(" ");
-    for (const t of rmpByLast.get(last) ?? []) cands.push(t);
-  }
-  const exact = cands.filter((t) => norm(t.firstName).split(" ")[0] === first);
-  const pool = exact.length ? exact : cands.filter((t) => norm(t.firstName)[0] === first[0]);
-  if (!pool.length) return null;
-  // Only accept an initial-only match when it's unambiguous.
-  if (!exact.length && pool.length > 1) return null;
-  return pool.sort((a, b) => b.numRatings - a.numRatings)[0];
-}
-
 const slug = (s: string) => norm(s).replace(/ /g, "-");
 const people = new Map<string, { name: string; courses: Set<string> }>();
 for (const s of schedule.sections) {
@@ -233,10 +230,14 @@ for (const s of schedule.sections) {
   }
 }
 
-let matched = 0;
+const { matches, stats: rmpStats } = matchRmp(
+  [...people].map(([id, p]) => ({ id, name: p.name, subjects: [...new Set([...p.courses].map((c) => splitId(c).subject))] })),
+  rmp.teachers,
+  norm,
+);
+console.log("rmp:", JSON.stringify(rmpStats));
 const instructors: Instructor[] = [...people].map(([id, p]) => {
-  const t = matchRmp(p.name);
-  if (t) matched++;
+  const t = matches.get(id) ?? null;
   return Instructor.parse({
     id,
     name: p.name,
@@ -294,7 +295,7 @@ const meta = {
     scheduleOnly,
     sections: Object.values(byCourse).reduce((n, s) => n + s.length, 0),
     instructors: instructors.length,
-    rmpMatched: matched,
+    rmpMatched: rmpStats.matched,
     gradedCourses: grades ? Object.keys(grades).length : 0,
     requisites: parsedBy,
   },

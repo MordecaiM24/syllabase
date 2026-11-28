@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import type { Req } from "@/lib/schema";
 import type { TreeNode } from "@/lib/data";
-import { displayCode } from "@/lib/format";
+import { displayCode, standingLabel } from "@/lib/format";
 
 const Ctx = createContext<{ nodes: Record<string, TreeNode>; startOpen: boolean }>({ nodes: {}, startOpen: false });
 
@@ -68,17 +68,13 @@ function ReqView({ req, ancestors }: { req: Req; ancestors: Set<string> }) {
       </div>
     );
   }
-  if (req.kind === "course") return <CourseRow id={req.course} grade={req.minGrade} ancestors={ancestors} />;
+  if (req.kind === "course") return <CourseRow id={req.course} grade={req.minGrade} concurrent={req.concurrent} ancestors={ancestors} />;
   if (req.kind === "standing")
-    return (
-      <span className="text-muted capitalize">
-        {req.standing} standing{req.orAbove ? " or above" : ""}
-      </span>
-    );
+    return <span className="text-muted">{standingLabel(req.standing, req.orAbove)}</span>;
   return <span className="text-muted italic">{req.text}</span>;
 }
 
-function CourseRow({ id, grade, ancestors }: { id: string; grade?: string; ancestors: Set<string> }) {
+function CourseRow({ id, grade, concurrent, ancestors }: { id: string; grade?: string; concurrent?: boolean; ancestors: Set<string> }) {
   const { nodes, startOpen } = useContext(Ctx);
   const node = nodes[id];
   const cycle = ancestors.has(id);
@@ -100,9 +96,10 @@ function CourseRow({ id, grade, ancestors }: { id: string; grade?: string; ances
           {displayCode(id)}
         </Link>
         <span className={`truncate ${node?.title ? "text-muted" : "text-faint italic"}`}>
-          {node?.title ?? "not in catalog"}
+          {node?.title ?? "not listed"}
         </span>
         {grade && <span className="text-xs whitespace-nowrap text-faint">{grade} or better</span>}
+        {concurrent && <span className="text-xs whitespace-nowrap text-faint">or concurrently</span>}
         {cycle && <span className="text-xs text-faint">(cycle)</span>}
       </div>
       {open && node && (

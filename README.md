@@ -49,8 +49,9 @@ http responses are cached in `.cache/http`, so reruns are free. llm results are 
 
 1. **rules** (`pipeline/requisites/rule-parser.ts`): a strict tokenizer + grammar for the easy cases (course lists, explicit grouping, standing, simple grade clauses). anything it can't tokenize, or anything ambiguous, gets deferred. it's tuned for precision: a deferral is fine, a wrong parse isn't. tests: `node --test pipeline/requisites/rule-parser.test.ts`.
 2. **llm** (`pipeline/llm-requisites.ts`): deferred items go to `codex exec` with a strict json schema (`pipeline/requisites/llm-schema.ts`) and the rules in `prompt.md`. gpt-6-luna and gpt-6.1-terra each parse every item independently. if they agree and pass validation, the result is kept. otherwise terra re-reads it at high effort with both candidates in front of it.
-3. **manual overrides** (`data/raw/requisites.manual.json`): hand corrections win over both of the above. each one is keyed by course id and only applies while the catalog text still matches, so it gets flagged as stale if the text changes. right now this covers the "two of the following" cases.
-4. **validation** (`pipeline/requisites/validate.ts`): every course code in the output has to appear in the source text, and every course number in the text has to show up in the output (or in notes). failures get `flagged`.
+3. **source + review**: `source.ts` picks the text (class search for dual-level courses, where the catalog copies one course's text onto its sibling), and `review.ts` flags wording that can't be resolved.
+4. **manual overrides** (`data/raw/requisites.manual.json`): hand corrections win over both of the above. each one is keyed by course id and only applies while the catalog text still matches, so it gets flagged as stale if the text changes.
+5. **validation** (`pipeline/requisites/validate.ts`): every course code in the output has to appear in the source text, and every course number in the text has to show up in the output (or in notes). failures get `flagged`.
 
 ### gradient (grade distributions)
 
@@ -62,7 +63,7 @@ gradient.ncsu.edu sits behind ncsu sso. the scraper reuses a logged-in browser s
 
 gradient rate-limits to ~60 req/min, so a full run is ~2h and sessions last about an hour. if one expires partway, the scraper saves what it has and exits 2. re-capture and rerun; cached courses are instant. delete the capture and log out of gradient when you're done.
 
-`pipeline/grades.ts` aggregates per course (last 5 years + all time) and per instructor. groups under 10 students are dropped, and per-section rows never reach `data/`.
+`pipeline/grades.ts` aggregates per course (last 5 years + all time) and per instructor. instructors under 10 students aren't listed, but they count toward course totals, so a hidden group can be worked out by subtraction, and an instructor row with one section *is* that section's grades. this is not anonymization. summer ii isn't fetched.
 
 ## dev
 
@@ -76,6 +77,8 @@ refreshing the data is the pipeline above followed by a commit. vercel rebuilds 
 ## known limitations
 
 - descriptions sometimes contain requirement-ish text ("must not have received credit for CSC 116"). only the dedicated requisite paragraph gets parsed.
-- instructor → rmp matching goes by name (first + last, with fallbacks), so a few people won't match or will match the wrong person.
+- instructor → rmp matching (`pipeline/rmp-match.ts`) needs the surname plus the same given name or a known nickname, one person per profile, and a plausible department for common surnames. ambiguous people are left unmatched.
+- catalog subject pages omit many courses the catalog does have. those come from the class search instead, so they lack gep and typical-term info.
+- "A, B or C" doesn't say whether A is required. nc state doesn't document a convention, so those are flagged (`pipeline/requisites/review.ts`).
 - seat counts are only as fresh as the last schedule scrape.
 - gradient only reports letter grades without +/-, so averages are approximate.

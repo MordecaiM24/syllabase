@@ -32,6 +32,7 @@ For every input item, return one result with the same `id`:
    - "CE 375, CE 470, CHE 315 or MAE 301" → all[CE375, CE470, any[CHE315, MAE301]].
    - "BIO 181 or 183, CH 101" → all[any[BIO181, BIO183], CH101].
    - "ST 422, ST 512" → all[ST422, ST512].
+   - This is a reading, not a documented NC State rule. For an unbracketed "A, B, C or D" / "A, B, or equivalent" where it is unclear whether the commas mean AND or OR, give your best reading AND set `uncertain`. If the courses are obviously interchangeable (parallel intro courses in one subject), read the list as a single `any`.
    - Exception: a serial list introduced by "one of", "one of the following", "either", "any of", or a bare-number list sharing one subject ("ANT 310, 325, 330 or 346") is a single `any`.
 4. Explicit parentheses/brackets define grouping and override rule 3.
 5. Grades: "C- or better in CE 225", "CE 225 with a grade of C- or better", "a grade of C- or better in X and Y" → set minGrade on each course it governs. The "or" in "C or better" is NOT an alternative.
@@ -40,7 +41,9 @@ For every input item, return one result with the same `id`:
 8. Every specific course code must become a `course` node (or go in `excludes`). Never hide course codes inside `coursework`/`other`/`program` text: "Completion of ACC 310 and ACC 311" → all[ACC310, ACC311].
 9. "X or Corequisite: X", "X (may be taken concurrently)", "X, prior or concurrent" → prerequisite course X with `concurrent: true`, corequisite null.
 10. Specific courses listed under a restriction label ("R: EAC 540 and EAC 542") are completion requirements: put them in `prerequisite`, keep only non-course conditions (programs, standing) in `restriction`.
-11. Ignore "credit is not allowed for both X and Y" (handled elsewhere) — put it in notes.
+11. A major, program, or standing can never be a corequisite: put it in `restriction` even when it follows "C:".
+12. Conditions on particular sections ("Section 601 is for distance students") are notes, not requirements.
+13. Ignore "credit is not allowed for both X and Y" (handled elsewhere) — put it in notes.
 
 ## Examples
 Text: "Prerequisite: CSC 216 with a grade of C or better and [CSC 226 or MA 225] with a grade of C or better"
