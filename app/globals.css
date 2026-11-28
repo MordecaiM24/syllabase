@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --bg: #fbfaf8;
+  --surface: #ffffff;
+  --surface-2: #f3f1ee;
+  --fg: #1b1a19;
+  --muted: #6b6762;
+  --faint: #a29d97;
+  --border: #e6e2dd;
+  --accent: #c41e1e;
+  --accent-soft: #fbeaea;
+  --ok: #1f7a4d;
+  --warn: #9a6200;
+  --warn-soft: #fff4dd;
+}
+
+[data-theme="dark"] {
+  --bg: #121110;
+  --surface: #1a1918;
+  --surface-2: #232120;
+  --fg: #ecebe9;
+  --muted: #a19d98;
+  --faint: #6f6b66;
+  --border: #2e2c2a;
+  --accent: #ff6b5e;
+  --accent-soft: #3a1c19;
+  --ok: #5fd39a;
+  --warn: #f2b95b;
+  --warn-soft: #33270f;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+html {
+  color-scheme: light;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+a {
+  text-underline-offset: 3px;
+}

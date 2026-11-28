@@ -1,0 +1,202 @@
+{
+ "BIO444": {
+  "text": "P: C- or better in two of the following: BIO 330, BIO 410, BIO 424, BIO 488, GN 311; R: Junior or Senior Standing",
+  "prerequisite": {
+   "kind": "any",
+   "count": 2,
+   "of": [
+    {
+     "kind": "course",
+     "course": "BIO330",
+     "minGrade": "C-"
+    },
+    {
+     "kind": "course",
+     "course": "BIO410",
+     "minGrade": "C-"
+    },
+    {
+     "kind": "course",
+     "course": "BIO424",
+     "minGrade": "C-"
+    },
+    {
+     "kind": "course",
+     "course": "BIO488",
+     "minGrade": "C-"
+    },
+    {
+     "kind": "course",
+     "course": "GN311",
+     "minGrade": "C-"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": {
+   "kind": "standing",
+   "standing": "junior",
+   "orAbove": true
+  },
+  "excludes": [],
+  "notes": []
+ },
+ "BIO483": {
+  "text": "Prerequisites: C- or better in BIO 488 and any two of the following: BIO 240, BIO 361, BIO 414, BIO 416, BIO 424, BIO 432, BIO 434, BIO 444, GN 301, GN 311, GN 434, MB 351, MB 411, MB 441, ST 311",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "BIO488",
+     "minGrade": "C-"
+    },
+    {
+     "kind": "any",
+     "count": 2,
+     "of": [
+      {
+       "kind": "course",
+       "course": "BIO240"
+      },
+      {
+       "kind": "course",
+       "course": "BIO361"
+      },
+      {
+       "kind": "course",
+       "course": "BIO414"
+      },
+      {
+       "kind": "course",
+       "course": "BIO416"
+      },
+      {
+       "kind": "course",
+       "course": "BIO424"
+      },
+      {
+       "kind": "course",
+       "course": "BIO432"
+      },
+      {
+       "kind": "course",
+       "course": "BIO434"
+      },
+      {
+       "kind": "course",
+       "course": "BIO444"
+      },
+      {
+       "kind": "course",
+       "course": "GN301"
+      },
+      {
+       "kind": "course",
+       "course": "GN311"
+      },
+      {
+       "kind": "course",
+       "course": "GN434"
+      },
+      {
+       "kind": "course",
+       "course": "MB351"
+      },
+      {
+       "kind": "course",
+       "course": "MB411"
+      },
+      {
+       "kind": "course",
+       "course": "MB441"
+      },
+      {
+       "kind": "course",
+       "course": "ST311"
+      }
+     ]
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": []
+ },
+ "CE481": {
+  "text": "Prerequisite: CE 378, 383 Corequisite: CE 484 and two of: CE 476, 477, 479, 488",
+  "prerequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "CE378"
+    },
+    {
+     "kind": "course",
+     "course": "CE383"
+    }
+   ]
+  },
+  "corequisite": {
+   "kind": "all",
+   "of": [
+    {
+     "kind": "course",
+     "course": "CE484"
+    },
+    {
+     "kind": "any",
+     "count": 2,
+     "of": [
+      {
+       "kind": "course",
+       "course": "CE476"
+      },
+      {
+       "kind": "course",
+       "course": "CE477"
+      },
+      {
+       "kind": "course",
+       "course": "CE479"
+      },
+      {
+       "kind": "course",
+       "course": "CE488"
+      }
+     ]
+    }
+   ]
+  },
+  "restriction": null,
+  "excludes": [],
+  "notes": []
+ },
+ "HESM316": {
+  "text": "P: Two of the three courses: HESO 255, HESO 257, HESO 258",
+  "prerequisite": {
+   "kind": "any",
+   "count": 2,
+   "of": [
+    {
+     "kind": "course",
+     "course": "HESO255"
+    },
+    {
+     "kind": "course",
+     "course": "HESO257"
+    },
+    {
+     "kind": "course",
+     "course": "HESO258"
+    }
+   ]
+  },
+  "corequisite": null,
+  "restriction": null,
+  "excludes": [],
+  "notes": []
+ }
+}

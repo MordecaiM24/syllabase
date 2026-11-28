@@ -1,0 +1,1135 @@
+{
+ "builtAt": "2026-11-28T15:38:32.769Z",
+ "sources": {
+  "catalog": "2026-11-28T15:17:27.559Z",
+  "schedule": "2026-11-28T15:23:52.878Z",
+  "rmp": "2026-11-28T15:23:00.153Z"
+ },
+ "terms": [
+  {
+   "strm": "2271",
+   "name": "2027 Spring Term"
+  },
+  {
+   "strm": "2268",
+   "name": "2026 Fall Term"
+  }
+ ],
+ "subjects": [
+  {
+   "code": "AA",
+   "name": "Advanced Analytics",
+   "count": 8
+  },
+  {
+   "code": "ACC",
+   "name": "Accounting",
+   "count": 52
+  },
+  {
+   "code": "ADN",
+   "name": "Art and Design",
+   "count": 61
+  },
+  {
+   "code": "AEC",
+   "name": "Applied Ecology",
+   "count": 35
+  },
+  {
+   "code": "AEE",
+   "name": "Agricultural and Extension Education",
+   "count": 35
+  },
+  {
+   "code": "AEHS",
+   "name": "AEHS",
+   "count": 48
+  },
+  {
+   "code": "AFS",
+   "name": "Africana Studies",
+   "count": 32
+  },
+  {
+   "code": "AGI",
+   "name": "Agricultural Institute",
+   "count": 10
+  },
+  {
+   "code": "ALS",
+   "name": "Agriculture and Life Sciences",
+   "count": 9
+  },
+  {
+   "code": "ANS",
+   "name": "Animal Science",
+   "count": 110
+  },
+  {
+   "code": "ANT",
+   "name": "Anthropology",
+   "count": 75
+  },
+  {
+   "code": "ARC",
+   "name": "Architecture",
+   "count": 77
+  },
+  {
+   "code": "ARE",
+   "name": "Agricultural Economics",
+   "count": 52
+  },
+  {
+   "code": "ARS",
+   "name": "Arts Studies",
+   "count": 15
+  },
+  {
+   "code": "AS",
+   "name": "Aerospace Studies",
+   "count": 11
+  },
+  {
+   "code": "AVS",
+   "name": "Arts Village",
+   "count": 1
+  },
+  {
+   "code": "BAE",
+   "name": "Biological and Agricultural Engineering",
+   "count": 79
+  },
+  {
+   "code": "BAET",
+   "name": "Biological and Agricultural Engineering Technology",
+   "count": 11
+  },
+  {
+   "code": "BBS",
+   "name": "Bioprocessing",
+   "count": 7
+  },
+  {
+   "code": "BCH",
+   "name": "Biochemistry",
+   "count": 47
+  },
+  {
+   "code": "BEC",
+   "name": "Biomanufacturing Training Education Center",
+   "count": 40
+  },
+  {
+   "code": "BIO",
+   "name": "Biological Sciences",
+   "count": 47
+  },
+  {
+   "code": "BIT",
+   "name": "Biotechnology",
+   "count": 48
+  },
+  {
+   "code": "BMA",
+   "name": "Biomathematics",
+   "count": 26
+  },
+  {
+   "code": "BME",
+   "name": "Biomedical Engineering",
+   "count": 80
+  },
+  {
+   "code": "BMME",
+   "name": "BMME",
+   "count": 4
+  },
+  {
+   "code": "BSC",
+   "name": "BSC",
+   "count": 13
+  },
+  {
+   "code": "BUS",
+   "name": "Business Management",
+   "count": 52
+  },
+  {
+   "code": "CBS",
+   "name": "Comparative Biological Science",
+   "count": 58
+  },
+  {
+   "code": "CE",
+   "name": "Civil Engineering",
+   "count": 179
+  },
+  {
+   "code": "CH",
+   "name": "Chemistry",
+   "count": 79
+  },
+  {
+   "code": "CHE",
+   "name": "Chemical Engineering",
+   "count": 82
+  },
+  {
+   "code": "CNR",
+   "name": "College of Natural Resources",
+   "count": 2
+  },
+  {
+   "code": "COM",
+   "name": "Communication",
+   "count": 106
+  },
+  {
+   "code": "COP",
+   "name": "Cooperative Education",
+   "count": 10
+  },
+  {
+   "code": "COS",
+   "name": "College of Sciences",
+   "count": 3
+  },
+  {
+   "code": "CRD",
+   "name": "Communication Rhetoric & Digital Media",
+   "count": 12
+  },
+  {
+   "code": "CS",
+   "name": "Crop Science",
+   "count": 74
+  },
+  {
+   "code": "CSC",
+   "name": "Computer Science",
+   "count": 155
+  },
+  {
+   "code": "CSSC",
+   "name": "CSSC",
+   "count": 5
+  },
+  {
+   "code": "D",
+   "name": "Design",
+   "count": 9
+  },
+  {
+   "code": "DAN",
+   "name": "Dance",
+   "count": 38
+  },
+  {
+   "code": "DDN",
+   "name": "Design - Graduate Students",
+   "count": 19
+  },
+  {
+   "code": "DS",
+   "name": "Design Studies",
+   "count": 8
+  },
+  {
+   "code": "DSA",
+   "name": "Data Science",
+   "count": 17
+  },
+  {
+   "code": "E",
+   "name": "Engineering",
+   "count": 14
+  },
+  {
+   "code": "EA",
+   "name": "Environmental Assessment",
+   "count": 10
+  },
+  {
+   "code": "EAC",
+   "name": "Adult & Higher Education",
+   "count": 81
+  },
+  {
+   "code": "EC",
+   "name": "Economics",
+   "count": 22
+  },
+  {
+   "code": "ECD",
+   "name": "Counselor Education",
+   "count": 51
+  },
+  {
+   "code": "ECE",
+   "name": "Electrical and Computer Engineering",
+   "count": 187
+  },
+  {
+   "code": "ECG",
+   "name": "Graduate Economics",
+   "count": 45
+  },
+  {
+   "code": "ECI",
+   "name": "Curriculum and Instruction",
+   "count": 181
+  },
+  {
+   "code": "ED",
+   "name": "Education",
+   "count": 34
+  },
+  {
+   "code": "EDP",
+   "name": "Educational Psychology",
+   "count": 14
+  },
+  {
+   "code": "EED",
+   "name": "Engineering Education",
+   "count": 5
+  },
+  {
+   "code": "EGR",
+   "name": "Engineering Master's",
+   "count": 9
+  },
+  {
+   "code": "EI",
+   "name": "Entrepreneurship Initiative",
+   "count": 2
+  },
+  {
+   "code": "ELM",
+   "name": "Elementary Education",
+   "count": 42
+  },
+  {
+   "code": "ELP",
+   "name": "Educational Leadership & Program Evaluation",
+   "count": 33
+  },
+  {
+   "code": "EM",
+   "name": "Engineering Management",
+   "count": 11
+  },
+  {
+   "code": "EMA",
+   "name": "Entrepreneurship in Music and the Arts",
+   "count": 8
+  },
+  {
+   "code": "EMS",
+   "name": "Math & Science Education",
+   "count": 87
+  },
+  {
+   "code": "ENG",
+   "name": "English",
+   "count": 224
+  },
+  {
+   "code": "ENT",
+   "name": "Entomology",
+   "count": 51
+  },
+  {
+   "code": "ENV",
+   "name": "Environmental First Year",
+   "count": 3
+  },
+  {
+   "code": "EOE",
+   "name": "Occupational Education",
+   "count": 5
+  },
+  {
+   "code": "ES",
+   "name": "Environmental Science",
+   "count": 18
+  },
+  {
+   "code": "ET",
+   "name": "Environmental Technology",
+   "count": 24
+  },
+  {
+   "code": "FB",
+   "name": "Forest Biomaterials",
+   "count": 37
+  },
+  {
+   "code": "FDS",
+   "name": "FDS",
+   "count": 2
+  },
+  {
+   "code": "FIM",
+   "name": "Financial Mathematics",
+   "count": 15
+  },
+  {
+   "code": "FIN",
+   "name": "Finance",
+   "count": 15
+  },
+  {
+   "code": "FM",
+   "name": "Feed Mill",
+   "count": 11
+  },
+  {
+   "code": "FOR",
+   "name": "Forestry",
+   "count": 94
+  },
+  {
+   "code": "FPS",
+   "name": "Fiber and Polymer Science",
+   "count": 15
+  },
+  {
+   "code": "FS",
+   "name": "Food Science",
+   "count": 80
+  },
+  {
+   "code": "FSA",
+   "name": "Food Science",
+   "count": 4
+  },
+  {
+   "code": "FTD",
+   "name": "Fashion and Textile Design",
+   "count": 18
+  },
+  {
+   "code": "FTM",
+   "name": "Fashion and Textile Management",
+   "count": 35
+  },
+  {
+   "code": "FW",
+   "name": "Fisheries & Wildlife Sciences",
+   "count": 51
+  },
+  {
+   "code": "GC",
+   "name": "Graphic Communications",
+   "count": 10
+  },
+  {
+   "code": "GD",
+   "name": "Graphic Design",
+   "count": 37
+  },
+  {
+   "code": "GEO",
+   "name": "Geography",
+   "count": 2
+  },
+  {
+   "code": "GES",
+   "name": "Genetic Engineering and Society",
+   "count": 4
+  },
+  {
+   "code": "GGA",
+   "name": "Genetics and Genomics Academy",
+   "count": 4
+  },
+  {
+   "code": "GGS",
+   "name": "GGS",
+   "count": 4
+  },
+  {
+   "code": "GIS",
+   "name": "Geographic Information Systems",
+   "count": 38
+  },
+  {
+   "code": "GK",
+   "name": "Global Knowledge",
+   "count": 1
+  },
+  {
+   "code": "GN",
+   "name": "Genetics",
+   "count": 51
+  },
+  {
+   "code": "GOH",
+   "name": "Global One Health",
+   "count": 9
+  },
+  {
+   "code": "GR",
+   "name": "GR",
+   "count": 2
+  },
+  {
+   "code": "GSP",
+   "name": "Goodnight Scholars Program",
+   "count": 3
+  },
+  {
+   "code": "GTI",
+   "name": "NC Global Training Initiative",
+   "count": 1
+  },
+  {
+   "code": "HA",
+   "name": "History of Art",
+   "count": 10
+  },
+  {
+   "code": "HES",
+   "name": "HES",
+   "count": 1
+  },
+  {
+   "code": "HESA",
+   "name": "Health Exercise Studies Aquatics",
+   "count": 7
+  },
+  {
+   "code": "HESF",
+   "name": "Health Exercise Studies Fitness",
+   "count": 16
+  },
+  {
+   "code": "HESM",
+   "name": "Health and Exercise Studies Minor",
+   "count": 28
+  },
+  {
+   "code": "HESO",
+   "name": "Health Exercise Studies Outdoor",
+   "count": 12
+  },
+  {
+   "code": "HESR",
+   "name": "Health Exercise Studies Racquet",
+   "count": 5
+  },
+  {
+   "code": "HESS",
+   "name": "Health Exercise Studies Specialty",
+   "count": 7
+  },
+  {
+   "code": "HEST",
+   "name": "Health Exercise Studies Team",
+   "count": 6
+  },
+  {
+   "code": "HI",
+   "name": "History",
+   "count": 222
+  },
+  {
+   "code": "HON",
+   "name": "Honors",
+   "count": 35
+  },
+  {
+   "code": "HS",
+   "name": "Horticulture Science",
+   "count": 103
+  },
+  {
+   "code": "HSS",
+   "name": "Humanites and Social Sciences",
+   "count": 2
+  },
+  {
+   "code": "HUM",
+   "name": "Humanities",
+   "count": 1
+  },
+  {
+   "code": "HUMG",
+   "name": "Humanities and Global Knowledge",
+   "count": 1
+  },
+  {
+   "code": "ID",
+   "name": "Industrial Design",
+   "count": 45
+  },
+  {
+   "code": "IDS",
+   "name": "Interdisciplinary Studies",
+   "count": 11
+  },
+  {
+   "code": "IMM",
+   "name": "Immunology",
+   "count": 3
+  },
+  {
+   "code": "IMS",
+   "name": "Integrated Manufacturing Systems",
+   "count": 5
+  },
+  {
+   "code": "INB",
+   "name": "INB",
+   "count": 8
+  },
+  {
+   "code": "IPGE",
+   "name": "Interdisciplinary Perspectives",
+   "count": 1
+  },
+  {
+   "code": "IPGK",
+   "name": "Interdisciplinary Perspectives and Global Knowledg",
+   "count": 1
+  },
+  {
+   "code": "IS",
+   "name": "International Studies",
+   "count": 7
+  },
+  {
+   "code": "ISE",
+   "name": "Industrial and Systems Engineering",
+   "count": 107
+  },
+  {
+   "code": "ITAO",
+   "name": "Information Technology, Analytics, and Operations",
+   "count": 35
+  },
+  {
+   "code": "JDP",
+   "name": "JDP",
+   "count": 4
+  },
+  {
+   "code": "JEM",
+   "name": "Joint Engineering Mechatronics",
+   "count": 4
+  },
+  {
+   "code": "LAR",
+   "name": "Landscape Architecture",
+   "count": 51
+  },
+  {
+   "code": "LOG",
+   "name": "Logic",
+   "count": 8
+  },
+  {
+   "code": "LPS",
+   "name": "Leadership in the Public Sector",
+   "count": 14
+  },
+  {
+   "code": "LSC",
+   "name": "Life Sciences First Year",
+   "count": 4
+  },
+  {
+   "code": "M",
+   "name": "Management",
+   "count": 9
+  },
+  {
+   "code": "MA",
+   "name": "Mathematics",
+   "count": 157
+  },
+  {
+   "code": "MAA",
+   "name": "Math in Agriculture and Related Sciences",
+   "count": 1
+  },
+  {
+   "code": "MADT",
+   "name": "MADT",
+   "count": 20
+  },
+  {
+   "code": "MAE",
+   "name": "Mechanical & Aerospace Engr",
+   "count": 128
+  },
+  {
+   "code": "MB",
+   "name": "Microbiology",
+   "count": 79
+  },
+  {
+   "code": "MBA",
+   "name": "Business Administration",
+   "count": 53
+  },
+  {
+   "code": "MEA",
+   "name": "Marine, Earth, and Atmospheric Sciences",
+   "count": 163
+  },
+  {
+   "code": "MES",
+   "name": "Mechanical Electrical Systems",
+   "count": 5
+  },
+  {
+   "code": "MIE",
+   "name": "Management Innovation Entrepreneurship",
+   "count": 52
+  },
+  {
+   "code": "MIS",
+   "name": "International Studies",
+   "count": 7
+  },
+  {
+   "code": "MKT",
+   "name": "Marketing",
+   "count": 29
+  },
+  {
+   "code": "MLS",
+   "name": "Liberal Studies",
+   "count": 5
+  },
+  {
+   "code": "MS",
+   "name": "Military Science",
+   "count": 10
+  },
+  {
+   "code": "MSE",
+   "name": "Materials Science and Engineering",
+   "count": 85
+  },
+  {
+   "code": "MSGE",
+   "name": "Mathematical Sciences",
+   "count": 1
+  },
+  {
+   "code": "MT",
+   "name": "Medical Textiles",
+   "count": 6
+  },
+  {
+   "code": "MUS",
+   "name": "Music",
+   "count": 62
+  },
+  {
+   "code": "MUT",
+   "name": "Music Technology",
+   "count": 10
+  },
+  {
+   "code": "NE",
+   "name": "Nuclear Engineering",
+   "count": 101
+  },
+  {
+   "code": "NPS",
+   "name": "Nonprofit Studies",
+   "count": 4
+  },
+  {
+   "code": "NR",
+   "name": "Natural Resources",
+   "count": 35
+  },
+  {
+   "code": "NS",
+   "name": "Naval Science",
+   "count": 10
+  },
+  {
+   "code": "NSGE",
+   "name": "Natural Sciences",
+   "count": 1
+  },
+  {
+   "code": "NSGK",
+   "name": "Natural Sciences and Global Knowledge",
+   "count": 1
+  },
+  {
+   "code": "NTR",
+   "name": "Nutrition",
+   "count": 63
+  },
+  {
+   "code": "NW",
+   "name": "Nonwovens",
+   "count": 11
+  },
+  {
+   "code": "OR",
+   "name": "Operations Research",
+   "count": 45
+  },
+  {
+   "code": "PA",
+   "name": "Public Administration",
+   "count": 69
+  },
+  {
+   "code": "PB",
+   "name": "Plant Biology",
+   "count": 66
+  },
+  {
+   "code": "PCC",
+   "name": "Polymer and Color Chemistry",
+   "count": 25
+  },
+  {
+   "code": "PHI",
+   "name": "Philosophy",
+   "count": 52
+  },
+  {
+   "code": "PHY",
+   "name": "Physiology",
+   "count": 26
+  },
+  {
+   "code": "PO",
+   "name": "Poultry Science",
+   "count": 55
+  },
+  {
+   "code": "PP",
+   "name": "Plant Pathology",
+   "count": 43
+  },
+  {
+   "code": "PRK",
+   "name": "Park Scholars",
+   "count": 8
+  },
+  {
+   "code": "PRT",
+   "name": "Parks, Recreation, and Tourism Management",
+   "count": 104
+  },
+  {
+   "code": "PS",
+   "name": "Political Science",
+   "count": 84
+  },
+  {
+   "code": "PSC",
+   "name": "Public Science",
+   "count": 2
+  },
+  {
+   "code": "PSE",
+   "name": "Paper Science Engineering",
+   "count": 25
+  },
+  {
+   "code": "PSY",
+   "name": "Psychology",
+   "count": 115
+  },
+  {
+   "code": "PY",
+   "name": "Physics",
+   "count": 81
+  },
+  {
+   "code": "RED",
+   "name": "Real Estate Development",
+   "count": 9
+  },
+  {
+   "code": "REL",
+   "name": "Religious Studies",
+   "count": 46
+  },
+  {
+   "code": "SAO",
+   "name": "SAO",
+   "count": 3
+  },
+  {
+   "code": "SIP",
+   "name": "Solving Interdisciplinary Problems",
+   "count": 1
+  },
+  {
+   "code": "SLC",
+   "name": "Shelton Leadership Course",
+   "count": 12
+  },
+  {
+   "code": "SMT",
+   "name": "Sustainable Materials and Technology",
+   "count": 25
+  },
+  {
+   "code": "SOC",
+   "name": "Sociology",
+   "count": 105
+  },
+  {
+   "code": "SPM",
+   "name": "Sport Management",
+   "count": 10
+  },
+  {
+   "code": "SSC",
+   "name": "Soil Science",
+   "count": 57
+  },
+  {
+   "code": "SSGE",
+   "name": "Social Sciences",
+   "count": 1
+  },
+  {
+   "code": "SSGK",
+   "name": "Social Sciences and Global Knowledge",
+   "count": 1
+  },
+  {
+   "code": "ST",
+   "name": "Statistics",
+   "count": 111
+  },
+  {
+   "code": "STS",
+   "name": "Science, Technology and Society",
+   "count": 20
+  },
+  {
+   "code": "SW",
+   "name": "Social Work",
+   "count": 58
+  },
+  {
+   "code": "T",
+   "name": "Textiles",
+   "count": 9
+  },
+  {
+   "code": "TAM",
+   "name": "Textile and Apparel Management",
+   "count": 1
+  },
+  {
+   "code": "TC",
+   "name": "Textile Chemistry",
+   "count": 24
+  },
+  {
+   "code": "TDE",
+   "name": "Technology Engineering and Design Education",
+   "count": 22
+  },
+  {
+   "code": "TE",
+   "name": "Textile Engineering",
+   "count": 41
+  },
+  {
+   "code": "TED",
+   "name": "Technology Education",
+   "count": 36
+  },
+  {
+   "code": "THE",
+   "name": "Theatre",
+   "count": 9
+  },
+  {
+   "code": "TMS",
+   "name": "Textile Materials Science",
+   "count": 18
+  },
+  {
+   "code": "TOX",
+   "name": "Toxicology",
+   "count": 32
+  },
+  {
+   "code": "TT",
+   "name": "Textile Technology",
+   "count": 54
+  },
+  {
+   "code": "TTM",
+   "name": "Textile Technology Management",
+   "count": 44
+  },
+  {
+   "code": "USC",
+   "name": "University Studies Course",
+   "count": 21
+  },
+  {
+   "code": "VET",
+   "name": "Veterinary Medicine",
+   "count": 40
+  },
+  {
+   "code": "VMB",
+   "name": "Veterinary Science - VMB",
+   "count": 29
+  },
+  {
+   "code": "VMC",
+   "name": "Veterinary Medicine-Companion Animal & Sp Species",
+   "count": 88
+  },
+  {
+   "code": "VMP",
+   "name": "Veterinary Science - VMP",
+   "count": 53
+  },
+  {
+   "code": "VPGE",
+   "name": "Visual and Performing Arts",
+   "count": 1
+  },
+  {
+   "code": "VPGK",
+   "name": "Visual and Performing Arts and Glob Know",
+   "count": 1
+  },
+  {
+   "code": "WGS",
+   "name": "Women's, Gender and Sexuality Studies",
+   "count": 41
+  },
+  {
+   "code": "WL",
+   "name": "World Languages",
+   "count": 49
+  },
+  {
+   "code": "WLAR",
+   "name": "World Languages - Arabic",
+   "count": 14
+  },
+  {
+   "code": "WLCH",
+   "name": "World Languages - Chinese",
+   "count": 16
+  },
+  {
+   "code": "WLCL",
+   "name": "World Languages - Classics",
+   "count": 11
+  },
+  {
+   "code": "WLEN",
+   "name": "World Languages - English",
+   "count": 6
+  },
+  {
+   "code": "WLFR",
+   "name": "World Languages - French",
+   "count": 31
+  },
+  {
+   "code": "WLGE",
+   "name": "World Languages - German",
+   "count": 22
+  },
+  {
+   "code": "WLGR",
+   "name": "World Languages - Greek",
+   "count": 5
+  },
+  {
+   "code": "WLHU",
+   "name": "World Languages - Hindi-Urdu",
+   "count": 12
+  },
+  {
+   "code": "WLIT",
+   "name": "World Languages - Italian",
+   "count": 7
+  },
+  {
+   "code": "WLJA",
+   "name": "World Languages - Japanese",
+   "count": 16
+  },
+  {
+   "code": "WLKO",
+   "name": "World Languages - Korean",
+   "count": 4
+  },
+  {
+   "code": "WLLA",
+   "name": "World Languages - Latin",
+   "count": 5
+  },
+  {
+   "code": "WLPE",
+   "name": "World Languages - Persian",
+   "count": 4
+  },
+  {
+   "code": "WLPO",
+   "name": "World Languages - Portuguese",
+   "count": 4
+  },
+  {
+   "code": "WLRU",
+   "name": "World Languages - Russian",
+   "count": 7
+  },
+  {
+   "code": "WLSP",
+   "name": "World Languages - Spanish",
+   "count": 53
+  },
+  {
+   "code": "WPS",
+   "name": "Wood and Paper Science",
+   "count": 2
+  },
+  {
+   "code": "WRT",
+   "name": "Professional Writing",
+   "count": 2
+  },
+  {
+   "code": "ZO",
+   "name": "Zoology",
+   "count": 9
+  }
+ ],
+ "counts": {
+  "courses": 7619,
+  "scheduleOnly": 1410,
+  "sections": 15437,
+  "instructors": 3149,
+  "rmpMatched": 1484,
+  "requisites": {
+   "rule": 3282,
+   "llm": 2094,
+   "manual": 4,
+   "none": 0,
+   "noText": 2239,
+   "flagged": 214
+  }
+ }
+}

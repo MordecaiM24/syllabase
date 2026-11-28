@@ -1,71 +1,67 @@
 # syllabase
-course requirement explorer for ncsu (maybe unc soon™)
 
-## what it does
-- scrapes course data from university sites
-- builds a graph database of course requirements
-- lets you explore prerequisites/corequisites through web interface
-- validates requirements using LLMs to catch weird edge cases
-- integrates professor ratings and course history from RMP
-- no login needed - just browse and go
+course explorer for ncsu. prerequisite trees, what a course leads to, upcoming sections, instructor ratings.
 
-## architecture
-- frontend: nextjs app (deployed)
-- api: express server on ec2
-- db: neo4j aura
-- local dev environment available for all components
+one next.js app, deployed on vercel. there's no backend or database to keep alive: the pipeline builds static json in `data/`, and the app's server components and api routes read it directly.
 
-## technical highlights
-- reverse engineered + documented RMP's internal GraphQL API (shoutout to their top-tier security team)
-- custom LLM pipeline for validating course requirements
-- automated scraping + data processing pipeline
-- graph-based data modeling for complex course relationships
-- efficient prerequisite path finding using cypher
-- modular monorepo architecture for easy extension
+## layout
 
-## structure
 ```
-syllabase/
-├── client/         # nextjs frontend w/ shadcn
-├── server/         # express + neo4j api
-├── rmp/            # professor rating collection
-├── data/
-│   ├── llm/        # requirement validation
-│   ├── professor/  # cleaning up rmp data
-│   └── db/         # neo4j pipeline
-└── scraper/        # scrapy course collector
+app/            next.js routes (pages + /api/*)
+components/     ui
+lib/schema.ts   zod schemas shared by the app and the pipeline — the source of truth for data shape
+lib/data.ts     server-side loader + derived graph (unlocks, prerequisite closure, search)
+pipeline/       scrapers, requisite parsing, build
+data/           built data the app reads (committed)
+data/raw/       pipeline inputs/intermediates
 ```
+
+## data shape
+
+each course (`lib/schema.ts → Course`) has its requisites as a boolean tree rather than a flat list:
+
+```ts
+{ kind: "all", of: [
+  { kind: "course", course: "CSC216", minGrade: "C" },
+  { kind: "any", of: [{ kind: "course", course: "CSC226", minGrade: "C" }, { kind: "course", course: "MA225", minGrade: "C" }] },
+]}
+```
+
+node kinds: `all`, `any` (optional `count` for "two of the following"), `course` (with optional `minGrade`, `concurrent`), `standing`, `program`, `coursework`, `permission`, `test`, `other`. prerequisites, corequisites, and restrictions are separate trees. `excludes` holds courses that block enrollment, and the original catalog text is always kept in `requisites.text`. `parsedBy` records `rule` or `llm`, and `flagged` is set when the parse is shaky.
+
+reverse edges ("leads to") and the prerequisite closure are computed at runtime in `lib/data.ts`, not stored.
+
+## pipeline
+
+```sh
+npm run scrape:catalog    # catalog.ncsu.edu → data/raw/catalog.json
+npm run scrape:schedule   # class search, 4 most recent fall/spring terms → data/raw/schedule.json  (--fresh for current seats)
+npm run scrape:rmp        # ratemyprofessors summary stats → data/raw/rmp.json
+npm run parse             # strict rule parser → data/raw/requisites.rule.json (parsed + deferred)
+npm run parse:llm -- all  # codex: luna + terra pass, terra@high adjudicates disagreements → data/raw/requisites.llm.json
+npm run build:data        # merge → data/{courses,sections,instructors,meta}.json
+```
+
+http responses are cached in `.cache/http`, so reruns are free. llm results are cached per course in `data/raw/llm/` and only rerun when a course's text changes.
+
+### requisite parsing
+
+1. **rules** (`pipeline/requisites/rule-parser.ts`): a strict tokenizer + grammar for the easy cases (course lists, explicit grouping, standing, simple grade clauses). anything it can't tokenize, or anything ambiguous, gets deferred. it's tuned for precision: a deferral is fine, a wrong parse isn't. tests: `node --test pipeline/requisites/rule-parser.test.ts`.
+2. **llm** (`pipeline/llm-requisites.ts`): deferred items go to `codex exec` with a strict json schema (`pipeline/requisites/llm-schema.ts`) and the rules in `prompt.md`. gpt-6-luna and gpt-6.1-terra each parse every item independently. if they agree and pass validation, the result is kept. otherwise terra re-reads it at high effort with both candidates in front of it.
+3. **manual overrides** (`data/raw/requisites.manual.json`): hand corrections win over both of the above. each one is keyed by course id and only applies while the catalog text still matches, so it gets flagged as stale if the text changes. right now this covers the "two of the following" cases.
+4. **validation** (`pipeline/requisites/validate.ts`): every course code in the output has to appear in the source text, and every course number in the text has to show up in the output (or in notes). failures get `flagged`.
+
+## dev
+
+```sh
+npm install
+npm run dev
+```
+
+refreshing the data is the pipeline above followed by a commit. vercel rebuilds on push.
 
 ## known limitations
-- requirement parsing can get wonky with non-standard formats (e.g. SAT scores parsed as course numbers)
-- assumes department context from url params which usually works but ymmv
-- rmp data may be stale - updates on scrape only
 
-## features
-### course data
-- automatic requirement parsing and validation
-- graph-based prerequisite visualization
-- department/course search and filtering
-
-### professor data 
-- integrated rmp ratings and reviews
-- links to original pages to browse reviews
-- department-based browsing
-
-## local development
-1. install deps: neo4j, ollama, node/npm, python3/pip
-2. clone & `npm install`
-3. update .env with your neo4j aura creds
-4. start services: neo4j, ollama
-5. run scraper: `cd scraper && scrapy crawl courses`
-6. process data: `cd data && node process.js`
-7. start server: `cd server && npm run dev`
-8. start client: `cd client && npm run dev`
-9. open `localhost:3000`
-
-## contributing
-idk probably just open a pr if you want. esp interested in:
-- better requirement parsing
-- support for other universities
-- improved validation logic
-- feel free to steal all my reverse engineered rmp data and make your own!
+- descriptions sometimes contain requirement-ish text ("must not have received credit for CSC 116"). only the dedicated requisite paragraph gets parsed.
+- instructor → rmp matching goes by name (first + last, with fallbacks), so a few people won't match or will match the wrong person.
+- seat counts are only as fresh as the last schedule scrape.

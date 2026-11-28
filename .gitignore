@@ -1,2 +1,14 @@
+node_modules
+.next
+.cache
 .vercel
-.env*.local
+.env*
+!.env.example
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+__pycache__
+
+# Re-fetched on every refresh; large and reproducible
+data/raw/schedule.json
+data/raw/rmp.json
