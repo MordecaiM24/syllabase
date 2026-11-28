@@ -2,7 +2,34 @@ import Link from "next/link";
 import type { Section } from "@/lib/schema";
 import { formatTime } from "@/lib/format";
 
+const FOLD_AFTER = 12;
+
+/** Long terms (big intro courses have ~100 rec/lab rows): show lectures, fold the rest. */
 export function SectionsTable({ sections }: { sections: Section[] }) {
+  if (sections.length <= FOLD_AFTER) return <Table sections={sections} />;
+  const lectures = sections.filter((s) => s.component === "Lec");
+  const primary = lectures.length ? lectures : sections.slice(0, FOLD_AFTER);
+  const rest = sections.filter((s) => !primary.includes(s));
+  const kinds = [...new Set(rest.map((s) => s.component))].join(", ");
+  return (
+    <div className="space-y-2">
+      <Table sections={primary} />
+      {rest.length > 0 && (
+        <details className="group">
+          <summary className="cursor-pointer text-sm text-muted select-none hover:text-fg">
+            <span className="group-open:hidden">Show</span>
+            <span className="hidden group-open:inline">Hide</span> {rest.length} more sections ({kinds})
+          </summary>
+          <div className="mt-2">
+            <Table sections={rest} />
+          </div>
+        </details>
+      )}
+    </div>
+  );
+}
+
+function Table({ sections }: { sections: Section[] }) {
   return (
     <div className="overflow-x-auto rounded-lg border border-border bg-surface">
       <table className="w-full text-left text-sm">
