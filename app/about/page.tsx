@@ -33,6 +33,12 @@ export default function AboutPage() {
           Sections and instructors: NC State’s public class search, {meta.terms.map((t) => t.name).join(" and ")} (scraped{" "}
           {formatDate(meta.sources.schedule)})
         </li>
+        {meta.sources.gradient && (
+          <li>
+            Grade distributions: Gradient, aggregated by course and instructor; groups under 10 students hidden (
+            {formatDate(meta.sources.gradient)})
+          </li>
+        )}
         <li>Instructor ratings: RateMyProfessors summary stats{meta.sources.rmp ? ` (${formatDate(meta.sources.rmp)})` : ""}</li>
       </ul>
 

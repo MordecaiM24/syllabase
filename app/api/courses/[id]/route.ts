@@ -1,4 +1,4 @@
-import { getCourse, getInstructorsForCourse, getSections, getUnlocks } from "@/lib/data";
+import { getCourse, getGrades, getInstructorsForCourse, getSections, getUnlocks } from "@/lib/data";
 
 export const revalidate = false;
 const headers = { "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=604800" };
@@ -12,5 +12,6 @@ export async function GET(_req: Request, { params }: { params: Promise<{ id: str
     unlocks: getUnlocks(course.id),
     sections: getSections(course.id),
     instructors: getInstructorsForCourse(course.id),
+    grades: getGrades(course.id),
   }, { headers });
 }

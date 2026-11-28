@@ -15,6 +15,13 @@
   --ok: #1f7a4d;
   --warn: #9a6200;
   --warn-soft: #fff4dd;
+  /* Grade distribution: diverging blue (A) ↔ red (F), neutral gray at C. Validated (adjacent CVD ΔE ≥ 14). */
+  --grade-a: #1757ac;
+  --grade-b: #4b95e6;
+  --grade-c: #d6d6d6;
+  --grade-d: #e5604f;
+  --grade-f: #a3282b;
+  --grade-w: #9a9a9a;
 }
 
 [data-theme="dark"] {
@@ -30,6 +37,12 @@
   --ok: #5fd39a;
   --warn: #f2b95b;
   --warn-soft: #33270f;
+  --grade-a: #84b9f3;
+  --grade-b: #2f74cf;
+  --grade-c: #3a3a3a;
+  --grade-d: #c4463f;
+  --grade-f: #f39a8e;
+  --grade-w: #6f6b66;
 }
 
 @theme inline {
@@ -45,6 +58,12 @@
   --color-ok: var(--ok);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
+  --color-grade-a: var(--grade-a);
+  --color-grade-b: var(--grade-b);
+  --color-grade-c: var(--grade-c);
+  --color-grade-d: var(--grade-d);
+  --color-grade-f: var(--grade-f);
+  --color-grade-w: var(--grade-w);
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 }
@@ -68,4 +87,9 @@ body {
 
 a {
   text-underline-offset: 3px;
+}
+
+/* Withdrawals aren't a grade: texture, not another hue. */
+.grade-w {
+  background: repeating-linear-gradient(45deg, var(--grade-w) 0 2px, transparent 2px 5px), var(--surface-2);
 }

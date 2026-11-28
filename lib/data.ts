@@ -1,7 +1,7 @@
 import "server-only";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { type Course, type Instructor, type Req, type Section, reqCourses } from "./schema";
+import { type Course, type CourseGrades, type Instructor, type Req, type Section, reqCourses } from "./schema";
 
 /**
  * All data is static JSON produced by `npm run build:data` (see pipeline/).
@@ -10,7 +10,7 @@ import { type Course, type Instructor, type Req, type Section, reqCourses } from
 
 type Meta = {
   builtAt: string;
-  sources: { catalog: string; schedule: string; rmp: string };
+  sources: { catalog: string; schedule: string; rmp: string; gradient?: string | null };
   terms: { strm: string; name: string }[];
   subjects: { code: string; name: string; count: number }[];
   counts: Record<string, unknown>;
@@ -26,6 +26,7 @@ type Store = {
   instructors: Map<string, Instructor>;
   instructorsByCourse: Map<string, Instructor[]>;
   meta: Meta;
+  grades: { minStudents: number; courses: Record<string, CourseGrades> } | null;
 };
 
 let store: Store | undefined;
@@ -54,6 +55,8 @@ function load(): Store {
     instructors: new Map(instructorList.map((i) => [i.id, i])),
     instructorsByCourse,
     meta: read<Meta>("meta.json"),
+    // Optional: only present when built with Gradient data.
+    grades: existsSync(path.join(process.cwd(), "data", "grades.json")) ? read("grades.json") : null,
   };
   return store;
 }
@@ -70,6 +73,8 @@ export const getUnlocks = (id: string) => load().unlocks.get(id) ?? [];
 export const getSections = (id: string) => load().sections.byCourse[id] ?? [];
 export const getTerms = () => load().sections.terms;
 export const getInstructor = (id: string) => load().instructors.get(id);
+export const getGrades = (id: string) => load().grades?.courses[id] ?? null;
+export const getGradeThreshold = () => load().grades?.minStudents ?? 10;
 export const getInstructorsForCourse = (id: string) =>
   [...(load().instructorsByCourse.get(id) ?? [])].sort(
     (a, b) => (b.rmp?.numRatings ?? -1) - (a.rmp?.numRatings ?? -1),

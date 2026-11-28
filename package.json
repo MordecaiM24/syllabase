@@ -11,6 +11,7 @@
     "scrape:catalog": "node pipeline/scrape-catalog.ts",
     "scrape:schedule": "node pipeline/scrape-schedule.ts",
     "scrape:rmp": "node pipeline/scrape-rmp.ts",
+    "scrape:gradient": "node pipeline/scrape-gradient.ts",
     "parse": "node pipeline/parse-requisites.ts",
     "parse:llm": "node pipeline/llm-requisites.ts",
     "build:data": "node pipeline/build.ts"

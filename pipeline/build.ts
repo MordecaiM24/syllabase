@@ -10,7 +10,9 @@
 import { existsSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { Course, Instructor, Requisites, type Section } from "../lib/schema.ts";
+import { Course, type CourseGrades, Instructor, Requisites, type Section } from "../lib/schema.ts";
+import { buildGrades, MIN_STUDENTS } from "./grades.ts";
+import type { GradientCourse } from "./scrape-gradient.ts";
 import type { RawCourse, RawSubject } from "./scrape-catalog.ts";
 import type { CourseText } from "./scrape-schedule.ts";
 import type { RmpTeacher } from "./scrape-rmp.ts";
@@ -254,6 +256,18 @@ const instructors: Instructor[] = [...people].map(([id, p]) => {
 instructors.sort((a, b) => a.id.localeCompare(b.id));
 
 // ---------------------------------------------------------------------------
+// Grades (optional: only when data/raw/gradient.json exists)
+// ---------------------------------------------------------------------------
+
+const gradient = await load<{ scrapedAt: string; courses: Record<string, GradientCourse> } | null>("gradient.json", null);
+let grades: Record<string, CourseGrades> | null = null;
+if (gradient) {
+  const nameToUnity = new Map<string, string>();
+  for (const s of schedule.sections) for (const i of s.instructors) if (i.unityId) nameToUnity.set(norm(i.name), i.unityId);
+  grades = buildGrades(gradient.courses, nameToUnity, norm);
+}
+
+// ---------------------------------------------------------------------------
 // Write
 // ---------------------------------------------------------------------------
 
@@ -272,7 +286,7 @@ for (const c of courses) {
 
 const meta = {
   builtAt: new Date().toISOString(),
-  sources: { catalog: catalog.scrapedAt, schedule: schedule.scrapedAt, rmp: rmp.scrapedAt },
+  sources: { catalog: catalog.scrapedAt, schedule: schedule.scrapedAt, rmp: rmp.scrapedAt, gradient: gradient?.scrapedAt ?? null },
   terms: termsDesc.filter((t) => liveTerms.includes(t.strm)),
   subjects,
   counts: {
@@ -281,6 +295,7 @@ const meta = {
     sections: Object.values(byCourse).reduce((n, s) => n + s.length, 0),
     instructors: instructors.length,
     rmpMatched: matched,
+    gradedCourses: grades ? Object.keys(grades).length : 0,
     requisites: parsedBy,
   },
 };
@@ -288,5 +303,6 @@ const meta = {
 await writeFile(path.join(OUT, "courses.json"), JSON.stringify(courses));
 await writeFile(path.join(OUT, "sections.json"), JSON.stringify({ terms: meta.terms, byCourse }));
 await writeFile(path.join(OUT, "instructors.json"), JSON.stringify(instructors));
+if (grades) await writeFile(path.join(OUT, "grades.json"), JSON.stringify({ minStudents: MIN_STUDENTS, courses: grades }));
 await writeFile(path.join(OUT, "meta.json"), JSON.stringify(meta, null, 1));
 console.log(JSON.stringify(meta.counts, null, 1));

@@ -175,3 +175,46 @@ export function reqCourses(r: Req | null | undefined, out: string[] = []): strin
   else if (r.kind === "all" || r.kind === "any") r.of.forEach((x) => reqCourses(x, out));
   return out;
 }
+
+// ---------------------------------------------------------------------------
+// Grades (aggregated from Gradient; per-section rows are never shipped)
+// ---------------------------------------------------------------------------
+
+/** Final-grade counts. Gradient reports letter grades without +/-. */
+export const GradeCounts = z.object({
+  A: z.number(),
+  B: z.number(),
+  C: z.number(),
+  D: z.number(),
+  F: z.number(),
+  S: z.number(),
+  U: z.number(),
+  W: z.number(),
+  /** IN, LA, AU, NR */
+  other: z.number(),
+  total: z.number(),
+});
+export type GradeCounts = z.infer<typeof GradeCounts>;
+
+export const GradeSummary = z.object({
+  sections: z.number(),
+  students: z.number(),
+  counts: GradeCounts,
+  /** Approximate: A=4 … F=0 over letter grades only (no +/- in source). */
+  gpa: z.number().nullable(),
+  /** Term codes covered, e.g. "2238".."2266". */
+  from: z.string(),
+  to: z.string(),
+});
+export type GradeSummary = z.infer<typeof GradeSummary>;
+
+export const CourseGrades = z.object({
+  /** Last five years. */
+  recent: GradeSummary.nullable(),
+  allTime: GradeSummary,
+  /** Recent window, instructors with >= minStudents only. */
+  instructors: z.array(GradeSummary.extend({ name: z.string(), unityId: z.string().nullable() })),
+  /** Instructors left out for having too few students. */
+  hiddenInstructors: z.number(),
+});
+export type CourseGrades = z.infer<typeof CourseGrades>;

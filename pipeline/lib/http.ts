@@ -5,11 +5,13 @@ import path from "node:path";
 const CACHE_DIR = path.resolve(import.meta.dirname, "../../.cache/http");
 const UA = "syllabase-pipeline/2.0 (course explorer; low-volume)";
 
+export class InvalidResponse extends Error {}
+
 let last = 0;
 const MIN_GAP_MS = 250;
 
-async function throttle() {
-  const wait = last + MIN_GAP_MS - Date.now();
+async function throttle(gap = MIN_GAP_MS) {
+  const wait = last + gap - Date.now();
   if (wait > 0) await new Promise((r) => setTimeout(r, wait));
   last = Date.now();
 }
@@ -20,11 +22,15 @@ export type FetchOpts = {
   headers?: Record<string, string>;
   /** Reuse cached response if present (default true). */
   cache?: boolean;
+  /** Reject (throw, don't cache) responses that fail this check, e.g. an SSO login page. */
+  validate?: (text: string) => boolean;
+  /** Minimum ms between requests (default 250). */
+  minGapMs?: number;
 };
 
 /** Polite fetch with on-disk cache keyed by method+url+body. */
 export async function fetchText(url: string, opts: FetchOpts = {}): Promise<string> {
-  const { method = "GET", body, headers = {}, cache = true } = opts;
+  const { method = "GET", body, headers = {}, cache = true, validate, minGapMs } = opts;
   const key = createHash("sha256").update(`${method} ${url}\n${body ?? ""}`).digest("hex");
   const file = path.join(CACHE_DIR, key.slice(0, 2), key);
   if (cache) {
@@ -35,7 +41,7 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
 
   let lastErr: unknown;
   for (let attempt = 0; attempt < 4; attempt++) {
-    await throttle();
+    await throttle(minGapMs);
     try {
       const res = await fetch(url, {
         method,
@@ -43,12 +49,23 @@ export async function fetchText(url: string, opts: FetchOpts = {}): Promise<stri
         headers: { "user-agent": UA, ...headers },
         signal: AbortSignal.timeout(60_000),
       });
+      if (res.status === 429) {
+        // Rate limited: wait as told and try again without burning an attempt.
+        const secs = Number(res.headers.get("retry-after")) || 60;
+        process.stderr.write(`\n  429 from ${new URL(url).host}; waiting ${secs}s\n`);
+        await new Promise((r) => setTimeout(r, secs * 1000));
+        last = Date.now();
+        attempt--;
+        continue;
+      }
       if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
       const text = await res.text();
+      if (validate && !validate(text)) throw new InvalidResponse(`unexpected response from ${url}: ${text.slice(0, 80)}`);
       await mkdir(path.dirname(file), { recursive: true });
       await writeFile(file, text);
       return text;
     } catch (e) {
+      if (e instanceof InvalidResponse) throw e; // e.g. session expired; retrying won't help
       lastErr = e;
       await new Promise((r) => setTimeout(r, 1000 * 2 ** attempt));
     }

@@ -12,3 +12,10 @@ __pycache__
 # Re-fetched on every refresh; large and reproducible
 data/raw/schedule.json
 data/raw/rmp.json
+
+# Browser captures contain session cookies
+*.har
+chrome-net-export-log.json
+
+# Per-section grade data from Gradient (SSO-gated); only aggregates are built into data/
+data/raw/gradient.json

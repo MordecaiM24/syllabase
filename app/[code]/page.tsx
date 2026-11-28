@@ -7,8 +7,11 @@ import { PrereqExplorer } from "@/components/PrereqExplorer";
 import { SaveButton } from "@/components/SaveButton";
 import { SectionsTable } from "@/components/SectionsTable";
 import { InstructorCard } from "@/components/InstructorCard";
+import { GradeDistribution } from "@/components/GradeDistribution";
 import {
   getCourse,
+  getGrades,
+  getGradeThreshold,
   getInstructorsForCourse,
   getMeta,
   getPrereqClosure,
@@ -46,6 +49,7 @@ export default async function CoursePage({ params }: Props) {
   const sections = getSections(course.id);
   const terms = getTerms();
   const instructors = getInstructorsForCourse(course.id);
+  const grades = getGrades(course.id);
   const closure = getPrereqClosure(course.id);
   const meta = getMeta();
   const subjectName = meta.subjects.find((s) => s.code === course.subject)?.name ?? course.subject;
@@ -172,6 +176,12 @@ export default async function CoursePage({ params }: Props) {
           <p className="text-muted">Not scheduled in {terms.map((t) => t.name.replace(/ Term$/, "")).join(" or ")}.</p>
         )}
       </Section>
+
+      {grades && (
+        <Section title="Grades">
+          <GradeDistribution grades={grades} minStudents={getGradeThreshold()} />
+        </Section>
+      )}
 
       {instructors.length > 0 && (
         <Section title="Instructors" hint="Taught this course in the last four fall/spring terms.">
